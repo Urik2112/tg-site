@@ -478,6 +478,53 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 #marketPage .ad-card:active{transform:scale(.985)}
 @media(max-width:390px){#marketPage .grid{gap:9px}#marketPage .ad-card{padding:8px;border-radius:22px}#marketPage .ad-card .price{font-size:18px}}
 
+
+/* RP MARKET — richer liquid glass, scoped to market content only */
+#marketPage{
+ --market-glass:rgba(38,29,61,.58);
+ --market-glass-edge:rgba(226,213,255,.23);
+}
+#marketPage .search,#marketPage .hunt-btn,#marketPage .filters,#marketPage .filter,
+#marketPage .cat,#marketPage select,#marketPage .price-filter,#marketPage .sort-select{
+ background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(112,78,174,.10) 38%,rgba(17,12,30,.56)) !important;
+ border:1px solid var(--market-glass-edge) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(8,5,18,.28),0 10px 28px rgba(0,0,0,.19),0 0 18px rgba(137,82,255,.08);
+ backdrop-filter:blur(24px) saturate(175%);
+ -webkit-backdrop-filter:blur(24px) saturate(175%);
+}
+#marketPage .cat.selected,#marketPage .filter.active,#marketPage .filter.selected{
+ background:linear-gradient(135deg,rgba(159,91,255,.96),rgba(111,55,225,.94) 55%,rgba(221,62,185,.88)) !important;
+ border-color:rgba(235,220,255,.58) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 8px 24px rgba(127,63,255,.35),0 0 0 1px rgba(255,255,255,.08);
+}
+#marketPage .ad-card{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(61,46,91,.76),rgba(27,19,45,.92)) !important;
+ border:1px solid rgba(220,205,255,.24) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.23),0 0 22px rgba(123,66,246,.07);
+}
+#marketPage .ad-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 28%,transparent 72%,rgba(168,125,255,.07));
+}
+#marketPage .ad-art{overflow:hidden}
+#marketPage .ad-art img{will-change:auto;transform:translateZ(0)}
+#marketPage .empty,#marketPage .loading{
+ background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(82,57,125,.12),rgba(20,14,34,.72));
+ border:1px solid rgba(220,205,255,.17);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.16);
+ backdrop-filter:blur(18px) saturate(150%);
+ -webkit-backdrop-filter:blur(18px) saturate(150%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #marketPage .search,#marketPage .hunt-btn,#marketPage .filters,#marketPage .filter,#marketPage .cat{background:rgba(39,29,64,.96)!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #marketPage .cat,#marketPage .filter,#marketPage .ad-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+ #marketPage .cat:active,#marketPage .filter:active{transform:scale(.97)}
+ #marketPage .ad-card:active{transform:scale(.99)}
+}
+
 </style>
 </head>
 <body>
@@ -818,28 +865,15 @@ function renderAds() {
  $('adsGrid').innerHTML=list.map(a=>{
   const emoji=a.emoji||CATEGORY_EMOJI[a.category]||'📦';
   const dealClass=a.type==='Куплю'?'buy':a.type==='Обмен'?'exchange':'';
-  return '<article class="ad-card" data-ad-id="'+escapeHTML(a.id)+'"><div class="ad-art">' + (isBoost(a)?'<span class="boost-badge">В топе</span>':'') + ((a.images && a.images[0] ? a.images[0] : a.image_url) ? '<img src="' + escapeHTML(a.images && a.images[0] ? a.images[0] : a.image_url) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1">' : '') + (a.images && a.images.length > 1 ? '<span style="position:absolute;bottom:8px;right:8px;z-index:2;background:#090611cc;padding:3px 7px;border-radius:7px;font-size:10px;font-weight:800">📷 ' + a.images.length + '</span>' : '') + '<span style="z-index:2" class="deal '+dealClass+'">'+escapeHTML(a.type||'Продам')+'</span><button type="button" data-fav-id="'+escapeHTML(a.id)+'" style="position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:9px;background:#090611bb;font-size:14px;display:grid;place-items:center">'+(favIds.has(String(a.id))?'❤️':'🤍')+'</button>'+renderCategoryArt(a.category, emoji, false)+'</div><div class="ad-content"><div class="price">'+formatPrice(a.price,a.type)+'</div><div class="ad-title">'+escapeHTML(a.title)+'</div><div class="server">'+(a.server==='Торг возможен'?'🤝 Торг возможен':(a.server==='Без торга'?'🔒 Без торга':'🤝 Торг по договорённости'))+'</div></div></article>';
+  return '<article class="ad-card" data-ad-id="'+escapeHTML(a.id)+'"><div class="ad-art">' + (isBoost(a)?'<span class="boost-badge">В топе</span>':'') + ((a.images && a.images[0] ? a.images[0] : a.image_url) ? '<img loading="lazy" decoding="async" src="' + escapeHTML(a.images && a.images[0] ? a.images[0] : a.image_url) + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1">' : '') + (a.images && a.images.length > 1 ? '<span style="position:absolute;bottom:8px;right:8px;z-index:2;background:#090611cc;padding:3px 7px;border-radius:7px;font-size:10px;font-weight:800">📷 ' + a.images.length + '</span>' : '') + '<span style="z-index:2" class="deal '+dealClass+'">'+escapeHTML(a.type||'Продам')+'</span><button type="button" data-fav-id="'+escapeHTML(a.id)+'" style="position:absolute;top:8px;right:8px;z-index:3;width:28px;height:28px;border-radius:9px;background:#090611bb;font-size:14px;display:grid;place-items:center">'+(favIds.has(String(a.id))?'❤️':'🤍')+'</button>'+renderCategoryArt(a.category, emoji, false)+'</div><div class="ad-content"><div class="price">'+formatPrice(a.price,a.type)+'</div><div class="ad-title">'+escapeHTML(a.title)+'</div><div class="server">'+(a.server==='Торг возможен'?'🤝 Торг возможен':(a.server==='Без торга'?'🔒 Без торга':'🤝 Торг по договорённости'))+'</div></div></article>';
  }).join('');
  $('adsGrid').querySelectorAll('[data-fav-id]').forEach(b=>b.addEventListener('click',e=>toggleFav(b.dataset.favId,e)));
  $('adsGrid').querySelectorAll('[data-ad-id]').forEach(el=>el.addEventListener('click',()=>openAd(el.dataset.adId)));
 }
 let adsSoft = true;
 async function loadAdsRows() {
- const base = '?select=*&order=id.desc&limit=60';
- let rows;
- try { rows = await api('ads', { query: base + (adsSoft ? '&deleted_at=is.null' : '') }) || []; }
- catch (e) {
-  if (adsSoft && /deleted_at|column/i.test(String(e && e.message))) { adsSoft = false; rows = await api('ads', { query: base }) || []; }
-  else throw e;
- }
- if (adsSoft) {
-  try {
-   const top = await api('ads', { query: '?select=*&deleted_at=is.null&boost_until=gt.' + new Date().toISOString() + '&limit=20' }) || [];
-   const have = new Set(rows.map(a => String(a.id)));
-   top.forEach(a => { if (!have.has(String(a.id))) rows.push(a); });
-  } catch (_) {}
- }
- return rows;
+ const rows=await api('ads',{query:'?select=*&deleted_at=is.null&order=id.desc&limit=48'});
+ return Array.isArray(rows)?rows:[];
 }
 async function removeAd(ad, reason, soldPrice) {
  try {
@@ -871,11 +905,18 @@ async function openDeletedAdsModal() {
   row.append(bR, bX); card.appendChild(row); body.appendChild(card);
  });
 }
-let adsInitialized=false;
+let adsInitialized=false, adsLoadPromise=null;
+const ADS_CACHE_KEY='rp_market_ads_cache_v2';
+function restoreAdsCache(){
+ try{const data=JSON.parse(localStorage.getItem(ADS_CACHE_KEY)||'null');if(!Array.isArray(data)||!data.length)return false;ads=data;renderAds();return true;}catch(_){return false;}
+}
 async function loadAds() {
+ if(adsLoadPromise)return adsLoadPromise;
+ adsLoadPromise=(async()=>{
  try {
   const previousIds=new Set((ads||[]).map(a=>String(a.id)));
   ads = await loadAdsRows();
+  try{localStorage.setItem(ADS_CACHE_KEY,JSON.stringify(ads));}catch(_){}
   const startParam=String(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param||new URLSearchParams(location.search).get('startapp')||'');
   if(startParam.startsWith('ad_')){const linkedId=startParam.slice(3);const linked=ads.find(a=>String(a.id)===linkedId);if(linked){setTimeout(()=>openAd(linked.id),250);}}
   const newlyAdded=adsInitialized?ads.filter(a=>!previousIds.has(String(a.id))):[];
@@ -907,7 +948,9 @@ async function loadAds() {
   };
   box.append(t1, t2, retryBtn);
   grid.appendChild(box);
- }
+ }finally{adsLoadPromise=null;}
+ })();
+ return adsLoadPromise;
 }
 async function loadRole() {
  try {
@@ -3247,13 +3290,13 @@ function openMyAdsModal() {
 
 async function init() {
  renderCategories();renderDealFilters();
- loadAds();
+ restoreAdsCache();loadAds();
  setTimeout(updateNavPill,100);
  loadProfilesCache();
   loadRole().then(ok => { if (ok) { startTenure(); startPresence(); refreshMyDeals(); initTgProfile(); setTimeout(() => { if (typeof loadChats === 'function') loadChats(); }, 700); } });
 }
 init();
-setInterval(()=>{if(document.visibilityState==='visible')loadAds();},45000);
+setInterval(()=>{if(document.visibilityState==='visible'&&!adsLoadPromise)loadAds();},120000);
 })();
 </script>
 </body>
