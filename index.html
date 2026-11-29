@@ -424,6 +424,43 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 
 .streak-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}.streak-day{padding:7px 2px;text-align:center;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:9px;color:var(--muted)}.streak-day b{display:block;font-size:12px;color:var(--yellow);margin-top:3px}.streak-day.done{border-color:var(--green);background:rgba(82,214,160,.12);color:var(--green)}
 .send-row .chat-attach{width:48px!important;flex:0 0 48px!important}
+
+/* ===== RP MARKET 08 · REFINED LIQUID GLASS / UNSLOP PASSES ===== */
+:root{--glass-surface:rgba(28,24,43,.76);--glass-edge:rgba(255,255,255,.16);--soft-line:rgba(205,190,255,.12)}
+.panel,.ad-card,.chat-item,.stat,.empty{border-color:var(--soft-line)}
+.panel{border-radius:18px}
+.ad-card{border-radius:18px;background:linear-gradient(155deg,rgba(39,33,63,.98),rgba(29,24,51,.98));transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s ease,background .22s ease}
+.ad-card:active{transform:scale(.975)}
+.search,.field,.chat-search-input{border-radius:13px;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease}
+.search:focus,.field:focus,.chat-search-input:focus{border-color:rgba(167,139,250,.78);box-shadow:0 0 0 3px rgba(123,66,246,.12)}
+.btn,.inline-btn,.filter,.hunt-btn,.close{transition:transform .18s cubic-bezier(.2,.8,.2,1),background .18s ease,border-color .18s ease}
+.btn:active,.inline-btn:active,.filter:active,.hunt-btn:active,.close:active{transform:scale(.975)}
+.modal{border-radius:22px;border-color:rgba(255,255,255,.14);box-shadow:0 24px 80px rgba(0,0,0,.42);animation:rpModalIn .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes rpModalIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+#bottomNav{isolation:isolate;overflow:hidden!important;background:linear-gradient(155deg,rgba(48,43,65,.78),rgba(20,17,32,.82))!important;-webkit-backdrop-filter:blur(32px) saturate(210%)!important;backdrop-filter:blur(32px) saturate(210%)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.045),0 12px 34px rgba(0,0,0,.38)!important}
+#bottomNav:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.09),transparent 30%,rgba(167,139,250,.055) 72%,transparent)}
+#bottomNav .nav-item{position:relative;z-index:2}
+#bottomNav .nav-item.active{background:transparent!important;box-shadow:none!important;color:#fff!important}
+.nav-liquid-pill{position:absolute!important;z-index:1!important;left:0!important;top:0!important;height:54px;border-radius:999px;pointer-events:none;opacity:0;transform:translate3d(var(--pill-x,0px),var(--pill-y,0px),0);transition:transform .48s cubic-bezier(.22,1.35,.36,1),width .48s cubic-bezier(.22,1.35,.36,1),height .48s cubic-bezier(.22,1.35,.36,1),opacity .18s ease;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.075) 48%,rgba(167,139,250,.13));border:1px solid rgba(255,255,255,.27);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -2px 5px rgba(255,255,255,.07),0 3px 12px rgba(0,0,0,.2)}
+.nav-liquid-pill:before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,rgba(115,190,255,.09),transparent 35%,rgba(195,155,255,.11) 72%,transparent)}
+.nav-liquid-pill:after{content:"";position:absolute;top:3px;left:20%;right:20%;height:10px;border-radius:50%;background:rgba(255,255,255,.23);filter:blur(5px)}
+#bottomNav.is-moving .nav-liquid-pill{transform:translate3d(var(--pill-x,0px),var(--pill-y,0px),0) scaleX(1.045) scaleY(.97)}
+.price-range-panel{overflow:hidden;border:1px solid var(--soft-line);border-radius:14px;background:rgba(31,25,56,.66);margin:8px 0 10px}
+.price-range-toggle{width:100%;display:flex;align-items:center;gap:9px;padding:11px 13px;background:transparent;color:var(--text);font-size:12px;font-weight:800;text-align:left}
+#priceRangeSummary{margin-left:auto;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
+.price-range-chevron{transition:transform .2s ease;color:var(--muted)}
+.price-range-panel.open .price-range-chevron{transform:rotate(180deg)}
+.price-range-body{display:none;padding:0 10px 10px}
+.price-range-panel.open .price-range-body{display:block;animation:rpPriceIn .18s ease both}
+@keyframes rpPriceIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.price-range-actions{display:flex;gap:8px;margin-top:10px}
+.price-range-actions button{min-height:38px;border-radius:11px;padding:0 14px;font-size:12px;font-weight:800;background:var(--card2);border:1px solid var(--soft-line)}
+#priceRangeDone{flex:1;background:var(--accent);border-color:transparent;color:#fff}
+@media(max-width:600px){.price-range-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}.price-range-fields input{min-width:0}.price-presets{flex-wrap:wrap}}
+.ad-card{animation:rpCardIn .25s ease both}
+@keyframes rpCardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -434,7 +471,20 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
     <section id="marketPage" class="page active">
       <div class="section-title">Объявления</div>
       <div class="market-search-row"><input id="searchInput" class="search" placeholder="Поиск по названию или нику" autocomplete="off"><button type="button" class="hunt-btn" id="huntToggle" title="Подписаться на поиск">🔔</button></div>
-      <div class="price-range-panel"><div class="price-range-fields"><label><span>Цена от</span><input id="priceMinInput" inputmode="numeric" placeholder="0" autocomplete="off"></label><label><span>Цена до</span><input id="priceMaxInput" inputmode="numeric" placeholder="Без лимита" autocomplete="off"></label><button type="button" id="priceRangeClear" aria-label="Сбросить цену">✕</button></div><div class="price-presets"><button type="button" data-price-preset="max500">До 500к</button><button type="button" data-price-preset="max5m">До 5 млн</button><button type="button" data-price-preset="min10m">От 10 млн</button><button type="button" data-price-preset="clear">Сбросить</button></div></div>
+      <div class="price-range-panel" id="priceRangePanel">
+        <button type="button" class="price-range-toggle" id="priceRangeToggle" aria-expanded="false">
+          <span>Фильтр цены</span><span id="priceRangeSummary">Любая цена</span><span class="price-range-chevron" aria-hidden="true">⌄</span>
+        </button>
+        <div class="price-range-body" id="priceRangeBody">
+          <div class="price-range-fields">
+            <label><span>Цена от</span><input id="priceMinInput" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+            <label><span>Цена до</span><input id="priceMaxInput" inputmode="numeric" placeholder="Без лимита" autocomplete="off"></label>
+            <button type="button" id="priceRangeClear" aria-label="Сбросить цену">✕</button>
+          </div>
+          <div class="price-presets"><button type="button" data-price-preset="max500">До 500к</button><button type="button" data-price-preset="max5m">До 5 млн</button><button type="button" data-price-preset="min10m">От 10 млн</button><button type="button" data-price-preset="clear">Сбросить</button></div>
+          <div class="price-range-actions"><button type="button" id="priceRangeClose">Закрыть</button><button type="button" id="priceRangeDone">Готово ✓</button></div>
+        </div>
+      </div>
       <div id="huntSubscriptions" class="hunt-subscriptions"></div>
       <div id="huntFoundBanner" class="hunt-found-banner" style="display:none"></div>
       <div id="categories" class="categories"></div>
@@ -537,7 +587,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 <nav class="bottom-nav" id="bottomNav"><div class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></div>
   <button class="nav-item active" data-page="marketPage"><span class="nav-icon">🏪</span><span>Рынок</span></button>
   <button class="nav-item" data-page="pricesPage" id="pricesNavBtn"><span class="nav-icon">📊</span><span>Цены</span></button>
-  <button class="nav-item sell" id="sellNav"><span class="nav-icon">+</span><span>Продать</span></button>
+  <button type="button" class="nav-item sell" id="sellNav" aria-label="Создать объявление"><span class="nav-icon">+</span><span>Продать</span></button>
   <button class="nav-item" data-page="chatsPage"><span class="nav-icon">💬</span><span>Чаты</span></button>
   <button class="nav-item" data-page="profilePage"><span class="nav-icon">👤</span><span>Профиль</span></button>
 </nav>
@@ -693,7 +743,33 @@ function huntList(){try{return JSON.parse(localStorage.getItem(HUNT_KEY)||'[]').
 function saveHunts(a){try{localStorage.setItem(HUNT_KEY,JSON.stringify(a.slice(0,20)));}catch(_){}renderHunts();}
 function renderHunts(){const el=$('huntSubscriptions');if(!el)return;const a=huntList();el.innerHTML=a.length?'<span class="small muted" style="align-self:center">🔔 Подписки:</span>'+a.map((x,i)=>'<button type="button" data-hunt-del="'+i+'">'+escapeHTML(x.word)+' ×</button>').join(''):'';el.querySelectorAll('[data-hunt-del]').forEach(b=>b.onclick=()=>{const v=huntList();v.splice(Number(b.dataset.huntDel),1);saveHunts(v);});}
 function huntNotify(newRows){const subs=huntList();if(!subs.length||!Array.isArray(newRows)||!newRows.length)return;for(const a of newRows){const title=String(a.title||'').toLowerCase(),desc=String(a.description||a.desc||'').toLowerCase();const hit=subs.find(x=>(title+' '+desc).includes(String(x.word).toLowerCase()));if(hit){const box=$('huntFoundBanner');if(box){box.style.display='block';box.innerHTML='🎯 Найден лот по вашей подписке «'+escapeHTML(hit.word)+'»! <button type="button" id="huntOpenAd">Открыть</button><div style="clear:both"></div><div style="font-weight:600;margin-top:5px">'+escapeHTML(a.title||'Объявление')+' · '+escapeHTML(formatPrice(a.price))+'</div>';$('huntOpenAd').onclick=()=>openAd(a.id);}break;}}}
-function updateNavPill(){const nav=$('bottomNav'),pill=$('navLiquidPill');if(!nav||!pill)return;const active=nav.querySelector('.nav-item.active');if(!active)return;const nr=nav.getBoundingClientRect(),ar=active.getBoundingClientRect();const x=ar.left-nr.left;const w=ar.width;nav.classList.add('is-moving');pill.style.width=w+'px';pill.style.setProperty('--pill-x',x+'px');pill.style.opacity='1';clearTimeout(updateNavPill._t);updateNavPill._t=setTimeout(()=>nav.classList.remove('is-moving'),500);}
+function updateNavPill(){
+ const nav=$('bottomNav'),pill=$('navLiquidPill');
+ if(!nav||!pill)return;
+ const active=nav.querySelector('.nav-item[data-page].active');
+ if(!active){pill.style.opacity='0';return;}
+ const nr=nav.getBoundingClientRect(),ar=active.getBoundingClientRect();
+ const x=ar.left-nr.left,y=ar.top-nr.top;
+ nav.classList.add('is-moving');
+ pill.style.width=ar.width+'px';
+ pill.style.height=ar.height+'px';
+ pill.style.setProperty('--pill-x',x+'px');
+ pill.style.setProperty('--pill-y',y+'px');
+ pill.style.opacity='1';
+ clearTimeout(updateNavPill._t);
+ updateNavPill._t=setTimeout(()=>nav.classList.remove('is-moving'),500);
+}
+let navPillResizeObserver=null;
+function initNavPillObserver(){
+ const nav=$('bottomNav');if(!nav)return;
+ if(navPillResizeObserver)navPillResizeObserver.disconnect();
+ if('ResizeObserver' in window){
+  navPillResizeObserver=new ResizeObserver(()=>requestAnimationFrame(updateNavPill));
+  navPillResizeObserver.observe(nav);
+  nav.querySelectorAll('.nav-item[data-page]').forEach(el=>navPillResizeObserver.observe(el));
+ }
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(updateNavPill));
+}
 function formatPriceInput(el){const n=parseNumericPrice(el.value);el.value=n===null?'':formatSpacedDigits(n);}
 function applyPricePreset(k){const min=$('priceMinInput'),max=$('priceMaxInput');if(k==='max500'){min.value='';max.value='500 000';}else if(k==='max5m'){min.value='';max.value='5 000 000';}else if(k==='min10m'){min.value='10 000 000';max.value='';}else{min.value='';max.value='';}renderAds();}
 function renderAds() {
@@ -1829,7 +1905,7 @@ function openSellModal() {
   { v: 'Куплю', t: 'Куплю' },
   { v: 'Обмен', t: 'Обмен' }
  ]);
- const selCat = mkSel('category', ['Автомобили', 'Недвижимость', 'Бизнес', 'Одежда', 'Аксессуары', 'Другое']);
+ const selCat = mkSel('category', ['Автомобили', 'Недвижимость', 'Бизнесы', 'Одежда', 'Аксессуары', 'Номерные знаки', 'Оружие', 'Другое']);
 
  const inpTitle = document.createElement('input');
  inpTitle.className = 'field'; inpTitle.name = 'title'; inpTitle.required = true; inpTitle.maxLength = 70;
@@ -2216,7 +2292,15 @@ function renderChatList(items,note){
  else if(chatTab==='selling')visible=visible.filter(c=>!c.global&&!c.support&&c.myAd);
  else if(chatTab==='buying')visible=visible.filter(c=>!c.global&&!c.support&&c.isBuying);
  if(chatTab==='all')visible=visible.filter(c=>!c.staffView);
- if(q)visible=visible.filter(c=>(c.display_name+' '+(c.ad_title||'')+' '+(c.last_text||'')).toLocaleLowerCase('ru').includes(q));
+ if(q)visible=visible.filter(c=>{
+  const uid=String(c.receiver_id||c.user_id||'');
+  const profile=uid?(chatProfilesCache.get(uid)||{}):{};
+  const searchable=[profile.display_name,c.display_name,uid,c.user_id,c.ad_title,c.last_text]
+   .map(v=>String(v||''))
+   .join(' ')
+   .toLocaleLowerCase('ru');
+  return searchable.includes(q);
+ });
  el.innerHTML='';
  if(!visible.length){el.innerHTML='<div class="chat-empty">Ничего не найдено</div>';return;}
  visible.forEach(c=>{
@@ -3028,12 +3112,15 @@ function showPage(pageId) {
 document.querySelectorAll('#bottomNav .nav-item[data-page]').forEach(btn => {
  btn.addEventListener('click', () => showPage(btn.dataset.page));
 });
-window.addEventListener('resize',()=>requestAnimationFrame(updateNavPill));
-window.addEventListener('load',()=>setTimeout(updateNavPill,80));
+window.addEventListener('resize',()=>requestAnimationFrame(updateNavPill),{passive:true});
+initNavPillObserver();
+requestAnimationFrame(updateNavPill);
+window.addEventListener('load',()=>requestAnimationFrame(updateNavPill),{once:true});
 
 if ($('sellNav')) {
- $('sellNav').addEventListener('click', () => {
-  document.querySelectorAll('#bottomNav .nav-item').forEach(b=>b.classList.remove('active'));$('sellNav').classList.add('active');requestAnimationFrame(updateNavPill);
+ $('sellNav').addEventListener('click', e => {
+  e.preventDefault();
+  e.stopPropagation();
   if (typeof openSellModal === 'function') openSellModal();
  });
 }
@@ -3044,6 +3131,50 @@ if($('huntToggle'))$('huntToggle').onclick=()=>{const word=String($('searchInput
 ['priceMinInput','priceMaxInput'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',()=>{const pos=el.selectionStart;formatPriceInput(el);try{el.setSelectionRange(el.value.length,el.value.length);}catch(_){}renderAds();});}});
 if($('priceRangeClear'))$('priceRangeClear').onclick=()=>applyPricePreset('clear');
 document.querySelectorAll('[data-price-preset]').forEach(b=>b.onclick=()=>applyPricePreset(b.dataset.pricePreset));
+
+function updatePriceRangeSummary(){
+ const summary=$('priceRangeSummary');if(!summary)return;
+ const min=parseNumericPrice($('priceMinInput')?.value);
+ const max=parseNumericPrice($('priceMaxInput')?.value);
+ if(min===null&&max===null)summary.textContent='Любая цена';
+ else if(min!==null&&max!==null)summary.textContent=formatSpacedDigits(min)+' — '+formatSpacedDigits(max);
+ else if(min!==null)summary.textContent='От '+formatSpacedDigits(min);
+ else summary.textContent='До '+formatSpacedDigits(max);
+}
+function closePriceRangePanel(){
+ const panel=$('priceRangePanel'),toggle=$('priceRangeToggle');
+ if(panel)panel.classList.remove('open');
+ if(toggle)toggle.setAttribute('aria-expanded','false');
+ ['priceMinInput','priceMaxInput'].forEach(id=>{const el=$(id);if(el)el.blur();});
+}
+const pricePanel=$('priceRangePanel'),priceToggle=$('priceRangeToggle');
+if(pricePanel&&priceToggle){
+ priceToggle.addEventListener('click',()=>{
+  const open=!pricePanel.classList.contains('open');
+  pricePanel.classList.toggle('open',open);
+  priceToggle.setAttribute('aria-expanded',String(open));
+ });
+}
+if($('priceRangeDone'))$('priceRangeDone').addEventListener('click',()=>{
+ updatePriceRangeSummary();closePriceRangePanel();renderAds();
+});
+if($('priceRangeClose'))$('priceRangeClose').addEventListener('click',closePriceRangePanel);
+if(pricePanel){
+ document.addEventListener('click',e=>{
+  if(pricePanel.classList.contains('open')&&!pricePanel.contains(e.target))closePriceRangePanel();
+ });
+ ['priceMinInput','priceMaxInput'].forEach(id=>{
+  const el=$(id);if(!el)return;
+  el.addEventListener('keydown',e=>{
+   if(e.key==='Enter'){e.preventDefault();updatePriceRangeSummary();closePriceRangePanel();renderAds();}
+   if(e.key==='Escape'){e.preventDefault();closePriceRangePanel();}
+  });
+  el.addEventListener('input',updatePriceRangeSummary);
+ });
+}
+const oldApplyPricePreset=applyPricePreset;
+applyPricePreset=function(k){oldApplyPricePreset(k);updatePriceRangeSummary();};
+updatePriceRangeSummary();
 renderHunts();
 if ($('sortSelect')) $('sortSelect').addEventListener('change', renderAds);
 
