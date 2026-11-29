@@ -314,6 +314,25 @@
 .adm-name{font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .deal-row{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
 .deal-row .flag{display:inline-block;margin-top:4px;padding:3px 8px;border-radius:10px;background:rgba(255,101,122,.15);color:var(--danger);font-weight:800;font-size:11px}
+
+.bc-hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bc-hero b{font-size:16px}
+.bc-hero-ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 40%,transparent)}
+.bc-sound{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:750;color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent);border:1px solid color-mix(in srgb,var(--green) 30%,transparent);margin-bottom:12px}
+.bc-card{background:color-mix(in srgb,var(--card2) 70%,transparent);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:12px}
+.bc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bc-count{font-size:11px;font-weight:800;color:var(--muted);background:var(--bg);padding:4px 9px;border-radius:999px;border:1px solid var(--line)}.bc-count.warn{color:var(--yellow);border-color:var(--yellow)}
+.bc-ta{width:100%;min-height:130px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--text);outline:none;font-size:14px;line-height:1.45}.bc-ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.bc-tg{background:#0e1621;border-radius:16px;padding:12px}
+.bc-msg{max-width:92%;background:#182533;border-radius:16px 16px 16px 5px;padding:9px 12px;color:#fff}
+.bc-msg-name{font-size:12px;font-weight:800;color:#6ab3f3;margin-bottom:3px}.bc-msg-text{font-size:14px;line-height:1.4;overflow-wrap:anywhere}.bc-ph{opacity:.4}
+.bc-msg-time{text-align:right;font-size:10px;opacity:.5;margin-top:3px}
+.bc-kb{margin-top:5px;max-width:92%;text-align:center;padding:10px;border-radius:12px;background:#2b5278;font-size:13px;font-weight:700;color:#fff}
+.bc-send{width:100%;padding:15px;border-radius:16px;font-size:15px;font-weight:850;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 38%,transparent);transition:transform .12s,box-shadow .2s,background .2s}
+.bc-send:active{transform:scale(.97)}.bc-send.armed{background:linear-gradient(135deg,#f59e0b,var(--danger));animation:bcPulse 1s infinite}.bc-send.busy,.bc-send:disabled{opacity:.7;cursor:progress;animation:none}
+@keyframes bcPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,101,122,.5)}50%{box-shadow:0 0 0 8px rgba(255,101,122,0)}}
+.bc-entry{width:100%;display:flex;align-items:center;gap:12px;text-align:left;margin:12px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 24%,var(--card)),color-mix(in srgb,var(--accent2) 16%,var(--card)));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));transition:transform .12s}.bc-entry:active{transform:scale(.98)}
+.bc-entry-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex-shrink:0}
+.bc-entry-tx{flex:1;min-width:0}.bc-entry-tx b{display:block;font-size:14px}.bc-entry-tx small{display:block;font-size:11px;color:var(--muted);margin-top:2px}.bc-entry-go{font-size:26px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1924,43 +1943,57 @@ async function fetchProfiles(ids){
 }
 function stopChat(){if(chatTimer){clearInterval(chatTimer);chatTimer=null;}if(tgBackFn&&tg&&tg.BackButton){try{tg.BackButton.offClick(tgBackFn);tg.BackButton.hide();}catch(_){}tgBackFn=null;}activeChat=null;pending=[];curRows=[];}
 const BROADCAST_URL='https://zhakfkqqurjlqdthsnhz.supabase.co/functions/v1/broadcast-tg';
-const SYNC_URL='https://zhakfkqqurjlqdthsnhz.supabase.co/functions/v1/sync-tg-profiles';
 const fnHeaders=()=>({'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY});
 function openBroadcastModal(){
- showModal('Рассылка всем игрокам','');
- $('modalBody').innerHTML='<label class="field-label">Текст сообщения (до 1000 символов)</label><textarea class="field textarea" id="bcText" maxlength="1000" rows="7" placeholder="Что написать игрокам"></textarea><div class="small muted" id="bcCount" style="text-align:right">0 / 1000</div><div class="small muted" style="margin:6px 0 10px">Сообщение придёт в личные сообщения бота всем игрокам со звуковым уведомлением.</div><button type="button" class="btn" id="bcSend">Отправить всем</button>';
- const ta=$('bcText'),btn=$('bcSend');
- ta.addEventListener('input',()=>{$('bcCount').textContent=ta.value.length+' / 1000';});
+ showModal('Рассылка игрокам','');
+ const LIM=1000;
+ $('modalBody').innerHTML=
+ '<div class="bc-hero"><div class="bc-hero-ic">📢</div><div><b>Рассылка всем игрокам</b><div class="small muted">Личные сообщения бота в Telegram</div></div></div>'+
+ '<div class="bc-sound">🔔 Придёт со звуковым пуш-уведомлением</div>'+
+ '<div class="bc-card"><div class="bc-row"><label class="field-label" for="bcText">Текст сообщения</label><span class="bc-count" id="bcCount">0 / '+LIM+'</span></div>'+
+ '<textarea class="bc-ta" id="bcText" maxlength="'+LIM+'" rows="6" placeholder="Что написать игрокам…"></textarea></div>'+
+ '<div class="bc-card"><div class="bc-row"><span class="field-label">👁 Предпросмотр в Telegram</span></div>'+
+ '<div class="bc-tg"><div class="bc-msg"><div class="bc-msg-name">RP Маркет 08</div><div class="bc-msg-text" id="bcPrev"><span class="bc-ph">Здесь появится ваше сообщение</span></div><div class="bc-msg-time">сейчас</div></div>'+
+ '<div class="bc-kb">🛒 Открыть RP Маркет 08</div></div></div>'+
+ '<button type="button" class="bc-send" id="bcSend">🚀 Отправить всем игрокам</button>';
+ const ta=$('bcText'),btn=$('bcSend'),prev=$('bcPrev'),cnt=$('bcCount');
+ const upd=()=>{
+  const n=ta.value.length;cnt.textContent=n+' / '+LIM;cnt.classList.toggle('warn',n>LIM*0.9);
+  prev.innerHTML=ta.value.trim()?escapeHTML(ta.value).replace(/\n/g,'<br>'):'<span class="bc-ph">Здесь появится ваше сообщение</span>';
+ };
+ ta.addEventListener('input',upd);
  let armed=false,timer=null,sending=false;
+ const reset=()=>{armed=false;btn.classList.remove('armed');btn.textContent='🚀 Отправить всем игрокам';};
  btn.onclick=async()=>{
   if(sending)return;
-  const text=ta.value.trim();if(!text){toast('Введите текст рассылки');return;}
-  if(!armed){armed=true;btn.textContent='Точно разослать всем игрокам?';timer=setTimeout(()=>{armed=false;btn.textContent='Отправить всем';},4000);return;}
-  clearTimeout(timer);armed=false;sending=true;btn.disabled=true;ta.disabled=true;btn.textContent='Отправляем рассылку…';
+  const text=ta.value.trim();
+  if(!text){toast('Введите текст рассылки');return;}
+  if(!armed){armed=true;btn.classList.add('armed');btn.textContent='⚠️ Нажмите ещё раз для запуска';timer=setTimeout(reset,4000);return;}
+  clearTimeout(timer);armed=false;sending=true;
+  btn.classList.remove('armed');btn.classList.add('busy');btn.disabled=true;ta.disabled=true;btn.textContent='⏳ Отправляем рассылку…';
+  let ok=false;
   try{
-   const res=await fetch(BROADCAST_URL,{method:'POST',headers:fnHeaders(),body:JSON.stringify({admin_id:String(meId),text:text,app_url:window.location.origin+window.location.pathname})});
-   const d=await res.json().catch(()=>({}));
-   if(res.status===403)toast('Нет прав на рассылку');
-   else if(res.ok&&d.ok){toast('Рассылка завершена: доставлено '+d.sent+' из '+d.total);ta.value='';$('bcCount').textContent='0 / 1000';}
-   else toast('Ошибка рассылки: '+(d.error||res.status));
-  }catch(e){toast('Не удалось связаться с функцией рассылки. Она развёрнута?');}
-  finally{sending=false;btn.disabled=false;ta.disabled=false;btn.textContent='Отправить всем';}
+   const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),150000);
+   let res;
+   try{res=await fetch(BROADCAST_URL,{method:'POST',headers:fnHeaders(),body:JSON.stringify({admin_id:String(meId),text:text,app_url:window.location.origin+window.location.pathname}),signal:ctrl.signal});}
+   finally{clearTimeout(tm);}
+   const raw=await res.text();let data=null;try{data=JSON.parse(raw);}catch(_){}
+   if(data&&data.ok){toast('✅ Рассылка завершена: доставлено '+data.sent+' из '+data.total);ok=true;}
+   else if(data&&data.error)toast('Ошибка рассылки: '+data.error);
+   else if(res.status===401)toast('Ошибка 401: функция отклонила ключ. Задеплойте её с флагом --no-verify-jwt');
+   else if(res.status===404)toast('Ошибка 404: функция broadcast-tg не развёрнута');
+   else toast('Ошибка рассылки ('+res.status+'): '+String(raw).replace(/<[^>]*>/g,' ').trim().slice(0,120));
+  }catch(e){
+   console.error('broadcast',e);
+   toast(e&&e.name==='AbortError'?'Сервер долго отвечает. Часть сообщений могла уйти, проверьте логи функции':'Не удалось связаться с функцией рассылки (сеть или CORS)');
+  }
+  sending=false;
+  if(ok){closeModal();return;}
+  btn.classList.remove('busy');btn.disabled=false;ta.disabled=false;reset();
  };
-}
-async function syncTgProfiles(){
- const btn=$('syncTgBtn');if(btn){btn.disabled=true;btn.textContent='Обновляем…';}
- try{
-  const res=await fetch(SYNC_URL,{method:'POST',headers:fnHeaders(),body:JSON.stringify({admin_id:String(meId)})});
-  const d=await res.json().catch(()=>({}));
-  if(res.status===403)toast('Нет прав');
-  else if(res.ok&&d.ok)toast('Обновлено профилей: '+d.updated+' из '+d.total+(d.left>0?'. Осталось '+d.left+', нажмите ещё раз':''));
-  else toast('Ошибка: '+(d.error||res.status));
- }catch(e){toast('Не удалось связаться с функцией. Она развёрнута?');}
- finally{if(btn){btn.disabled=false;btn.textContent='Подтянуть ники и аватарки из Telegram';}}
 }
 function bindAdminExtras(){
  if($('broadcastBtn'))$('broadcastBtn').onclick=openBroadcastModal;
- if($('syncTgBtn'))$('syncTgBtn').onclick=syncTgProfiles;
  const ps=$('adminPlayerSearch');
  if(ps)ps.addEventListener('input',()=>{const q=ps.value.trim().toLowerCase().replace(/^@/,'');document.querySelectorAll('#playersList [data-q]').forEach(r=>{r.style.display=(!q||r.dataset.q.includes(q))?'':'none';});});
  document.querySelectorAll('[data-pick-coins]').forEach(b=>b.addEventListener('click',()=>{const f=$('coinForm');if(!f)return;f.elements.user_id.value=b.dataset.pickCoins||'';f.scrollIntoView({behavior:'smooth',block:'center'});}));
@@ -2606,13 +2639,16 @@ async function openCase(id){
  },3400);
 }
 async function initTgProfile(){
- const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(!u||!myRole)return;
- const nick=u.username||[u.first_name,u.last_name].filter(Boolean).join(' ');
+ const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(!u||!u.id||!myRole)return;
+ const flag='mt_tgprof_'+meId;
+ try{if(localStorage.getItem(flag))return;}catch(_){}
+ const nick=[u.first_name,u.last_name].filter(Boolean).join(' ').trim()||u.username||'';
  const needName=!myRole.display_name&&!!nick,needAv=!myRole.avatar_url&&!!u.photo_url;
- if(!needName&&!needAv)return;
+ if(!needName&&!needAv){try{localStorage.setItem(flag,'1');}catch(_){}return;}
  try{
   const saved=await api('rpc/update_own_profile',{method:'POST',body:{p_user_id:String(meId),p_display_name:needName?nick:(myRole.display_name||null),p_bio:myRole.bio||null,p_avatar_url:needAv?u.photo_url:(myRole.avatar_url||null),p_avatar_frame:myRole.avatar_frame||'default',p_banner_url:myRole.banner_url||null,p_game_phone:myRole.game_phone||null}});
   if(Array.isArray(saved)&&saved[0])myRole=saved[0];else{if(needName)myRole.display_name=nick;if(needAv)myRole.avatar_url=u.photo_url;}
+  try{localStorage.setItem(flag,'1');}catch(_){}
   renderProfile();
  }catch(_){}
 }
@@ -2757,7 +2793,7 @@ async function openAdminCenter() {
   <div class="admin-stat"><div class="stat"><b>${count}</b><span>Объявлений на площадке</span></div><div class="stat"><b>${adminsOnly.length}</b><span>Админов (7–10 ур.)</span></div></div>
   <div class="panel" style="margin:12px 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>Администрация</b><span class="small muted">7–10 ур.</span></div><div style="display:flex;flex-direction:column;gap:8px">${adminStaffHtml}</div></div>
   <div class="notice" style="margin:12px 0">Доступные действия зависят от иерархии. Нельзя изменять игроков равного или более высокого уровня, кроме Владельца.</div>
-  <div class="panel" style="margin:12px 0"><button class="btn" type="button" id="broadcastBtn" style="margin-top:0">Рассылка всем игрокам</button><button class="btn secondary" type="button" id="syncTgBtn">Подтянуть ники и аватарки из Telegram</button></div>
+  <button type="button" class="bc-entry" id="broadcastBtn"><span class="bc-entry-ic">📢</span><span class="bc-entry-tx"><b>Рассылка всем игрокам</b><small>Личное сообщение от бота со звуком</small></span><span class="bc-entry-go">›</span></button>
    <div class="panel" style="margin:12px 0"><b>Монеты игроку</b><form id="coinForm" style="margin-top:10px"><label class="field-label">Telegram ID игрока</label><input class="field" name="user_id" required placeholder="ID пользователя"><label class="field-label">Сколько (со знаком минус — списать)</label><input class="field" name="amount" type="number" required placeholder="Например 500"><label class="field-label">Причина</label><input class="field" name="note" maxlength="80" placeholder="Необязательно"><button class="btn" type="submit">Применить</button></form></div>
    <div class="panel" style="margin:12px 0"><b>Выдать должность</b><form id="rankForm" style="margin-top:10px"><label class="field-label">Telegram ID игрока</label><input class="field" name="user_id" required placeholder="ID пользователя"><label class="field-label">Новый ранг</label><select class="field" name="rank">${rankOptions}</select><button class="btn" type="submit">Выдать ранг</button></form></div>
   <div class="panel" style="margin:12px 0"><b>Статус стажа</b><form id="tenureForm" style="margin-top:10px"><label class="field-label">Telegram ID игрока</label><input class="field" name="user_id" id="tenureTargetId" required placeholder="ID пользователя"><label class="field-label">Статус</label><select class="field" name="tag" id="tenureTagSelect">${tenureOptions}</select><button class="btn" type="submit">Выдать статус</button></form></div>
