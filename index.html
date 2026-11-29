@@ -406,6 +406,24 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .roll-it.purple .ri-bar{background:linear-gradient(90deg,var(--accent),var(--accent2))}.roll-it.gold .ri-bar{background:linear-gradient(90deg,var(--yellow),#f59e0b)}
 .roll-res{padding:18px;border-radius:22px;border:1px solid color-mix(in srgb,var(--yellow) 50%,var(--line));background:radial-gradient(100% 120% at 50% 0%,rgba(245,208,97,.22),transparent 70%),var(--card2);font-size:20px;font-weight:900}
 .roll-res small{display:block;font-size:10px;letter-spacing:1.3px;color:var(--muted);margin-bottom:6px;font-weight:800}
+
+/* ===== Liquid Glass + Market tools ===== */
+body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+#bottomNav{position:fixed!important;left:12px!important;right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:696px!important;margin:0 auto!important;min-height:0!important;height:68px!important;padding:6px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;align-items:stretch!important;overflow:hidden!important;border-radius:999px!important;background:rgba(28,28,34,.58)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px .5px rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.45)!important}
+#bottomNav .nav-item{position:relative;z-index:2;width:100%!important;height:54px!important;min-width:0!important;margin:0!important;padding:0 2px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;color:rgba(255,255,255,.68)!important;font-size:10px!important;white-space:nowrap!important;overflow:visible!important}
+#bottomNav .nav-item.active{color:#fff!important}.nav-item .nav-icon{font-size:20px!important;line-height:1}.nav-item.sell .nav-icon{width:auto!important;height:auto!important;background:none!important;box-shadow:none!important;font-size:24px!important}
+.nav-liquid-pill{position:absolute;z-index:1;left:6px;top:6px;width:20%;height:54px;border-radius:999px;pointer-events:none;opacity:0;transform:translateX(var(--pill-x,0px));transition:transform .48s cubic-bezier(.34,1.56,.64,1),width .48s cubic-bezier(.34,1.56,.64,1),opacity .18s ease;background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.07) 45%,rgba(160,190,255,.14));border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 5px rgba(255,255,255,.08),0 3px 12px rgba(0,0,0,.22),0 0 13px rgba(122,190,255,.13)}
+.nav-liquid-pill:before{content:"";position:absolute;inset:1px;border-radius:inherit;background:linear-gradient(115deg,rgba(112,210,255,.17),transparent 30%,rgba(255,198,112,.16) 65%,rgba(190,130,255,.2));filter:blur(5px)}.nav-liquid-pill:after{content:"";position:absolute;left:18%;right:18%;top:3px;height:12px;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(5px)}
+#bottomNav.is-moving .nav-liquid-pill{transform:translateX(var(--pill-x,0px)) scaleX(1.08) scaleY(.95)}
+.page.active{animation:pageFadeIn .22s ease both}@keyframes pageFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.market-search-row{display:flex;gap:8px;align-items:center}.market-search-row .search{min-width:0;flex:1}.hunt-btn{width:50px;height:50px;flex:0 0 50px;border-radius:16px;background:var(--card2);border:1px solid var(--line);font-size:21px}.hunt-btn.on{background:rgba(245,208,97,.18);border-color:var(--yellow)}
+.price-range-panel{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--card2) 60%,transparent)}.price-range-fields{display:grid;grid-template-columns:1fr 1fr 34px;gap:7px;align-items:end}.price-range-fields label{min-width:0}.price-range-fields label span{display:block;color:var(--muted);font-size:10px;font-weight:700;margin:0 0 4px 3px}.price-range-fields input{width:100%;min-width:0;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:#fff;padding:0 9px;outline:none;font-size:13px}.price-range-fields button{height:38px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.price-presets{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.price-presets button{white-space:nowrap;border-radius:999px;padding:7px 10px;background:var(--bg);border:1px solid var(--line);font-size:10px;color:var(--muted)}.hunt-subscriptions{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.hunt-subscriptions button{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:10px;color:var(--text)}.hunt-found-banner{padding:12px;border-radius:15px;margin:8px 0;background:linear-gradient(120deg,#8b5cf6,#db2777);font-size:13px;font-weight:800;box-shadow:0 8px 24px #0005}.hunt-found-banner button{float:right;border-radius:9px;padding:6px 9px;background:#fff;color:#26143d;font-weight:800;font-size:11px}
+.quick-phrases{display:flex;gap:6px;overflow-x:auto;padding:7px 0;scrollbar-width:none}.quick-phrases button{white-space:nowrap;padding:7px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:11px}.chat-attach{width:48px!important;flex:0 0 48px!important;background:var(--card2)!important;border:1px solid var(--line)!important}.chat-tools-row{display:flex;gap:7px;align-items:center;margin-top:7px}.chat-tools-row button{padding:9px 12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:12px;font-weight:800}.bubble-img{display:block;max-width:220px;max-height:220px;border-radius:12px;margin:4px 0;object-fit:cover;cursor:zoom-in}.lot-message-card{background:var(--card2);border:1px solid var(--accent);border-radius:14px;padding:10px;margin:4px 0;min-width:180px}.lot-message-card img{width:100%;height:100px;object-fit:cover;border-radius:9px}.lot-message-card button{margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--accent);font-weight:800;font-size:11px}
+@media(max-width:380px){#bottomNav{height:64px!important}.nav-liquid-pill{height:50px}.price-presets button{padding:6px 8px}}
+
+
+.streak-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}.streak-day{padding:7px 2px;text-align:center;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:9px;color:var(--muted)}.streak-day b{display:block;font-size:12px;color:var(--yellow);margin-top:3px}.streak-day.done{border-color:var(--green);background:rgba(82,214,160,.12);color:var(--green)}
+.send-row .chat-attach{width:48px!important;flex:0 0 48px!important}
 </style>
 </head>
 <body>
@@ -415,7 +433,10 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   <main>
     <section id="marketPage" class="page active">
       <div class="section-title">Объявления</div>
-      <input id="searchInput" class="search" placeholder="Поиск по названию или нику" autocomplete="off">
+      <div class="market-search-row"><input id="searchInput" class="search" placeholder="Поиск по названию или нику" autocomplete="off"><button type="button" class="hunt-btn" id="huntToggle" title="Подписаться на поиск">🔔</button></div>
+      <div class="price-range-panel"><div class="price-range-fields"><label><span>Цена от</span><input id="priceMinInput" inputmode="numeric" placeholder="0" autocomplete="off"></label><label><span>Цена до</span><input id="priceMaxInput" inputmode="numeric" placeholder="Без лимита" autocomplete="off"></label><button type="button" id="priceRangeClear" aria-label="Сбросить цену">✕</button></div><div class="price-presets"><button type="button" data-price-preset="max500">До 500к</button><button type="button" data-price-preset="max5m">До 5 млн</button><button type="button" data-price-preset="min10m">От 10 млн</button><button type="button" data-price-preset="clear">Сбросить</button></div></div>
+      <div id="huntSubscriptions" class="hunt-subscriptions"></div>
+      <div id="huntFoundBanner" class="hunt-found-banner" style="display:none"></div>
       <div id="categories" class="categories"></div>
       <div id="dealFilters" class="filters"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px">
@@ -471,8 +492,8 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
         <div class="small muted">Уровень доступа</div><div id="profileLevel" style="font-weight:850;margin-top:4px">1/10</div>
       </div>
       <div class="panel coin-card" id="coinCard">
-        <div class="coin-top"><div><div class="small muted">Баланс</div><div class="coin-bal"><span id="coinBalance">0</span> <small>монет</small></div></div><button type="button" class="btn coin-daily" id="dailyBtn">Бонус за вход</button></div>
-        <div class="coin-actions"><button type="button" class="btn secondary" id="shopBtn">Магазин</button><button type="button" class="btn secondary" id="casesBtn">Кейсы</button></div>
+        <div class="coin-top"><div><div class="small muted">Баланс</div><div class="coin-bal"><span id="coinBalance">0</span> <small>монет</small></div></div><button type="button" class="btn coin-daily" id="dailyBtn">Забрать бонус</button></div>
+        <div id="streakCalendar" class="streak-calendar"></div><div class="coin-actions"><button type="button" class="btn secondary" id="shopBtn">Магазин</button><button type="button" class="btn secondary" id="casesBtn">Кейсы</button></div>
         <div class="small muted" id="coinHint" style="margin-top:10px">Монеты дают за вход, за подтверждённые сделки и из кейсов.</div>
       </div>
       <div id="adminButtonWrap"></div>
@@ -505,6 +526,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
         <button type="button" class="chip" data-pcat="Бизнес" style="padding:7px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap">Бизнес</button>
         <button type="button" class="chip" data-pcat="Другое" style="padding:7px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap">Другое</button>
       </div>
+      <div id="priceTrendsCard" class="panel" style="margin-top:4px"><b>🔥 Тренды за 7 дней</b><div class="small muted" style="margin-top:5px">Собираем динамику средней цены…</div></div>
       <div id="priceStatsList" style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
         <div class="loading">Загружаем аналитику цен…</div>
       </div>
@@ -512,7 +534,7 @@ body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   </main>
 </div>
 
-<nav class="bottom-nav" id="bottomNav">
+<nav class="bottom-nav" id="bottomNav"><div class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></div>
   <button class="nav-item active" data-page="marketPage"><span class="nav-icon">🏪</span><span>Рынок</span></button>
   <button class="nav-item" data-page="pricesPage" id="pricesNavBtn"><span class="nav-icon">📊</span><span>Цены</span></button>
   <button class="nav-item sell" id="sellNav"><span class="nav-icon">+</span><span>Продать</span></button>
@@ -665,6 +687,15 @@ function toggleFav(id, e) {
  renderAds();
 }
 
+
+const HUNT_KEY='rp_market_hunts_v1';
+function huntList(){try{return JSON.parse(localStorage.getItem(HUNT_KEY)||'[]').filter(x=>x&&x.word);}catch(_){return[];}}
+function saveHunts(a){try{localStorage.setItem(HUNT_KEY,JSON.stringify(a.slice(0,20)));}catch(_){}renderHunts();}
+function renderHunts(){const el=$('huntSubscriptions');if(!el)return;const a=huntList();el.innerHTML=a.length?'<span class="small muted" style="align-self:center">🔔 Подписки:</span>'+a.map((x,i)=>'<button type="button" data-hunt-del="'+i+'">'+escapeHTML(x.word)+' ×</button>').join(''):'';el.querySelectorAll('[data-hunt-del]').forEach(b=>b.onclick=()=>{const v=huntList();v.splice(Number(b.dataset.huntDel),1);saveHunts(v);});}
+function huntNotify(newRows){const subs=huntList();if(!subs.length||!Array.isArray(newRows)||!newRows.length)return;for(const a of newRows){const title=String(a.title||'').toLowerCase(),desc=String(a.description||a.desc||'').toLowerCase();const hit=subs.find(x=>(title+' '+desc).includes(String(x.word).toLowerCase()));if(hit){const box=$('huntFoundBanner');if(box){box.style.display='block';box.innerHTML='🎯 Найден лот по вашей подписке «'+escapeHTML(hit.word)+'»! <button type="button" id="huntOpenAd">Открыть</button><div style="clear:both"></div><div style="font-weight:600;margin-top:5px">'+escapeHTML(a.title||'Объявление')+' · '+escapeHTML(formatPrice(a.price))+'</div>';$('huntOpenAd').onclick=()=>openAd(a.id);}break;}}}
+function updateNavPill(){const nav=$('bottomNav'),pill=$('navLiquidPill');if(!nav||!pill)return;const active=nav.querySelector('.nav-item.active');if(!active)return;const nr=nav.getBoundingClientRect(),ar=active.getBoundingClientRect();const x=ar.left-nr.left;const w=ar.width;nav.classList.add('is-moving');pill.style.width=w+'px';pill.style.setProperty('--pill-x',x+'px');pill.style.opacity='1';clearTimeout(updateNavPill._t);updateNavPill._t=setTimeout(()=>nav.classList.remove('is-moving'),500);}
+function formatPriceInput(el){const n=parseNumericPrice(el.value);el.value=n===null?'':formatSpacedDigits(n);}
+function applyPricePreset(k){const min=$('priceMinInput'),max=$('priceMaxInput');if(k==='max500'){min.value='';max.value='500 000';}else if(k==='max5m'){min.value='';max.value='5 000 000';}else if(k==='min10m'){min.value='10 000 000';max.value='';}else{min.value='';max.value='';}renderAds();}
 function renderAds() {
  if ($('profileDealsTotal') && typeof meId !== 'undefined') {
   $('profileDealsTotal').textContent = Array.isArray(ads) ? ads.filter(a => String(a.seller_id) === String(meId)).length : 0;
@@ -674,7 +705,8 @@ function renderAds() {
   const cat=selectedCategory==='Все'||a.category===selectedCategory||(selectedCategory==='Бизнесы'&&a.category==='Предприятие');
   const deal=selectedDeal==='Все'||(selectedDeal==='❤️ Избранное'?favIds.has(String(a.id)):a.type===selectedDeal);
   const search=!q||String(a.title||'').toLowerCase().includes(q)||String(a.description||'').toLowerCase().includes(q)||String(a.seller_name||'').toLowerCase().includes(q)||String((chatProfilesCache.get(String(a.seller_id))||{}).display_name||'').toLowerCase().includes(q);
-  return cat&&deal&&search;
+  const price=parseNumericPrice(a.price);const min=parseNumericPrice($('priceMinInput')?.value);const max=parseNumericPrice($('priceMaxInput')?.value);const minOk=min===null||(price!==null&&price>=min);const maxOk=max===null||(price!==null&&price>0&&price<=max);
+  return cat&&deal&&search&&minOk&&maxOk;
  });
  const sortMode = $('sortSelect') ? $('sortSelect').value : 'new';
  if (sortMode === 'cheap' || sortMode === 'expensive') {
@@ -746,10 +778,17 @@ async function openDeletedAdsModal() {
   row.append(bR, bX); card.appendChild(row); body.appendChild(card);
  });
 }
+let adsInitialized=false;
 async function loadAds() {
  try {
+  const previousIds=new Set((ads||[]).map(a=>String(a.id)));
   ads = await loadAdsRows();
-   renderAds();
+  const startParam=String(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param||new URLSearchParams(location.search).get('startapp')||'');
+  if(startParam.startsWith('ad_')){const linkedId=startParam.slice(3);const linked=ads.find(a=>String(a.id)===linkedId);if(linked){setTimeout(()=>openAd(linked.id),250);}}
+  const newlyAdded=adsInitialized?ads.filter(a=>!previousIds.has(String(a.id))):[];
+  adsInitialized=true;
+  renderAds();
+  huntNotify(newlyAdded);
    fetchProfiles(ads.map(a => a.seller_id)).then(() => { if ($('searchInput') && $('searchInput').value.trim()) renderAds(); }).catch(() => {});
  } catch(e) {
   const grid = $('adsGrid');
@@ -1020,10 +1059,12 @@ function openAd(id) {
   <div class="seller-row" id="sellerInfoBox"><div style="display:flex;align-items:center;gap:10px"><div id="sellerAvatarBox" class="avatar" style="overflow:hidden;flex-shrink:0">${escapeHTML((ad.seller_name||'И')[0].toUpperCase())}</div><div><div class="small muted">Продавец</div><b>${escapeHTML(ad.seller_name||'Игрок')}</b><div id="sellerStatsLine" class="small muted" style="margin-top:2px">Загрузка статистики…</div><div><span class="rank" style="color:${sellerRank.color};background:${sellerRank.bg}">${escapeHTML(sellerRank.name)}</span><span id="sellerTenure"></span></div></div></div><div class="small muted">ID: ${escapeHTML(ad.seller_id)}</div></div>
   <div id="sellerBioBox" class="small muted" style="margin-top:8px;padding:0 4px"></div>
   <div id="adMarketPriceHint" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12px"></div>
+  <button class="btn secondary" id="shareAdBtn">📤 Поделиться лотом</button>
   <button class="btn secondary" id="modalFavBtn">${favIds.has(String(ad.id))?'❤️ В избранном (убрать)':'🤍 Добавить в избранное'}</button>
   ${sellerCanBeMessaged?'<button class="btn" id="messageSeller">💬 Написать продавцу</button>':''}
   ${canDelete?'<button class="btn danger" id="deleteAd">Удалить объявление</button>':''}
  `);
+ if ($('shareAdBtn')) $('shareAdBtn').onclick=()=>{const url=window.location.origin+window.location.pathname+'?startapp=ad_'+encodeURIComponent(ad.id);const txt=[ad.title,ad.category||'Товар',formatPrice(ad.price)].join(' · ');const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt);if(tg&&tg.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener');};
  if ($('modalFavBtn')) $('modalFavBtn').addEventListener('click',()=>{
   toggleFav(ad.id);
   $('modalFavBtn').textContent = favIds.has(String(ad.id)) ? '❤️ В избранном (убрать)' : '🤍 Добавить в избранное';
@@ -1090,6 +1131,7 @@ async function loadPriceHistory(force = false) {
    query: '?select=id,category,title,server,price,created_at&order=created_at.desc&limit=2000'
   });
   priceHistoryCache = Array.isArray(rows) ? rows : [];
+  renderPriceTrends();
   renderPriceStats();
  } catch (e) {
   if (listEl) listEl.innerHTML = '<div class="panel small muted">Не удалось загрузить историю цен. Проверьте таблицу price_history.</div>';
@@ -1097,6 +1139,8 @@ async function loadPriceHistory(force = false) {
 }
 
 const PRICE_CATS = ['Недвижимость', 'Автомобили', 'Одежда', 'Аксессуары', 'Бизнес', 'Другое'];
+
+function renderPriceTrends(){const box=$('priceTrendsCard');if(!box)return;const cutoff=Date.now()-7*864e5,oldCut=Date.now()-14*864e5;const groups=new Map();(priceHistoryCache||[]).forEach(r=>{const p=Number(r.price||0),t=new Date(r.created_at||0).getTime(),k=String(r.title||'').trim().toLowerCase();if(!k||p<=0||!t)return;if(!groups.has(k))groups.set(k,{title:r.title,now:[],old:[]});const g=groups.get(k);if(t>=cutoff)g.now.push(p);else if(t>=oldCut)g.old.push(p);});const ranked=Array.from(groups.values()).filter(g=>g.now.length&&g.old.length).map(g=>({title:g.title,pct:Math.round(((g.now.reduce((a,b)=>a+b,0)/g.now.length)/(g.old.reduce((a,b)=>a+b,0)/g.old.length)-1)*100)})).sort((a,b)=>Math.abs(b.pct)-Math.abs(a.pct)).slice(0,3);box.innerHTML='<b>🔥 Тренды за 7 дней</b>'+(ranked.length?ranked.map(x=>'<div style="display:flex;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px"><span>'+escapeHTML(x.title)+'</span><b style="color:'+(x.pct>=0?'var(--green)':'var(--danger)')+'">'+(x.pct>0?'+':'')+x.pct+'%</b></div>').join(''):'<div class="small muted" style="margin-top:5px">Пока недостаточно истории за предыдущие 14 дней для сравнения.</div>');}
 
 function renderPriceStats() {
  const listEl = $('priceStatsList');
@@ -2310,7 +2354,10 @@ function msgHTML(m,head){
  else meta='<span class="b-time">'+escapeHTML(formatChatTime(m.created_at))+(mine?' <span class="b-check">✓</span>':'')+'</span>';
  const av=head?avatarHTML(pr,sid,name,36):'<div class="av-spacer"></div>';
  const nick=head?'<div class="msg-author" data-uid="'+escapeHTML(sid)+'" style="color:'+(mine?'#e6d6ff':nickColor(sid))+'">'+escapeHTML(name)+'</div>':'';
- return '<div class="msg-row'+(mine?' mine':'')+(head?' first':'')+'">'+av+'<div class="bubble pv'+(mine?' mine':'')+(p?' pending':'')+'">'+nick+'<div class="b-line"><span class="b-text">'+escapeHTML(m.text)+'</span>'+meta+'</div></div></div>';
+ let content=escapeHTML(m.text||'');const im=String(m.text||'').match(/^\[IMG\](https?:\/\/[^\s]+)\[\/IMG\]$/);const lot=String(m.text||'').match(/^\[LOT\]([^\[]+)\[\/LOT\]$/);
+ if(im)content='<img class="bubble-img" src="'+escapeHTML(im[1])+'" alt="Фото" data-full-image="'+escapeHTML(im[1])+'">';
+ else if(lot){const a=(ads||[]).find(x=>String(x.id)===String(lot[1]));content=a?'<div class="lot-message-card">'+((a.images&&a.images[0])||a.image_url?'<img src="'+escapeHTML((a.images&&a.images[0])||a.image_url)+'" alt="">':'')+'<b>'+escapeHTML(a.title)+'</b><div style="color:var(--yellow);font-weight:800;margin-top:4px">'+escapeHTML(formatPrice(a.price))+'</div><div class="small muted">'+escapeHTML(a.seller_name||name)+'</div><button type="button" data-open-lot="'+escapeHTML(a.id)+'">👀 Посмотреть лот</button></div>':'Объявление больше недоступно';}
+ return '<div class="msg-row'+(mine?' mine':'')+(head?' first':'')+'">'+av+'<div class="bubble pv'+(mine?' mine':'')+(p?' pending':'')+'">'+nick+'<div class="b-line"><span class="b-text">'+content+'</span>'+meta+'</div></div></div>';
 }
 function trackDoneDeals(){
  const n=Array.from(curDeals.values()).filter(d=>d.st==='done').length;
@@ -2391,14 +2438,15 @@ function openChat(chat){
  const sub=chat.global?'Общение игроков':(chat.support?(chat.ad_title||'Техподдержка'):(pr&&(pr.last_seen_at||pr.updated_at)?lastSeenText(pr):''));
  const ad=priv?(ads||[]).find(a=>String(a.title||'')===String(chat.ad_title||'')):null;
  const img=ad&&((ad.images&&ad.images[0])||ad.image_url);
- const strip=priv?'<div class="deal-strip"><div class="ds-thumb">'+(img?'<img src="'+escapeHTML(img)+'" alt="">':escapeHTML((ad&&ad.emoji)||'💼'))+'</div><div class="ds-title">'+escapeHTML(chat.ad_title&&chat.ad_title!=='Личный чат'?chat.ad_title:'Личный диалог')+'</div>'+(ad?'<div class="ds-price">'+escapeHTML(formatPrice(ad.price))+'</div>':'')+'<button type="button" id="dealBtn" class="ds-btn">Договорились</button></div>':'';
+ const strip=priv?'<div class="deal-strip"><div class="ds-thumb">'+(img?'<img src="'+escapeHTML(img)+'" alt="">':escapeHTML((ad&&ad.emoji)||'💼'))+'</div><button type="button" class="ds-title" id="chatAdTitleBtn" style="background:none;color:inherit;text-align:left;padding:0">'+escapeHTML(chat.ad_title&&chat.ad_title!=='Личный чат'?chat.ad_title:'Личный диалог')+'</button>'+(ad?'<div class="ds-price">'+escapeHTML(formatPrice(ad.price))+'</div>':'')+'<button type="button" id="dealBtn" class="ds-btn">Договорились</button></div>':'';
  const menu='<div class="chat-menu" id="chatMenu">'+(priv?'<button type="button" id="chatProfileBtn">👤 Профиль собеседника</button><button type="button" id="chatReportBtn">🚩 Пожаловаться на диалог</button>':'')+(canDelete?'<button type="button" class="danger" id="deleteChatBtn">🗑️ Удалить чат</button>':'')+'</div>';
  $('modalBody').innerHTML=(nativeBack?'':'<div class="chat-head1"><button type="button" class="chat-back" id="chatBackBtn" aria-label="Закрыть чат">‹ Назад</button></div>')
   +'<div class="chat-head2">'+(hasMenu?'<div class="chat-menu-wrap"><button type="button" class="chat-menu-btn" id="chatMenuBtn" aria-label="Меню чата">⋮</button>'+menu+'</div>':'')
   +'<div class="chat-who"><strong>'+escapeHTML(chat.display_name||'Чат')+'</strong><span id="chatSub" class="chat-seen">'+escapeHTML(sub)+'</span></div><div id="chatHeadAv" class="chat-head-av">'+av+'</div></div>'
-  +strip+'<div id="messagesBox" class="messages"><div class="loading">Загружаем сообщения…</div></div><div id="dealPanel"></div><form id="sendMessageForm" class="send-row"><input class="field" name="text" maxlength="600" placeholder="Напишите сообщение..." autocomplete="off"><button type="submit" aria-label="Отправить">→</button></form>';
+  +strip+(priv?'<div class="quick-phrases" id="quickPhrases">'+['Ещё актуально?','Какой край цены?','Где встретимся в игре?','Готов забрать сейчас'].map(t=>'<button type="button">'+t+'</button>').join('')+'</div>':'')+'<div id="messagesBox" class="messages"><div class="loading">Загружаем сообщения…</div></div><div id="dealPanel"></div>'+(chat.global?'<div class="chat-tools-row"><button type="button" id="myLotBtn">🏷️ Мой лот</button></div>':'')+'<form id="sendMessageForm" class="send-row"><button type="button" class="chat-attach" id="chatAttachBtn" aria-label="Прикрепить фото">📷</button><input type="file" id="chatPhotoInput" accept="image/*" hidden><input class="field" name="text" maxlength="600" placeholder="Напишите сообщение..." autocomplete="off"><button type="submit" aria-label="Отправить">→</button></form>';
  if($('chatBackBtn'))$('chatBackBtn').onclick=closeModal;
  if($('dealBtn'))$('dealBtn').onclick=openProposeDealModal;
+ if($('chatAdTitleBtn')&&ad)$('chatAdTitleBtn').onclick=()=>openAd(ad.id);
  const mb=$('chatMenuBtn'),mn=$('chatMenu');
  if(mb&&mn){mb.onclick=e=>{e.stopPropagation();mn.classList.toggle('open');};if(window.__chatMenuClose)$('modalBody').removeEventListener('click',window.__chatMenuClose);window.__chatMenuClose=e=>{if(!e.target.closest('#chatMenuBtn,#deleteChatBtn'))mn.classList.remove('open');};$('modalBody').addEventListener('click',window.__chatMenuClose);}
  if($('chatProfileBtn'))$('chatProfileBtn').onclick=()=>openPublicProfile(peer);
@@ -2407,17 +2455,26 @@ function openChat(chat){
  const delBtn=$('deleteChatBtn');
  if(delBtn){let armed=false,timer=null;delBtn.onclick=()=>{if(!armed){armed=true;delBtn.textContent='Точно удалить? Нажмите ещё раз';timer=setTimeout(()=>{armed=false;if($('deleteChatBtn'))$('deleteChatBtn').textContent='🗑️ Удалить чат';},3500);return;}clearTimeout(timer);deleteCurrentChat();};}
  $('messagesBox').addEventListener('click',e=>{
+  const lot=e.target.closest('[data-open-lot]');if(lot){openAd(lot.dataset.openLot);return;}
+  const photo=e.target.closest('[data-full-image]');if(photo){showModal('Фото','<img src="'+escapeHTML(photo.dataset.fullImage)+'" style="width:100%;height:auto;border-radius:14px">');return;}
   const db=e.target.closest('[data-deal]');if(db){dealClick(db);return;}
   const a=e.target.closest('[data-uid]');if(a){openPublicProfile(a.dataset.uid);return;}
   const r=e.target.closest('[data-retry]');if(r){const p=pending.find(x=>x.id===r.dataset.retry);if(p){p.state='send';renderMsgs();deliver(p);}}
  });
  $('sendMessageForm').addEventListener('submit',sendMessage);
+ const qp=$('quickPhrases');if(qp)qp.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=$('sendMessageForm')?.elements.text;if(i){i.value=b.textContent;i.focus();}});
+ if($('chatAttachBtn'))$('chatAttachBtn').onclick=()=>$('chatPhotoInput').click();
+ if($('chatPhotoInput'))$('chatPhotoInput').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const url=await uploadChatPhoto(f);const p={id:'p'+Date.now(),key:activeChat.key,text:'[IMG]'+url+'[/IMG]',chat:activeChat,state:'send'};pending.push(p);renderMsgs(true);await deliver(p);}catch(err){toast('Не удалось загрузить фото: '+err.message);}finally{e.target.value='';}};
+ if($('myLotBtn'))$('myLotBtn').onclick=openMyLotPicker;
  $('modalWrap').classList.add('chat-fullscreen');
  if(nativeBack){tgBackFn=closeModal;try{tg.BackButton.onClick(tgBackFn);tg.BackButton.show();}catch(_){}}
  if(tg&&tg.isFullscreen)document.documentElement.style.setProperty('--chat-min-top','96px');
  loadMessages();let tk=0;chatTimer=setInterval(()=>{loadMessages();if(++tk%10===0)refreshPeerSeen(chat);},3000);
  if(priv)refreshPeerSeen(chat);
 }
+
+async function uploadChatPhoto(file){if(!file||!file.type.startsWith('image/'))throw new Error('Выберите изображение');const blob=await compressImage(file,1000,0.78);const base='https://zhakfkqqurjlqdthsnhz.supabase.co';const fn='chat/'+encodeURIComponent(String(meId))+'_'+Date.now()+'.jpg';const up=await fetch(base+'/storage/v1/object/avatars/'+fn,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'image/jpeg','x-upsert':'true'},body:blob});if(!up.ok)throw new Error('Storage '+up.status+': '+(await up.text()).slice(0,120));return base+'/storage/v1/object/public/avatars/'+fn;}
+function openMyLotPicker(){const targetChat=activeChat;const mine=(ads||[]).filter(a=>String(a.seller_id)===String(meId)&&!a.deleted_at);if(!mine.length){toast('У вас нет активных объявлений');return;}showModal('Выберите свой лот',mine.map(a=>'<button type="button" class="chat-item" data-send-lot="'+escapeHTML(a.id)+'"><span style="font-size:24px">🏷️</span><span class="chat-meta"><strong>'+escapeHTML(a.title)+'</strong><span>'+escapeHTML(formatPrice(a.price))+'</span></span></button>').join(''));$('modalBody').querySelectorAll('[data-send-lot]').forEach(b=>b.onclick=async()=>{const a=mine.find(x=>String(x.id)===b.dataset.sendLot);if(!a||!targetChat)return;const p={id:'p'+Date.now(),key:targetChat.key,text:'[LOT]'+a.id+'[/LOT]',chat:targetChat,state:'send'};closeModal();openChat(targetChat);pending.push(p);renderMsgs(true);await deliver(p);});}
 async function loadMessages(){
  if(!activeChat||msgBusy)return;
  const chat=activeChat;msgBusy=true;const okAtStart=pending.filter(p=>p.state==='ok');
@@ -2632,6 +2689,7 @@ function renderCoins(){
  if($('coinPill'))$('coinPill').textContent='🪙 '+formatSpacedDigits(n);
  if($('coinBalance'))$('coinBalance').textContent=formatSpacedDigits(n);
  const d=$('dailyBtn');if(d){const done=dailyDone();d.disabled=done;d.textContent=done?'Бонус получен':'Забрать бонус';}
+ const sc=$('streakCalendar');if(sc){const rewards=[20,30,50,70,100,150,250],st=Math.max(0,Math.min(7,Number(myRole&&myRole.daily_streak)||0));sc.innerHTML=rewards.map((v,i)=>'<div class="streak-day '+(i<st?'done':'')+'">День '+(i+1)+'<b>+'+v+'</b></div>').join('');}
  if($('coinHint'))$('coinHint').textContent='Билетов на поднятие: '+(Number(myRole&&myRole.boost_tickets)||0)+'. Монеты дают за вход, за подтверждённые сделки и из кейсов.';
 }
 async function coinRpc(name,body){
@@ -2964,20 +3022,29 @@ function showPage(pageId) {
  if (pageId === 'chatsPage' && typeof loadChats === 'function') loadChats();
  if (pageId === 'pricesPage' && typeof loadPriceHistory === 'function') loadPriceHistory(false);
  if (pageId === 'profilePage' && typeof renderProfile === 'function') { renderProfile(); if (typeof refreshMyDeals === 'function') refreshMyDeals(); }
+ requestAnimationFrame(updateNavPill);
 }
 
 document.querySelectorAll('#bottomNav .nav-item[data-page]').forEach(btn => {
  btn.addEventListener('click', () => showPage(btn.dataset.page));
 });
+window.addEventListener('resize',()=>requestAnimationFrame(updateNavPill));
+window.addEventListener('load',()=>setTimeout(updateNavPill,80));
 
 if ($('sellNav')) {
  $('sellNav').addEventListener('click', () => {
+  document.querySelectorAll('#bottomNav .nav-item').forEach(b=>b.classList.remove('active'));$('sellNav').classList.add('active');requestAnimationFrame(updateNavPill);
   if (typeof openSellModal === 'function') openSellModal();
  });
 }
 
 
 if ($('searchInput')) $('searchInput').addEventListener('input', renderAds);
+if($('huntToggle'))$('huntToggle').onclick=()=>{const word=String($('searchInput').value||'').trim();if(!word){toast('Сначала введите ключевое слово в поиск');return;}const a=huntList();if(!a.some(x=>x.word.toLowerCase()===word.toLowerCase()))a.push({word,created_at:new Date().toISOString()});saveHunts(a);$('huntToggle').classList.add('on');toast('Подписка на «'+word+'» добавлена');};
+['priceMinInput','priceMaxInput'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',()=>{const pos=el.selectionStart;formatPriceInput(el);try{el.setSelectionRange(el.value.length,el.value.length);}catch(_){}renderAds();});}});
+if($('priceRangeClear'))$('priceRangeClear').onclick=()=>applyPricePreset('clear');
+document.querySelectorAll('[data-price-preset]').forEach(b=>b.onclick=()=>applyPricePreset(b.dataset.pricePreset));
+renderHunts();
 if ($('sortSelect')) $('sortSelect').addEventListener('change', renderAds);
 
 function openMyAdsModal() {
@@ -3017,10 +3084,12 @@ function openMyAdsModal() {
 async function init() {
  renderCategories();renderDealFilters();
  loadAds();
+ setTimeout(updateNavPill,100);
  loadProfilesCache();
   loadRole().then(ok => { if (ok) { startTenure(); startPresence(); refreshMyDeals(); initTgProfile(); setTimeout(() => { if (typeof loadChats === 'function') loadChats(); }, 700); } });
 }
 init();
+setInterval(()=>{if(document.visibilityState==='visible')loadAds();},45000);
 })();
 </script>
 </body>
