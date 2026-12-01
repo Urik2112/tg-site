@@ -846,6 +846,45 @@ button:focus:not(:focus-visible){outline:none}
 @keyframes rpIntro{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 .categories,.filters{scroll-behavior:smooth}
 .coin-pill{gap:6px}.coin-pill .ic{width:19px;height:19px;stroke-width:2.2}
+
+/* Theme-aware market surfaces: remove the old hard-coded purple palette from the catalogue. */
+#marketPage{
+ --market-glass:color-mix(in srgb,var(--card2) 82%,transparent);
+ --market-glass-edge:color-mix(in srgb,var(--line) 78%,transparent);
+}
+#marketPage .search,#marketPage .hunt-btn,#marketPage .filters,#marketPage .filter,
+#marketPage .cat-icon,#marketPage .price-range-panel,#marketPage .price-range-toggle,
+#marketPage #sortSelect{
+ background:color-mix(in srgb,var(--card2) 86%,var(--bg)) !important;
+ border-color:var(--line) !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.14) !important;
+}
+#marketPage .search,#marketPage #sortSelect{color:var(--text)!important}
+#marketPage .cat{color:var(--muted)!important}
+#marketPage .cat-icon{color:var(--text)!important}
+#marketPage .cat.selected .cat-icon,
+#marketPage .filter.selected,
+#marketPage .filter.active{
+ color:var(--on-accent,#fff)!important;
+ background:linear-gradient(135deg,var(--accent),var(--accent2)) !important;
+ border-color:color-mix(in srgb,var(--accent) 70%,white) !important;
+ box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 24%,transparent) !important;
+}
+#marketPage .filters{background:color-mix(in srgb,var(--card) 76%,var(--bg))!important}
+#marketPage .filter{background:color-mix(in srgb,var(--card2) 72%,transparent)!important;color:var(--muted)!important}
+#marketPage .filter.selected{color:var(--on-accent,#fff)!important}
+#marketPage .ad-card{
+ background:linear-gradient(155deg,color-mix(in srgb,var(--card2) 76%,var(--accent) 5%),var(--card)) !important;
+ border-color:var(--line)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 9px 23px rgba(0,0,0,.18)!important;
+}
+#marketPage .ad-art{background:linear-gradient(145deg,var(--card2),var(--bg))!important}
+#marketPage .empty,#marketPage .loading{
+ background:color-mix(in srgb,var(--card) 88%,var(--bg))!important;
+ border-color:var(--line)!important;
+}
+#marketPage .ad-card .server{background:color-mix(in srgb,var(--card2) 78%,transparent)!important}
+
 </style>
 </head>
 <body>
@@ -1044,9 +1083,11 @@ let activeChat = null, chatTimer = null, currentModalAd = null, rolesCache = [];
 const $ = id => document.getElementById(id);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rankFor = rank => {
- if (typeof rank === 'number') return RANKS.find(r=>r.level===rank) || RANKS[0];
- const s = String(rank || '').toLowerCase().trim();
- return RANKS.find(r=>r.name.toLowerCase()===s || r.name.toLowerCase().includes(s) || String(r.level)===s) || RANKS[0];
+ if (typeof rank === 'number' || /^\d+$/.test(String(rank||'').trim())) return RANKS.find(r=>r.level===Number(rank)) || RANKS[0];
+ const clean = value => String(value || '').toLocaleLowerCase('ru').replace(/^[^a-zа-яё0-9]+/i,'').replace(/\s+/g,' ').trim();
+ const s = clean(rank);
+ if (!s) return RANKS[0];
+ return RANKS.find(r=>clean(r.name)===s || clean(r.name).includes(s) || s.includes(clean(r.name))) || RANKS[0];
 };
 const rankLevel = rank => rankFor(rank).level;
 function toast(message) { $('toast').textContent=message; $('toast').classList.add('show'); setTimeout(()=>$('toast').classList.remove('show'),2600); }
@@ -1305,7 +1346,12 @@ async function loadAds() {
    renderAds();
    if($('marketStatus'))$('marketStatus').textContent='Найдено объявлений: '+ads.length;
    huntNotify(newlyAdded);
-   fetchProfiles(ads.map(a => a.seller_id)).then(() => { if ($('searchInput') && $('searchInput').value.trim()) renderAds(); }).catch(() => {});
+   fetchProfiles(ads.map(a => a.seller_id)).then(() => {
+    ads.forEach(a => { const profile=chatProfilesCache.get(String(a.seller_id)); if(profile && profile.rank) a.seller_rank=profile.rank; });
+    // Re-render dependent views with the current role data, not the role snapshot stored on an ad.
+    lastAdsSig='';
+    if ($('searchInput')) renderAds();
+   }).catch(e => console.warn('Не удалось обновить роли авторов объявлений:',e));
   } catch(e) {
    const grid = $('adsGrid');
    if (!grid) return;
@@ -1585,7 +1631,8 @@ function openAd(id){
 function openAdView(id) {
  const ad=ads.find(x=>String(x.id)===String(id)); if(!ad)return;
  currentModalAd=ad;
- const sellerRank=rankFor(ad.seller_rank);
+ const cachedSeller=chatProfilesCache.get(String(ad.seller_id));
+ const sellerRank=rankFor((cachedSeller&&cachedSeller.rank)||ad.seller_rank);
  const sellerCanBeMessaged=String(ad.seller_id)!==meId;
  const canDelete=canDeleteAd(ad);
  showModal('Объявление',`
@@ -1600,7 +1647,7 @@ function openAdView(id) {
   <div style="font-size:18px;font-weight:850;margin-bottom:8px">${escapeHTML(ad.title)}</div>
   <div class="small muted">${ad.server==='Торг возможен'?'🤝 Торг возможен':(ad.server==='Без торга'?'🔒 Без торга':'🤝 Торг по договорённости')}</div>
   <div class="detail-desc" style="margin-top:14px">${escapeHTML(ad.desc||ad.description||'Без описания.')}</div>
-  <div class="seller-row" id="sellerInfoBox"><div style="display:flex;align-items:center;gap:10px"><div id="sellerAvatarBox" class="avatar" style="overflow:hidden;flex-shrink:0">${escapeHTML((ad.seller_name||'И')[0].toUpperCase())}</div><div><div class="small muted">Продавец</div><b>${escapeHTML(ad.seller_name||'Игрок')}</b><div id="sellerStatsLine" class="small muted" style="margin-top:2px">Загрузка статистики…</div><div><span class="rank" style="color:${sellerRank.color};background:${sellerRank.bg}">${escapeHTML(sellerRank.name)}</span><span id="sellerTenure"></span></div></div></div><div class="small muted">ID: ${escapeHTML(ad.seller_id)}</div></div>
+  <div class="seller-row" id="sellerInfoBox"><div style="display:flex;align-items:center;gap:10px"><div id="sellerAvatarBox" class="avatar" style="overflow:hidden;flex-shrink:0">${escapeHTML((ad.seller_name||'И')[0].toUpperCase())}</div><div><div class="small muted">Продавец</div><b>${escapeHTML(ad.seller_name||'Игрок')}</b><div id="sellerStatsLine" class="small muted" style="margin-top:2px">Загрузка статистики…</div><div><span class="rank" id="sellerRankBadge" style="color:${sellerRank.color};background:${sellerRank.bg}">${escapeHTML(sellerRank.name)}</span><span id="sellerTenure"></span></div></div></div><div class="small muted">ID: ${escapeHTML(ad.seller_id)}</div></div>
   <div id="sellerBioBox" class="small muted" style="margin-top:8px;padding:0 4px"></div>
   <div id="adMarketPriceHint" style="display:none;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12px"></div>
   <button class="btn secondary" id="shareAdBtn">📤 Поделиться лотом</button>
@@ -1634,9 +1681,10 @@ function openAdView(id) {
   box.style.display = 'block';
   box.innerHTML = `📊 <b>Средняя цена по рынку:</b> ${formatMoneyShort(avg)} <span class="muted">(${nums.length} сдел.)</span>${diffBadge}`;
  }).catch(() => {});
- api('roles',{query:'?select=display_name,avatar_url,bio,deals_total,deals_success,first_seen_at,active_seconds,tenure_tag,tenure_override&user_id=eq.'+encodeURIComponent(ad.seller_id)+'&limit=1'}).then(r=>{
+ api('roles',{query:'?select=user_id,rank,display_name,avatar_url,bio,deals_total,deals_success,first_seen_at,active_seconds,tenure_tag,tenure_override&user_id=eq.'+encodeURIComponent(ad.seller_id)+'&limit=1'}).then(r=>{
   const sr = Array.isArray(r) ? r.at(0) : r;
   if (sr) {
+   if(sr.rank){ad.seller_rank=sr.rank;chatProfilesCache.set(String(ad.seller_id),Object.assign({},chatProfilesCache.get(String(ad.seller_id))||{},sr));const rb=$('sellerRankBadge'),rr=rankFor(sr.rank);if(rb){rb.textContent=rr.name;rb.style.color=rr.color;rb.style.background=rr.bg;}}
    if (sr.avatar_url && $('sellerAvatarBox')) $('sellerAvatarBox').innerHTML = '<img src="'+escapeHTML(sr.avatar_url)+'" style="width:100%;height:100%;object-fit:cover">';
    if ($('sellerStatsLine')) $('sellerStatsLine').textContent = 'Объявлений: '+(Array.isArray(ads) ? ads.filter(a => String(a.seller_id) === String(ad.seller_id)).length : 0)+' · Успешных: '+(sr.deals_success||0);
    recountDeals(ad.seller_id).then(n=>{const v=Math.max(Number(sr.deals_success)||0,n);if($('sellerStatsLine'))$('sellerStatsLine').textContent=$('sellerStatsLine').textContent.replace(/Успешных: \d+/,'Успешных: '+v);}).catch(()=>{});
@@ -3433,10 +3481,14 @@ async function openCase(id){
  const c=CASES.find(x=>x.id===id);if(!c||caseBusy)return;
  if(coins()<c.price){toast('Не хватает монет');return;}
  caseBusy=true;
+ document.querySelectorAll('[data-case]').forEach(b=>{b.disabled=true;b.textContent='Открываем…';});
  const r=await coinRpc('open_case',{p_user_id:String(meId),p_case:id});
- if(!r){caseBusy=false;return;}
- if(!r.ok){caseBusy=false;toast(r.error==='no_money'?'Не хватает монет':'Кейс не открылся');return;}
- myRole.coins=r.coins;myRole.boost_tickets=r.tickets;
+ if(!r){caseBusy=false;document.querySelectorAll('[data-case]').forEach(b=>{b.disabled=false;});return;}
+ if(!r.ok){caseBusy=false;document.querySelectorAll('[data-case]').forEach(b=>{b.disabled=false;});toast(r.error==='no_money'?'Не хватает монет':'Кейс не открылся');return;}
+ const settledCoins=Number(r.coins)||0;
+ let caseUiSettled=false;
+ const settleCaseUi=()=>{if(caseUiSettled)return;caseUiSettled=true;myRole.coins=settledCoins;renderCoins();caseBusy=false;};
+ myRole.boost_tickets=r.tickets;
  if(r.type==='frame'&&r.is_new!==false)myRole.owned_frames=(myRole.owned_frames||[]).concat(r.value);
  if(r.type==='bg'&&r.is_new!==false)myRole.owned_bgs=(myRole.owned_bgs||[]).concat(r.value);
  if(r.vip_until)myRole.vip_until=r.vip_until;
@@ -3457,7 +3509,7 @@ async function openCase(id){
  let lastIdx=-1,raf=0,t0=0;
  const ease=t=>1-Math.pow(1-t,4);
  const step=ts=>{
-  if(!$('kStrip'))return;
+  if(!$('kStrip')){settleCaseUi();return;}
   if(!t0)t0=ts;
   const k=Math.min(1,(ts-t0)/DUR),x=offset*ease(k);
   strip.style.transform='translate3d('+(-x)+'px,0,0)';
@@ -3466,7 +3518,7 @@ async function openCase(id){
   if(k<1)raf=requestAnimationFrame(step);else land();
  };
  const land=()=>{
-  caseBusy=false;
+  settleCaseUi();
   if(!$('kRes'))return;
   hit.classList.add('win');
   $('kFx').style.setProperty('--fx',pv.R.c);
