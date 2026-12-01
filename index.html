@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#130e24">
-<title>RP Маркет 08</title>
+<title>RP Маркет 08 · Economy 2.0</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#130e24;--card:#1f1938;--card2:#292248;--accent:#7b42f6;--accent2:#ec4899;--yellow:#f5d061;--text:#fff;--muted:#aaa2c5;--line:#3a3157;--danger:#ff657a;--green:#52d6a0}
@@ -745,6 +745,41 @@ select.ac-in{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .k-bg.none{background:var(--card2);border:2px dashed var(--line)}.k-bg.none::before{display:none}
 .k-bg.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
 .k-bg.lock{filter:grayscale(.85) brightness(.6)}.k-bg i{position:absolute;right:9px;top:7px;font-style:normal;font-size:16px;z-index:1}
+
+/* ECONOMY 2.0 — wallet & shop polish */
+.economy-wallet{position:relative;overflow:hidden;padding:18px!important;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));background:radial-gradient(120% 110% at 100% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 55%),linear-gradient(145deg,var(--card),var(--card2));}
+.ew-head{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}.ew-eyebrow{font-size:9px;letter-spacing:1.8px;font-weight:900;color:var(--accent);margin-bottom:7px}.ew-coin-art{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.2),transparent 55%),color-mix(in srgb,var(--yellow) 13%,var(--card2));border:1px solid color-mix(in srgb,var(--yellow) 32%,transparent);box-shadow:0 12px 30px rgba(0,0,0,.18);transform:rotate(8deg)}
+.economy-wallet .coin-bal{font-size:34px;letter-spacing:-1px;margin-top:3px}.economy-wallet .coin-bal small{font-size:15px}.ew-daily{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin-top:16px;border-radius:17px;background:color-mix(in srgb,var(--accent) 10%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line))}.ew-daily-copy{display:flex;flex-direction:column;gap:3px;min-width:0}.ew-daily-copy b{font-size:12px}.ew-daily-copy span{font-size:10px;color:var(--muted);line-height:1.35}.ew-daily .coin-daily{flex-shrink:0;padding:10px 12px;border-radius:13px;font-size:11px}.ew-streak-label{display:flex;justify-content:space-between;gap:8px;margin:14px 1px 8px;font-size:10px;font-weight:800}.ew-streak-label span:last-child{color:var(--muted);font-weight:600}.economy-wallet .streak-calendar{gap:5px}.economy-wallet .streak-day{border-radius:11px;padding:7px 2px;font-size:9px}.economy-wallet .streak-day b{font-size:11px}.ew-actions{display:grid;grid-template-columns:1.15fr 1fr;gap:9px;margin-top:14px}.ew-actions .btn{margin:0;border-radius:15px;padding:12px;font-size:12px;font-weight:850}.ew-actions .btn:first-child{box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 22%,transparent)}.ew-actions .btn span{margin-right:5px}.ew-foot{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:10px;color:var(--muted)}.ew-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 13%,transparent);flex:none}
+.econ-shop-head{padding:15px;border-radius:19px;background:radial-gradient(120% 130% at 100% 0%,rgba(123,66,246,.27),transparent 60%),var(--card2);border:1px solid var(--line);margin-bottom:13px}.econ-shop-head .esh-kicker{font-size:9px;letter-spacing:1.5px;color:var(--accent);font-weight:900}.econ-shop-head .esh-title{font-size:20px;font-weight:950;margin:4px 0}.econ-shop-head .esh-sub{font-size:11px;color:var(--muted);line-height:1.45}.econ-shop-section{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:900;margin:16px 2px 9px}.econ-shop-balance{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card2);margin-bottom:12px;font-size:12px}.econ-shop-balance b{color:var(--yellow);font-size:14px}
+
+/* Economy 2.0 */
+.econ-tabs{display:flex;gap:6px;padding:5px;background:var(--card2);border-radius:13px;margin:12px 0}
+.econ-tabs button{flex:1;border:0;border-radius:9px;padding:10px 5px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:800}
+.econ-tabs button.active{background:var(--card);color:var(--text);box-shadow:0 2px 9px #0003}
+.econ-hub-balance,.econ-level-card{padding:15px;border-radius:16px;background:linear-gradient(135deg,#302052,#211a3b);border:1px solid #8b65d544}
+.econ-hub-balance span,.econ-hub-balance small{display:block;color:var(--muted);font-size:12px}
+.econ-hub-balance b{display:block;font-size:26px;margin:4px 0}
+.econ-hub-balance small{margin-top:5px}
+.econ-mission,.econ-achievement,.econ-ledger-row{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin:8px 0}
+.econ-mission-top,.econ-mission-foot,.econ-level-row,.econ-ledger-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.econ-mission-top b,.econ-achievement b,.econ-ledger-row b{font-size:13px}
+.econ-mission-top p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.econ-mission-top strong{white-space:nowrap;color:var(--yellow);font-size:12px}
+.econ-progress{height:7px;background:#ffffff16;border-radius:20px;overflow:hidden;margin:11px 0 8px}
+.econ-progress i{height:100%;display:block;border-radius:20px;background:linear-gradient(90deg,#7b42f6,#bd8cff)}
+.econ-mission-foot span{font-size:11px;color:var(--muted)}
+.econ-mission-foot button{border:0;border-radius:9px;padding:8px 12px;background:var(--accent,#7b42f6);color:#fff;font-weight:800;font-size:11px}
+.econ-mission-foot button:disabled{opacity:.45}
+.econ-level-card p{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.econ-achievement{display:flex;align-items:center;gap:10px}
+.econ-achievement>span{font-size:22px}
+.econ-achievement div{flex:1;min-width:0}
+.econ-achievement small,.econ-ledger-row small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.econ-achievement strong{font-size:10px;color:var(--muted)}
+.econ-ledger-row strong{white-space:nowrap;font-size:13px}
+.econ-ledger-row .positive{color:#69d7a4}.econ-ledger-row .negative{color:#ff8585}
+.econ-empty{padding:25px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
+
 </style>
 <style id="rp-ui-patch">.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .ic.on{fill:currentColor}.ic-heart.on{color:var(--danger)}.ic-star.on{color:var(--yellow)}
@@ -891,10 +926,13 @@ button:focus:not(:focus-visible){outline:none}
         <div class="small muted">Telegram ID</div><div id="profileId" style="font-weight:800;margin:4px 0 12px;overflow-wrap:anywhere"></div>
         <div class="small muted">Уровень доступа</div><div id="profileLevel" style="font-weight:850;margin-top:4px">1/10</div>
       </div>
-      <div class="panel coin-card" id="coinCard">
-        <div class="coin-top"><div><div class="small muted">Баланс</div><div class="coin-bal"><span id="coinBalance">0</span> <small>монет</small></div></div><button type="button" class="btn coin-daily" id="dailyBtn">Забрать бонус</button></div>
-        <div id="streakCalendar" class="streak-calendar"></div><div class="coin-actions"><button type="button" class="btn secondary" id="shopBtn">Магазин</button><button type="button" class="btn secondary" id="casesBtn">Кейсы</button></div>
-        <div class="small muted" id="coinHint" style="margin-top:10px">Монеты: за вход, сделки и кейсы.</div>
+      <div class="panel coin-card economy-wallet" id="coinCard">
+        <div class="ew-head"><div><div class="ew-eyebrow">RP MARKET · WALLET</div><div class="small muted">Твой баланс</div><div class="coin-bal"><span id="coinBalance">0</span> <small>🪙</small></div></div><div class="ew-coin-art">🪙</div></div>
+        <div class="ew-daily"><div class="ew-daily-copy"><b>Ежедневная награда</b><span>Заходи каждый день и увеличивай серию</span></div><button type="button" class="btn coin-daily" id="dailyBtn">Забрать бонус</button></div>
+        <div class="ew-streak-label"><span>Твоя серия</span><span>7 дней · до 250 🪙</span></div>
+        <div id="streakCalendar" class="streak-calendar"></div>
+        <div class="ew-actions"><button type="button" class="btn" id="shopBtn"><span>✦</span> Магазин</button><button type="button" class="btn secondary" id="casesBtn"><span>▣</span> Кейсы</button></div>
+        <div class="ew-foot"><span class="ew-dot"></span><span id="coinHint">Монеты: за вход, сделки и кейсы.</span></div>
       </div>
       <div id="adminButtonWrap"></div>
       <div class="panel">
@@ -1082,7 +1120,7 @@ function toggleFav(id, e) {
  if (e) { e.preventDefault(); e.stopPropagation(); }
  const key = String(id);
  if (favIds.has(key)) favIds.delete(key);
- else favIds.add(key);
+ else { favIds.add(key); economyTrack('favorite'); }
  localStorage.setItem('mt_fav_ids', JSON.stringify(Array.from(favIds)));
  renderAds();
 }
@@ -1301,6 +1339,8 @@ async function loadAds() {
  return adsLoadPromise;
 }
 async function loadRole() {
+ // Economy 2.0: record one daily visit; server de-duplicates by period.
+
  try {
   const rows=await api('roles',{query:'?select=*&user_id=eq.'+encodeURIComponent(meId)+'&limit=1'});
   myRole=rows && rows[0] ? rows[0] : null;
@@ -1315,7 +1355,9 @@ async function loadRole() {
   console.error('Ошибка загрузки роли:',e);
   myRole={user_id:meId,rank:'🌱 Новичок',is_banned:false}; myRank=RANKS[0];
  }
- renderProfile(); return true;
+ renderProfile();
+ economyTrack('visit');
+ return true;
 }
 function showBanned(reason) {
  $('app').style.display='none'; $('bottomNav').style.display='none'; $('bannedScreen').style.display='flex';
@@ -1530,6 +1572,7 @@ function openEditProfile() {
 function canDeleteAd(ad) { return String(ad.seller_id)===meId || myRank.level>=7; }
 function openAd(id){
  const ad=(ads||[]).find(x=>String(x.id)===String(id));if(!ad)return;
+ economyTrack('ad_view');
  openAdView(id);
  if(ad._full)return;
  api('ads',{query:'?select=images,image_url&id=eq.'+encodeURIComponent(ad.id)+'&limit=1',attempts:2,timeout:20000}).then(r=>{
@@ -3037,6 +3080,7 @@ async function deliver(p){
   await api('messages',{method:'POST',headers:{'Prefer':'return=minimal'},body});
   p.state='ok';
   if(activeChat===chat){renderMsgs();lastSig='';loadMessages();}
+  economyTrack('chat_message');
   return true;
  }catch(err){
   p.state='fail';
@@ -3256,21 +3300,99 @@ function openBoostModal(ad){
 }
 function openShop(){
  const own=ownedFrames(),staff=!!(myRank&&myRank.level>=8),tk=Number(myRole&&myRole.boost_tickets)||0;
- showModal('Магазин','');
+ showModal('Premium Shop','');
  const frames=AVATAR_FRAMES.filter(f=>f.id!=='default').map(f=>{
   const has=own.has(f.id)||staff;
-  return '<div class="shop-item"><div class="si-ico"><div class="frame-preview-dot av-frame-'+f.id+'" style="width:26px;height:26px"></div></div><div class="si-txt"><b>Рамка «'+escapeHTML(f.name)+'»</b><span>'+(has?'Уже доступна':'Для аватарки в профиле')+'</span></div>'+(has?'':'<button type="button" data-buyframe="'+f.id+'">'+FRAME_PRICES[f.id]+' монет</button>')+'</div>';
+  return '<div class="shop-item"><div class="si-ico"><div class="frame-preview-dot av-frame-'+f.id+'" style="width:27px;height:27px"></div></div><div class="si-txt"><b>Рамка «'+escapeHTML(f.name)+'»</b><span>'+(has?'Уже доступна в твоей коллекции':'Постоянный предмет профиля')+'</span></div>'+(has?'<button type="button" disabled>Есть</button>':'<button type="button" data-buyframe="'+f.id+'">'+FRAME_PRICES[f.id]+' 🪙</button>')+'</div>';
  }).join('');
- $('modalBody').innerHTML='<div class="small muted" style="margin-bottom:12px">Баланс: <b style="color:var(--yellow)">'+formatSpacedDigits(coins())+'</b> монет · билетов на поднятие: '+tk+'</div>'
-  +'<div class="shop-item"><div class="si-ico">🔥</div><div class="si-txt"><b>Поднять объявление в топ</b><span>На 24 часа, '+BOOST_PRICE+' монет или билет</span></div><button type="button" id="shopBoost">Выбрать</button></div>'
-  +frames
-  +'<div class="shop-item"><div class="si-ico">🌌</div><div class="si-txt"><b>Фоны профиля</b><span>Выпадают из кейсов</span></div><button type="button" id="shopBgs">Выбрать</button></div>'
-  +'<div class="shop-item"><div class="si-ico">📦</div><div class="si-txt"><b>Кейсы</b><span>Монеты, фоны, рамки, VIP</span></div><button type="button" id="shopCases">Открыть</button></div>';
+ $('modalBody').innerHTML=
+  '<div class="econ-shop-head"><div class="esh-kicker">RP MARKET · PREMIUM</div><div class="esh-title">Трать монеты с пользой</div><div class="esh-sub">Продвижение помогает быстрее находить покупателей, а предметы делают профиль узнаваемым.</div></div>'+
+  '<div class="econ-shop-balance"><span>Твой баланс</span><b>🪙 '+formatSpacedDigits(coins())+'</b></div>'+
+  '<div class="econ-shop-section">Продвижение и торговля</div>'+
+  '<div class="shop-item"><div class="si-ico">🔥</div><div class="si-txt"><b>Поднять объявление</b><span>В топ на 24 часа · '+BOOST_PRICE+' монет или билет</span></div><button type="button" id="shopBoost">Выбрать</button></div>'+
+  '<div class="shop-item"><div class="si-ico">🎟</div><div class="si-txt"><b>Билеты на поднятие</b><span>В наличии: '+tk+' · выпадают из кейсов</span></div><button type="button" id="shopCasesFromTickets">Получить</button></div>'+
+  '<div class="econ-shop-section">Персонализация профиля</div>'+frames+
+  '<div class="shop-item"><div class="si-ico">🌌</div><div class="si-txt"><b>Фоны профиля</b><span>Коллекционные фоны из кейсов</span></div><button type="button" id="shopBgs">Открыть</button></div>'+
+  '<div class="econ-shop-section">Развлечения и коллекции</div>'+
+  '<div class="shop-item"><div class="si-ico">📦</div><div class="si-txt"><b>Коллекция кейсов</b><span>Монеты, билеты, рамки, фоны и VIP</span></div><button type="button" id="shopCases">Смотреть</button></div>'+
+  '<div class="econ-shop-section">Экономика 2.0</div>'+
+  '<div class="shop-item"><div class="si-ico">📋</div><div class="si-txt"><b>Центр заданий</b><span>Ежедневные и недельные цели с наградами</span></div><button type="button" id="shopMissions">Открыть</button></div>'+
+  '<div class="shop-item"><div class="si-ico">🏆</div><div class="si-txt"><b>Достижения и сезон</b><span>Прогресс, уровни и история наград</span></div><button type="button" id="shopProgress">Смотреть</button></div>'+
+  '<div class="shop-item"><div class="si-ico">📒</div><div class="si-txt"><b>История операций</b><span>Все начисления и расходы монет</span></div><button type="button" id="shopLedger">Открыть</button></div>'+
+  '<div class="small muted" style="line-height:1.45;margin-top:12px">Награды выдаются сервером. Для новых функций сначала примените SQL-миграцию Economy 2.0 в Supabase.</div>';
  $('shopBoost').onclick=openMyAdsModal;
+ $('shopMissions').onclick=()=>openEconomyHub("missions");
+ $('shopProgress').onclick=()=>openEconomyHub("progress");
+ $('shopLedger').onclick=()=>openEconomyHub("ledger");
+ $('shopCasesFromTickets').onclick=openCases;
  $('shopBgs').onclick=openBgPicker;
  $('shopCases').onclick=openCases;
  $('modalBody').querySelectorAll('[data-buyframe]').forEach(b=>b.onclick=()=>buyFrame(b.dataset.buyframe));
 }
+
+// RP MARKET · ECONOMY 2.0 — серверные задания, прогресс и журнал.
+const ECONOMY_MISSIONS = [
+ {id:'daily_visit',title:'Заглянуть на рынок',desc:'Открой рынок сегодня',goal:1,reward:15,period:'daily',event:'visit'},
+ {id:'daily_favorite',title:'Сохранить интересное',desc:'Добавь объявление в избранное',goal:1,reward:20,period:'daily',event:'favorite'},
+ {id:'daily_chat',title:'На связи',desc:'Отправь сообщение в чате',goal:3,reward:25,period:'daily',event:'chat_message'},
+ {id:'weekly_views',title:'Изучить рынок',desc:'Просмотри 10 объявлений',goal:10,reward:80,period:'weekly',event:'ad_view'},
+ {id:'weekly_favorite',title:'Собиратель',desc:'Добавь 5 объявлений в избранное',goal:5,reward:100,period:'weekly',event:'favorite'},
+ {id:'weekly_chat',title:'Договориться',desc:'Отправь 15 сообщений в чатах',goal:15,reward:120,period:'weekly',event:'chat_message'}
+];
+async function economyRpc(name, body={}) {
+ try { return await api('rpc/'+name,{method:'POST',body:{p_user_id:String(meId),...body}}); }
+ catch(e) {
+  const m=String(e&&e.message||'');
+  if(/function|does not exist|PGRST202|schema cache/i.test(m)) toast('Economy 2.0: сначала примени SQL-миграцию в Supabase');
+  else toast('Ошибка экономики: '+m);
+  return null;
+ }
+}
+function economyTabs(active) {
+ return '<div class="econ-tabs">'+[['missions','Задания'],['progress','Прогресс'],['ledger','Операции']].map(x=>'<button type="button" class="'+(active===x[0]?'active':'')+'" data-econ-tab="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+}
+async function openEconomyHub(tab='missions') {
+ showModal('Экономика 2.0','<div class="small muted">Загружаем твой прогресс…</div>');
+ const state=await economyRpc('economy_get_state');
+ if(!state || state.ok===false) {
+  $('modalBody').innerHTML='<div class="econ-empty"><div style="font-size:34px">🪙</div><b>Экономика ещё не подключена</b><p class="small muted">Примени файл SQL Economy 2.0 в Supabase, затем открой этот раздел снова. Старые монеты и покупки останутся без изменений.</p></div>';
+  return;
+ }
+ const missions=Array.isArray(state.missions)?state.missions:[];
+ const ledger=Array.isArray(state.ledger)?state.ledger:[];
+ const progress=state.progress||{};
+ const balance=Number(state.coins??coins())||0;
+ myRole.coins=balance; renderCoins();
+ const bodyHead='<div class="econ-hub-balance"><span>Твой баланс</span><b>🪙 '+formatSpacedDigits(balance)+'</b><small>Уровень '+Number(progress.level||1)+' · '+formatSpacedDigits(Number(progress.xp||0))+' XP</small></div>'+economyTabs(tab);
+ let content='';
+ if(tab==='missions') {
+  content=['daily','weekly'].map(period=>'<div class="econ-shop-section">'+(period==='daily'?'Ежедневные задания':'Недельные испытания')+'</div>'+missions.filter(m=>m.period===period).map(m=>{
+   const done=Number(m.progress||0),goal=Number(m.goal||1),claimed=!!m.claimed,complete=done>=goal;
+   return '<div class="econ-mission"><div class="econ-mission-top"><div><b>'+escapeHTML(m.title)+'</b><p>'+escapeHTML(m.description||'')+'</p></div><strong>+'+Number(m.reward||0)+' 🪙</strong></div><div class="econ-progress"><i style="width:'+Math.min(100,goal?done/goal*100:0)+'%"></i></div><div class="econ-mission-foot"><span>'+Math.min(done,goal)+' / '+goal+'</span><button type="button" data-claim-mission="'+escapeHTML(m.id)+'" '+(!complete||claimed?'disabled':'')+'>'+(claimed?'Получено':complete?'Забрать':'В процессе')+'</button></div></div>';
+  }).join('')).join('');
+  if(!missions.length) content='<div class="econ-empty">Пока нет доступных заданий. Обнови раздел чуть позже.</div>';
+ } else if(tab==='progress') {
+  const xp=Number(progress.xp||0),level=Math.max(1,Number(progress.level||1)),next=Number(progress.next_level_xp||level*250),pct=Math.min(100,Math.round(xp/Math.max(1,next)*100));
+  const achievements=Array.isArray(state.achievements)?state.achievements:[];
+  const season=state.season||{title:'Сезонный прогресс',label:'Сезон'};
+  content='<div class="econ-level-card"><div class="small muted">'+escapeHTML(season.label||'Сезонный прогресс')+' · '+escapeHTML(season.title||'')+'</div><div class="econ-level-row"><b>Уровень '+level+'</b><strong>'+xp+' / '+next+' XP</strong></div><div class="econ-progress"><i style="width:'+pct+'%"></i></div><p>Опыт начисляется за полезную активность на площадке. Следующая отметка откроет новые награды.</p></div><div class="econ-shop-section">Достижения</div>'+(achievements.length?achievements.map(a=>'<div class="econ-achievement"><span>'+(a.unlocked?'🏆':'🔒')+'</span><div><b>'+escapeHTML(a.title)+'</b><small>'+escapeHTML(a.description||'')+'</small></div><strong>'+(a.unlocked?'Получено':'В процессе')+'</strong></div>').join(''):'<div class="econ-empty">Достижения появятся после регистрации активности.</div>');
+ } else {
+  content='<div class="econ-shop-section">Последние операции</div>'+(ledger.length?ledger.map(x=>'<div class="econ-ledger-row"><div><b>'+escapeHTML(x.title||x.reason||'Операция')+'</b><small>'+escapeHTML(x.created_at?new Date(x.created_at).toLocaleString('ru-RU'):'')+'</small></div><strong class="'+(Number(x.amount)>=0?'positive':'negative')+'">'+(Number(x.amount)>0?'+':'')+formatSpacedDigits(Number(x.amount)||0)+' 🪙</strong></div>').join(''):'<div class="econ-empty">Операций пока нет.</div>');
+ }
+ $('modalBody').innerHTML=bodyHead+content;
+ $('modalBody').querySelectorAll('[data-econ-tab]').forEach(b=>b.onclick=()=>openEconomyHub(b.dataset.econTab));
+ $('modalBody').querySelectorAll('[data-claim-mission]').forEach(b=>b.onclick=async()=>{
+  b.disabled=true;
+  const r=await economyRpc('economy_claim_mission',{p_mission_id:b.dataset.claimMission});
+  if(r&&r.ok){myRole.coins=Number(r.coins)||coins();renderCoins();toast('Награда получена: +'+r.reward+' монет');openEconomyHub('missions');}
+  else {toast(r&&r.error==='already_claimed'?'Эта награда уже получена':r&&r.error==='not_completed'?'Сначала выполни задание':'Не удалось получить награду');b.disabled=false;}
+ });
+}
+async function economyTrack(eventName, amount=1, meta={}) {
+ if(!currencyOn()) return;
+ try { await economyRpc('economy_track_event',{p_event:eventName,p_amount:Math.max(1,Number(amount)||1),p_meta:meta}); } catch(_) {}
+}
+
 const CASES=[{"id":"basic","name":"Обычный кейс","price":60,"ico":"📦","tone":"#4c9bff","dupe":{"frame":120,"bg":100},"loot":[{"w":45,"r":"common","t":"coins","min":30,"max":60},{"w":25,"r":"common","t":"coins","min":70,"max":110},{"w":15,"r":"rare","t":"ticket","n":1},{"w":8,"r":"rare","t":"bg","pool":["ocean"]},{"w":5,"r":"epic","t":"frame","pool":["neon","emerald"]},{"w":2,"r":"epic","t":"vip","days":1}]},{"id":"rare","name":"Редкий кейс","price":200,"ico":"🎁","tone":"#b36bff","dupe":{"frame":250,"bg":200},"loot":[{"w":30,"r":"common","t":"coins","min":120,"max":200},{"w":25,"r":"rare","t":"coins","min":250,"max":400},{"w":15,"r":"rare","t":"ticket","n":2},{"w":12,"r":"epic","t":"bg","pool":["aurora","ember","sunset"]},{"w":8,"r":"epic","t":"frame","pool":["fire","cyber","neon","emerald"]},{"w":6,"r":"epic","t":"vip","days":3},{"w":4,"r":"legendary","t":"coins","min":1200,"max":1200}]},{"id":"legend","name":"Легендарный кейс","price":600,"ico":"💎","tone":"#f5d061","dupe":{"frame":700,"bg":450},"loot":[{"w":25,"r":"common","t":"coins","min":400,"max":600},{"w":20,"r":"rare","t":"coins","min":700,"max":1000},{"w":12,"r":"rare","t":"ticket","n":3},{"w":15,"r":"epic","t":"frame","pool":["gold","fire","cyber"]},{"w":10,"r":"epic","t":"bg","pool":["nebula","midnight","neon_city"]},{"w":8,"r":"epic","t":"vip","days":7},{"w":6,"r":"legendary","t":"coins","min":3000,"max":3000},{"w":4,"r":"legendary","t":"bg","pool":["gold_dust"]}]}];
 const RARITY={common:{n:'Обычный',c:'#9ca8c7'},rare:{n:'Редкий',c:'#4c9bff'},epic:{n:'Эпический',c:'#b36bff'},legendary:{n:'Легендарный',c:'#f5d061'}};
 const RARITY_ORDER=['legendary','epic','rare','common'];
