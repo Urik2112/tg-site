@@ -1873,7 +1873,7 @@ function openAddPriceModal(presetGroup = null) {
   if (!title || price <= 0) { toast('Укажите название и цену'); return; }
   btn.disabled = true; btn.textContent = 'Сохраняем…';
   try {
-   await api('rpc/admin_manage_price', {
+   await secureRpc('admin_manage_price', {
     method: 'POST',
     body: { p_admin_id: String(meId), p_action: 'add', p_title: title, p_category: category, p_price: price }
    });
@@ -2170,7 +2170,7 @@ const picked = checkboxes.filter(x => x.cb.checked).map(x => x.title);
 const allToMerge = Array.from(new Set([targetGroup.title, ...picked]));
 subBtn.disabled = true; subBtn.textContent = 'Объединяем…';
 try {
-await api('rpc/admin_manage_price', {
+await secureRpc('admin_manage_price', {
 method: 'POST',
 body: {
 p_admin_id: String(meId),
@@ -2214,7 +2214,7 @@ const replacePrice = Number(inpReplace.value || 0);
 if (!newTitle) { toast('Укажите название'); return; }
 saveBtn.disabled = true; saveBtn.textContent = 'Сохраняем…';
 try {
-await api('rpc/admin_manage_price', {
+await secureRpc('admin_manage_price', {
 method: 'POST',
 body: {
 p_admin_id: String(meId),
@@ -2249,7 +2249,7 @@ delBtn.type = 'button'; delBtn.className = 'inline-btn'; delBtn.style.cssText = 
 delBtn.onclick = async () => {
 delBtn.disabled = true;
 try {
-await api('rpc/admin_manage_price', {
+await secureRpc('admin_manage_price', {
 method: 'POST',
 body: { p_admin_id: String(meId), p_action: 'delete_row', p_row_id: Number(r.id) }
 });
@@ -2273,7 +2273,7 @@ delGroupBtn.onclick = async () => {
 if (!confirm('Удалить все записи цен для «' + group.title + '»?')) return;
 delGroupBtn.disabled = true; delGroupBtn.textContent = 'Удаляем…';
 try {
-await api('rpc/admin_manage_price', {
+await secureRpc('admin_manage_price', {
 method: 'POST',
 body: { p_admin_id: String(meId), p_action: 'delete_group', p_title: group.title }
 });
@@ -3325,7 +3325,8 @@ let gatewayState=null;
 // Если функция не развёрнута, остаётся прямой вызов (небезопасный режим до lockdown.sql).
 async function secureRpc(name,body){
  const initData=(tg&&tg.initData)||'';
- if(initData&&gatewayState!==false){
+ if(!initData) throw new Error('Откройте приложение внутри Telegram для подтверждения аккаунта');
+ if(gatewayState!==false){
   let res;
   try{
    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),15000);
@@ -3340,7 +3341,7 @@ async function secureRpc(name,body){
    return data;
   }
  }
- return await api('rpc/'+name,{method:'POST',body:body});
+ throw new Error('Защищённый шлюз временно недоступен. Обновите приложение в Telegram');
 }
 async function coinRpc(name,body){
  try{return await secureRpc(name,body);}
@@ -3889,9 +3890,7 @@ async function openAdminCenter() {
   try{
    const days=Math.max(1,Math.min(365,Number($('acVipDays').value)||0));if(!days){toast('Укажи срок VIP');return;}
    const args={p_admin_id:String(meId),p_target_id:String(sel.user_id),p_days:days,p_note:'Выдано владельцем'};
-   let r=null;
-   try{r=await secureRpc('admin_grant_vip',args);}catch(_){r=null;}
-   if(!r||r.ok===false||r.error){r=await api('rpc/admin_grant_vip',{method:'POST',body:args});}
+   let r=await secureRpc('admin_grant_vip',args);
    if(r&&r.ok){sel.vip_until=r.vip_until||new Date(Date.now()+days*86400000).toISOString();cacheUpdate(sel);if(String(sel.user_id)===String(meId))myRole.vip_until=sel.vip_until;renderProfile();renderLists();toast('VIP выдан на '+days+' дн.');}
    else toast(r&&r.error==='forbidden'?'Недостаточно прав':r&&r.error==='no_user'?'Игрок не найден':'Не удалось выдать VIP');
   }catch(e){const msg=String(e&&e.message||e||'Неизвестная ошибка');toast(/function|does not exist|schema cache|PGRST202/i.test(msg)?'VIP RPC не найден. Выполни vip_economy_migration_v2.sql и обнови rp-secure.':'VIP: '+msg.slice(0,180));}
