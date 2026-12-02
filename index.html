@@ -3339,22 +3339,23 @@ let gatewayState=null;
 async function secureRpc(name,body){
  const initData=(tg&&tg.initData)||'';
  if(!initData) throw new Error('Откройте приложение внутри Telegram для подтверждения аккаунта');
- if(gatewayState!==false){
+ const attempts=name==='admin_set_rank'?2:1;
+ for(let attempt=0;attempt<attempts;attempt++){
   let res;
   try{
    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),15000);
    res=await fetch(SECURE_RPC_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({rpc:name,args:body||{},initData:initData}),signal:ctrl.signal});
    clearTimeout(t);
-  }catch(_){gatewayState=false;res=null;}
-  if(res&&res.status===404)gatewayState=false;
-  else if(res){
+  }catch(_){res=null;}
+  if(res&&res.status===404){gatewayState=false;continue;}
+  if(res){
    gatewayState=true;
    const data=await res.json().catch(()=>null);
    if(!res.ok)throw new Error((data&&(data.message||data.error))||('HTTP '+res.status));
    return data;
   }
  }
- throw new Error('Защищённый шлюз временно недоступен. Обновите приложение в Telegram');
+ throw new Error('Шлюз не ответил. Если это изменение ранга, проверьте список — операция могла уже выполниться.');
 }
 async function coinRpc(name,body){
  try{return await secureRpc(name,body);}
@@ -3737,6 +3738,7 @@ if ($('openRulesBtn')) $('openRulesBtn').addEventListener('click', openRulesModa
 const AC_FIELDS='user_id,display_name,rank,is_banned,ban_reason,coins,tenure_override,vip_until';
 async function openAdminCenter() {
  if(!myRank||myRank.level<8){toast('Админ-центр с 8 уровня');return;}
+ // Ранг 10 выдаётся только главному владельцу; сам себя изменить нельзя.
  const rankOpts=RANKS.map(r=>'<option value="'+r.level+'"'+((r.level<myRank.level||myRank.level===10)?'':' disabled')+'>'+escapeHTML(r.name)+' · '+r.level+'</option>').join('');
  const tenureOpts='<option value="">Авто</option>'+TENURE.map(t=>'<option value="'+escapeHTML(t.name)+'">'+escapeHTML(t.name)+'</option>').join('');
  const ruleOpts='<option value="">Пункт правил…</option>'+BAN_RULES.map(r=>'<option value="'+escapeHTML(r.code+' — '+r.title)+'">'+escapeHTML(r.code+' — '+r.title)+'</option>').join('');
@@ -3774,6 +3776,7 @@ async function openAdminCenter() {
   '<section class="ac-card"><div class="ac-h"><span class="ac-h-ic">👥</span><div><b>Игроки</b><small id="acPlCount"></small></div></div><input class="ac-in" id="acPlSearch" placeholder="Поиск по нику или ID" autocomplete="off"><div id="acPlayers" class="ac-list"><div class="ac-empty">Грузим…</div></div></section>';
 
  let sel=null,shown=40,pickSeq=0;
+ const localRoleEdits=new Map();
  const fallbackNames={};(ads||[]).forEach(a=>{if(a.seller_id&&a.seller_name&&!fallbackNames[a.seller_id])fallbackNames[a.seller_id]=a.seller_name;});
  const nameOf=p=>p.display_name||fallbackNames[String(p.user_id)]||'Без ника';
  const canManage=p=>myRank.level===10||rankLevel(p.rank)<myRank.level;
@@ -3819,7 +3822,8 @@ async function openAdminCenter() {
  }
  function cacheUpdate(p){
   const k=String(p.user_id),i=(rolesCache||[]).findIndex(x=>String(x.user_id)===k);
-  if(i>=0)rolesCache[i]=Object.assign({},rolesCache[i],p);else rolesCache.unshift(Object.assign({},p));
+  const edit=Object.assign({},localRoleEdits.get(k)||{},p);localRoleEdits.set(k,edit);
+  if(i>=0)rolesCache[i]=Object.assign({},rolesCache[i],edit);else rolesCache.unshift(Object.assign({},p));
  }
  async function pick(id,scroll){
   id=String(id||'').trim();if(!id)return;
@@ -3856,11 +3860,17 @@ async function openAdminCenter() {
   if(!sel||!canManage(sel)){toast('Недостаточно прав');return;}
   if(String(sel.user_id)===String(meId)){toast('Свой ранг менять нельзя');return;}
   const level=Number($('acRank').value);
+  if(level===10&&myRank.level!==10){toast('Ранг 10 может назначить только главный владелец');return;}
   if(!(level<myRank.level||myRank.level===10)){toast('Нельзя выдать ранг не ниже своего');return;}
   // Для рангов используем отдельный защищённый RPC. admin_manage_role
   // намеренно не позволяет владельцу менять владельцев.
-  await secureRpc('admin_set_rank',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_new_rank:level});
-  sel.rank=RANKS[level-1].name;sel._new=false;cacheUpdate(sel);renderLists();toast('Ранг обновлён');
+  try{await secureRpc('admin_set_rank',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_new_rank:level});}
+  catch(err){
+   const check=await api('roles',{query:'?select='+AC_FIELDS+'&user_id=eq.'+encodeURIComponent(sel.user_id)+'&limit=1',attempts:1,timeout:6000}).catch(()=>[]);
+   if(!check[0]||rankLevel(check[0].rank)!==level)throw err;
+   sel=Object.assign(sel,check[0]);
+  }
+  sel.rank=level;sel._new=false;cacheUpdate(sel);renderLists();fill();toast('Ранг обновлён');
  });
  let dropArmed=false;
  $('acDropRank').onclick=async()=>{
@@ -3869,7 +3879,7 @@ async function openAdminCenter() {
   const b=$('acDropRank');
   if(!dropArmed){dropArmed=true;b.textContent='Точно?';setTimeout(()=>{dropArmed=false;if(b)b.textContent='Снять';},3000);return;}
   dropArmed=false;b.disabled=true;
-  try{await secureRpc('admin_set_rank',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_new_rank:1});sel.rank=RANKS[0].name;cacheUpdate(sel);renderLists();toast('Должность снята');}
+  try{await secureRpc('admin_set_rank',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_new_rank:1});sel.rank=1;cacheUpdate(sel);renderLists();fill();toast('Должность снята');}
   catch(err){toast('Ошибка: '+err.message);}
   b.textContent='Снять';fill();
  };
@@ -3933,7 +3943,10 @@ async function openAdminCenter() {
 
  fill();renderLists();
  api('roles',{query:'?select='+AC_FIELDS+'&order=updated_at.desc&limit=400',attempts:2,timeout:10000}).then(rows=>{
-  rolesCache=Array.isArray(rows)?rows:[];renderLists();
+  const incoming=Array.isArray(rows)?rows:[];
+  rolesCache=incoming.map(p=>Object.assign({},p,localRoleEdits.get(String(p.user_id))||{}));
+  localRoleEdits.forEach((edit,id)=>{if(!rolesCache.some(p=>String(p.user_id)===id))rolesCache.unshift(Object.assign({},edit));});
+  renderLists();
   if(sel)fill();
  }).catch(e=>{
   if($('acStaff'))$('acStaff').innerHTML='<div class="ac-empty">Список не загрузился</div>';
