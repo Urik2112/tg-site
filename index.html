@@ -743,6 +743,13 @@ select.ac-in{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .k-open{width:100%;margin-top:14px;padding:15px;border-radius:18px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--tone),color-mix(in srgb,var(--tone) 55%,#7b42f6));box-shadow:0 10px 24px color-mix(in srgb,var(--tone) 35%,transparent);transition:transform .15s}
 .k-open:active{transform:scale(.97)}.k-open span{margin-left:4px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.28)}
 .k-stage{position:relative}
+.k-possible{margin:0 0 14px;padding:12px;border-radius:18px;background:color-mix(in srgb,var(--card2) 84%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.k-possible-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:12px;font-weight:900;color:var(--text)}
+.k-possible-head small{font-size:10px;color:var(--muted);font-weight:700}
+.k-possible-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.k-possible-item{display:flex;align-items:center;gap:7px;min-width:0;padding:7px 8px;border-radius:12px;background:color-mix(in srgb,var(--bg) 42%,transparent);border:1px solid color-mix(in srgb,var(--rc) 28%,transparent)}
+.k-possible-item.is-owned{opacity:.42;filter:saturate(.55)}
+.k-possible-item .pi-ico{font-size:17px;flex:0 0 auto}.k-possible-item .pi-tx{min-width:0;display:flex;flex-direction:column;gap:2px}.k-possible-item b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--text)}.k-possible-item span{font-size:10px;color:var(--rc);font-weight:900}
 .k-reel{position:relative;overflow:hidden;border-radius:20px;margin:6px 0 14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .k-mark{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;z-index:3;border-radius:3px;background:linear-gradient(180deg,#fff,var(--tone));box-shadow:0 0 14px var(--tone)}
 .k-strip{display:flex;gap:10px;padding:14px 10px;will-change:transform}
@@ -3491,10 +3498,24 @@ async function economyTrack(eventName, amount=1, meta={}) {
  try { await economyRpc('economy_track_event',{p_event:eventName,p_amount:Math.max(1,Number(amount)||1),p_meta:meta}); } catch(_) {}
 }
 
-const CASES=[{"id":"basic","name":"Обычный кейс","price":60,"ico":"📦","tone":"#4c9bff","dupe":{"frame":120,"bg":100},"loot":[{"w":45,"r":"common","t":"coins","min":30,"max":60},{"w":25,"r":"common","t":"coins","min":70,"max":110},{"w":15,"r":"rare","t":"ticket","n":1},{"w":8,"r":"rare","t":"bg","pool":["ocean"]},{"w":5,"r":"epic","t":"frame","pool":["neon","emerald"]},{"w":2,"r":"epic","t":"vip","days":1}]},{"id":"rare","name":"Редкий кейс","price":200,"ico":"🎁","tone":"#b36bff","dupe":{"frame":250,"bg":200},"loot":[{"w":30,"r":"common","t":"coins","min":120,"max":200},{"w":25,"r":"rare","t":"coins","min":250,"max":400},{"w":15,"r":"rare","t":"ticket","n":2},{"w":12,"r":"epic","t":"bg","pool":["aurora","ember","sunset"]},{"w":8,"r":"epic","t":"frame","pool":["fire","cyber","neon","emerald"]},{"w":6,"r":"epic","t":"vip","days":3},{"w":4,"r":"legendary","t":"coins","min":1200,"max":1200}]},{"id":"legend","name":"Легендарный кейс","price":600,"ico":"💎","tone":"#f5d061","dupe":{"frame":700,"bg":450},"loot":[{"w":25,"r":"common","t":"coins","min":400,"max":600},{"w":20,"r":"rare","t":"coins","min":700,"max":1000},{"w":12,"r":"rare","t":"ticket","n":3},{"w":15,"r":"epic","t":"frame","pool":["gold","fire","cyber"]},{"w":10,"r":"epic","t":"bg","pool":["nebula","midnight","neon_city"]},{"w":8,"r":"epic","t":"vip","days":7},{"w":6,"r":"legendary","t":"coins","min":3000,"max":3000},{"w":4,"r":"legendary","t":"bg","pool":["gold_dust"]}]}];
+const CASES=[{"id":"basic","name":"Обычный кейс","price":60,"ico":"📦","tone":"#4c9bff","loot":[{"w":38,"r":"common","t":"coins","min":25,"max":45},{"w":22,"r":"common","t":"coins","min":55,"max":85},{"w":18,"r":"rare","t":"ticket","n":1},{"w":12,"r":"rare","t":"bg","pool":["ocean"]},{"w":7,"r":"epic","t":"frame","pool":["neon","emerald"]},{"w":3,"r":"epic","t":"vip","days":1}]},{"id":"rare","name":"Редкий кейс","price":200,"ico":"🎁","tone":"#b36bff","loot":[{"w":22,"r":"common","t":"coins","min":100,"max":170},{"w":18,"r":"rare","t":"coins","min":180,"max":300},{"w":17,"r":"rare","t":"ticket","n":2},{"w":17,"r":"epic","t":"bg","pool":["aurora","ember","sunset"]},{"w":10,"r":"epic","t":"frame","pool":["fire","cyber","neon","emerald"]},{"w":10,"r":"epic","t":"vip","days":3},{"w":6,"r":"legendary","t":"coins","min":900,"max":900}]},{"id":"legend","name":"Легендарный кейс","price":600,"ico":"💎","tone":"#f5d061","loot":[{"w":18,"r":"common","t":"coins","min":300,"max":500},{"w":14,"r":"rare","t":"coins","min":600,"max":850},{"w":14,"r":"rare","t":"ticket","n":3},{"w":17,"r":"epic","t":"frame","pool":["gold","fire","cyber"]},{"w":13,"r":"epic","t":"bg","pool":["nebula","midnight","neon_city"]},{"w":10,"r":"epic","t":"vip","days":7},{"w":8,"r":"legendary","t":"coins","min":2200,"max":2200},{"w":6,"r":"legendary","t":"bg","pool":["gold_dust"]}]}];
 const RARITY={common:{n:'Обычный',c:'var(--muted)'},rare:{n:'Редкий',c:'var(--accent2)'},epic:{n:'Эпический',c:'var(--accent)'},legendary:{n:'Легендарный',c:'var(--yellow)'}};
 const RARITY_ORDER=['legendary','epic','rare','common'];
 CASES.forEach(c=>{c.tone='var(--accent)';});
+function ownedCaseValues(key){
+ const value=myRole&&myRole[key];
+ if(Array.isArray(value))return new Set(value.map(String));
+ if(typeof value==='string'){try{const parsed=JSON.parse(value);if(Array.isArray(parsed))return new Set(parsed.map(String));}catch(_){} }
+ return new Set();
+}
+function casePrizeEligible(it){
+ if(it.t==='frame')return it.pool.some(x=>!ownedCaseValues('owned_frames').has(String(x)));
+ if(it.t==='bg')return it.pool.some(x=>!ownedCaseValues('owned_bgs').has(String(x)));
+ return true;
+}
+function caseEligibleLoot(c){return c.loot.filter(casePrizeEligible);}
+function caseChance(c,it){const pool=caseEligibleLoot(c),total=pool.reduce((sum,x)=>sum+Number(x.w||0),0);return pool.includes(it)&&total?(Number(it.w||0)/total*100):0;}
+function oddsText(value){return value>=10?value.toFixed(1)+'%':value.toFixed(2)+'%';}
 let caseBusy=false,caseRun=0,caseRaf=0;
 function frameName(id){const f=(typeof AVATAR_FRAMES!=='undefined'?AVATAR_FRAMES:[]).find(x=>x.id===id);return f?f.name:id;}
 function bgName(id){const b=pbgById(id);return b?b.name:id;}
@@ -3510,9 +3531,11 @@ function openCases(){
  showModal('Кейсы','');
  $('modalBody').innerHTML='<div class="cs-bal"><span class="muted">Баланс</span><b>🪙 '+formatSpacedDigits(coins())+'</b></div>'
   +CASES.map(function(c){
+   const available=caseEligibleLoot(c);
    const rows=c.loot.slice().sort((a,b)=>RARITY_ORDER.indexOf(a.r)-RARITY_ORDER.indexOf(b.r)||b.w-a.w).map(function(it,rowIndex){
-    const v=lootView(it),R=RARITY[it.r];
-    return '<div class="k-row" style="--rc:'+R.c+';--stagger:'+rowIndex+'"><span class="k-ico">'+v.ico+'</span><span class="k-tx"><b>'+escapeHTML(v.name)+'</b>'+(v.sub?'<small>'+escapeHTML(v.sub)+'</small>':'')+'</span><span class="k-rar">'+R.n+'</span><span class="k-pct server-only">Supabase</span></div>';
+    const v=lootView(it),R=RARITY[it.r],eligible=available.includes(it),chance=caseChance(c,it);
+    const chanceLabel=eligible?'Шанс '+oddsText(chance):'Уже есть';
+    return '<div class="k-row" style="--rc:'+R.c+';--stagger:'+rowIndex+';opacity:'+(eligible?'1':'.48')+'"><span class="k-ico">'+v.ico+'</span><span class="k-tx"><b>'+escapeHTML(v.name)+'</b>'+(v.sub?'<small>'+escapeHTML(v.sub)+'</small>':'')+'</span><span class="k-rar">'+R.n+'</span><span class="k-pct" title="Шанс пересчитывается после исключения собранных предметов">'+chanceLabel+'</span></div>';
    }).join('');
    return '<section class="k-case" style="--tone:var(--accent)"><div class="k-top"><div class="k-ico-big">'+c.ico+'</div><div><div class="k-name">'+c.name+'</div><div class="k-sub">Результат и выдача подтверждаются сервером</div></div></div><button type="button" class="k-odds-toggle" aria-expanded="false">Награды и шансы</button><div class="k-list">'+rows+'</div><button type="button" class="k-open" data-case="'+c.id+'">Открыть · <span>🪙 '+c.price+'</span></button></section>';
   }).join('');
@@ -3545,18 +3568,20 @@ async function openCase(id){
  renderCoins();
  const pv=prizeView(r);
  showModal(c.name,'');
- const filler=c.loot.reduce((a,it)=>a.concat(Array(Math.max(1,it.w)).fill(it)),[]),WIN=44,N=60,items=[];
+ const filler=caseEligibleLoot(c).reduce((a,it)=>a.concat(Array(Math.max(1,it.w)).fill(it)),[]),WIN=44,N=60,items=[];
  for(let i=0;i<N;i++){const it=filler[Math.floor(Math.random()*filler.length)],v=lootView(it);items.push({ico:v.ico,short:v.short,rar:it.r});}
  items[WIN]={ico:pv.ico,short:pv.title.replace(/^\+/,'').slice(0,18),rar:pv.rar};
  $('modalBody').innerHTML='<div class="k-stage spinning" style="--tone:var(--accent)"><div class="k-head"><div class="k-ico-big">'+c.ico+'</div><div><div class="k-name">'+c.name+'</div><div class="k-sub">Баланс: <b>🪙 '+formatSpacedDigits(coins())+'</b> · возможные призы видны</div></div></div>'
   +'<div class="k-reel" aria-label="Возможные награды"><div class="k-mark"></div><div class="k-strip" id="kStrip">'+items.map((x,i)=>'<div class="k-it" data-i="'+i+'" style="--rc:'+RARITY[x.rar].c+'"><span class="k-it-ico">'+x.ico+'</span><span class="k-it-tx">'+escapeHTML(x.short)+'</span></div>').join('')+'</div></div>'
   +'<div id="kRes"></div><div id="kFx" class="k-fx"></div></div>';
  const strip=$('kStrip'),view=strip.parentElement,hit=strip.querySelector('[data-i="'+WIN+'"]');
- const offset=Math.max(0,hit.offsetLeft+hit.offsetWidth/2-view.clientWidth/2+(Math.random()*30-15));
+ const possible=caseEligibleLoot(c),possibleTotal=possible.reduce((sum,it)=>sum+Number(it.w||0),0);
+ const possibleRows=c.loot.slice().sort((a,b)=>RARITY_ORDER.indexOf(a.r)-RARITY_ORDER.indexOf(b.r)||b.w-a.w).map(it=>{const v=lootView(it),R=RARITY[it.r],ok=possible.includes(it),chance=caseChance(c,it);return '<div class="k-possible-item '+(ok?'':'is-owned')+'" style="--rc:'+R.c+'"><span class="pi-ico">'+v.ico+'</span><span class="pi-tx"><b>'+escapeHTML(v.name)+'</b><span>'+(ok?'Шанс '+oddsText(chance):'Уже есть')+'</span></span></div>';}).join('');
+ const offset=Math.max(0,hit.offsetLeft+hit.offsetWidth/2-view.clientWidth/2+(Math.random()*8-4));
  const DUR=pv.rar==='legendary'?6200:pv.rar==='epic'?5600:pv.rar==='rare'?5000:4400;
  strip.style.transform='translate3d(0,0,0)';
  let lastIdx=-1,t0=0,landed=false;
- const ease=t=>t<.12?.18*Math.pow(t/.12,2):t<.72?.18+.62*((t-.12)/.60):.80+.20*(1-Math.pow(1-(t-.72)/.28,3));
+ const ease=t=>{if(t<=0)return 0;if(t>=1)return 1;const impulse=.035,q=Math.min(1,t/.09);if(t<.09)return impulse*(1-Math.pow(1-q,3));const u=(t-.09)/.91;return impulse+(1-impulse)*(1-Math.pow(1-u,4));};
  const step=ts=>{
   if(run!==caseRun||landed||!$('kStrip')){if(run===caseRun)caseBusy=false;return;}
   if(!t0)t0=ts;
