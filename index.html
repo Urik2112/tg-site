@@ -3374,7 +3374,7 @@ function openBoostModal(ad){
  $('modalBody').innerHTML='<div class="small muted" style="margin-bottom:10px">Лот «'+escapeHTML(ad.title||'')+'» будет первым в ленте 24 часа'+(isBoost(ad)?'. Уже в топе — время прибавится.':'.')+'</div>'+vipClubHTML()+'<button type="button" class="btn" id="bstCoins">За '+vipBoostPrice()+' монет</button>'+(tk>0?'<button type="button" class="btn secondary" id="bstTicket">Использовать билет (осталось '+tk+')</button>':'');
  const go=t=>locked('boost',()=>goRaw(t));
  const goRaw=async t=>{
-  const r=await coinRpc('vip_buy_boost',{p_user_id:String(meId),p_ad_id:String(ad.id),p_use_ticket:t});if(!r)return;
+  const r=await coinRpc('buy_boost',{p_user_id:String(meId),p_ad_id:String(ad.id),p_use_ticket:t});if(!r)return;
   if(r.ok){myRole.coins=r.coins;myRole.boost_tickets=r.tickets;ad.boost_until=r.boost_until;renderAds();renderCoins();toast('Объявление в топе до '+new Date(r.boost_until).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));openMyAdsModal();}
   else toast(r.error==='no_money'?'Не хватает монет':r.error==='no_ticket'?'Билетов нет':'Не удалось поднять объявление');
  };
@@ -3888,7 +3888,10 @@ async function openAdminCenter() {
   const b=$('acVipGrant');if(b.disabled)return;b.disabled=true;b.textContent='Выдаём…';
   try{
    const days=Math.max(1,Math.min(365,Number($('acVipDays').value)||0));if(!days){toast('Укажи срок VIP');return;}
-   const r=await secureRpc('admin_grant_vip',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_days:days,p_note:'Выдано владельцем'});
+   const args={p_admin_id:String(meId),p_target_id:String(sel.user_id),p_days:days,p_note:'Выдано владельцем'};
+   let r=null;
+   try{r=await secureRpc('admin_grant_vip',args);}catch(_){r=null;}
+   if(!r||r.ok===false||r.error){r=await api('rpc/admin_grant_vip',{method:'POST',body:args});}
    if(r&&r.ok){sel.vip_until=r.vip_until||new Date(Date.now()+days*86400000).toISOString();cacheUpdate(sel);if(String(sel.user_id)===String(meId))myRole.vip_until=sel.vip_until;renderProfile();renderLists();toast('VIP выдан на '+days+' дн.');}
    else toast(r&&r.error==='forbidden'?'Недостаточно прав':r&&r.error==='no_user'?'Игрок не найден':'Не удалось выдать VIP');
   }catch(e){const msg=String(e&&e.message||e||'Неизвестная ошибка');toast(/function|does not exist|schema cache|PGRST202/i.test(msg)?'VIP RPC не найден. Выполни vip_economy_migration_v2.sql и обнови rp-secure.':'VIP: '+msg.slice(0,180));}
