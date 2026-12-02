@@ -538,6 +538,8 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 #marketPage .filter.selected{color:var(--on-accent);}
 #marketPage .ad-card,#marketPage .empty,#marketPage .loading{border-color:color-mix(in srgb,var(--accent) 20%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 9%,var(--card2)),color-mix(in srgb,var(--bg) 94%,transparent));}
 #marketPage .ad-art{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--bg) 82%,transparent));}
+#marketPage .cat{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
+#marketPage .cat-icon{background:linear-gradient(145deg,color-mix(in srgb,var(--text) 9%,transparent),color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--bg) 86%,transparent));}
 .k-odds-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:11px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 10%,var(--card2));border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));color:var(--text);font-weight:850;font-size:12px;}
 .k-odds-toggle::after{content:'＋';color:var(--accent2);font-size:16px;transition:transform .25s ease}.k-odds-toggle.open::after{transform:rotate(45deg)}
 .k-list{display:none}.k-list.open{display:flex}.k-list.open .k-row{animation:kOddsIn .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--stagger,0) * 45ms)}
@@ -872,17 +874,6 @@ button:focus:not(:focus-visible){outline:none}
 .ac-seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent,#fff)}
 .ac-seg button[data-op=take].on{background:linear-gradient(135deg,#e5484d,#f97316);color:#fff}
 .ac-seg button:disabled{opacity:.45}
-/* Premium economy and case reveal */
-.econ-hero{position:relative;overflow:hidden;padding:18px;border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 26%,var(--card)),color-mix(in srgb,var(--accent2) 16%,var(--card2)));border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:0 16px 34px color-mix(in srgb,var(--accent) 17%,transparent);margin-bottom:12px}
-.econ-hero::after{content:'✦';position:absolute;right:18px;top:7px;font-size:72px;opacity:.16;transform:rotate(15deg)}
-.econ-hero-kicker{font-size:10px;letter-spacing:1.6px;font-weight:900;color:var(--accent2)}.econ-hero-title{font-size:24px;font-weight:950;letter-spacing:-.7px;margin:5px 0}.econ-hero-sub{font-size:12px;color:var(--muted);max-width:80%;line-height:1.45}
-.econ-wallet-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--card2) 84%,transparent);border:1px solid var(--line);margin:12px 0}.econ-wallet-card b{display:block;font-size:25px;color:var(--yellow)}.econ-wallet-card small{color:var(--muted);font-size:11px}.econ-wallet-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:25px;color:var(--on-accent);box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent)}
-.econ-quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.econ-quick button{padding:12px;border-radius:16px;background:color-mix(in srgb,var(--card2) 88%,transparent);border:1px solid var(--line);text-align:left;font-weight:850;font-size:12px}.econ-quick button span{display:block;font-size:21px;margin-bottom:5px}.econ-quick button small{display:block;color:var(--muted);font-weight:600;margin-top:3px}
-.vip-club{position:relative;overflow:hidden;padding:15px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 15%,var(--card2)),color-mix(in srgb,var(--accent) 16%,var(--card)));border:1px solid color-mix(in srgb,var(--yellow) 42%,var(--line));margin:12px 0}.vip-club h3{margin:0 0 4px;font-size:16px}.vip-club p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}.vip-club .vip-crown{position:absolute;right:14px;top:11px;font-size:34px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--yellow) 55%,transparent))}.vip-perks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.vip-perk{padding:9px;border-radius:13px;background:color-mix(in srgb,var(--bg) 26%,transparent);border:1px solid color-mix(in srgb,var(--yellow) 18%,var(--line));font-size:11px}.vip-perk b{display:block;color:var(--yellow);margin-bottom:2px}.vip-chip{display:inline-flex!important;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--yellow) 18%,var(--card2))!important;border:1px solid color-mix(in srgb,var(--yellow) 45%,var(--line));color:var(--yellow)!important;font-size:10px!important;box-shadow:0 0 14px color-mix(in srgb,var(--yellow) 18%,transparent)}
-.k-stage{isolation:isolate}.k-stage::before{content:'';position:absolute;inset:-25px;border-radius:30px;background:radial-gradient(circle at 50% 20%,color-mix(in srgb,var(--tone) 20%,transparent),transparent 58%);opacity:.45;z-index:-1;animation:kStageBreath 2.4s ease-in-out infinite}.k-stage.revealing::before{animation:kStageBurst .9s ease-out both}@keyframes kStageBreath{0%,100%{transform:scale(.97);opacity:.32}50%{transform:scale(1.03);opacity:.7}}@keyframes kStageBurst{0%{transform:scale(.92);opacity:.2}45%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:.55}}
-.k-reel{box-shadow:inset 0 0 35px color-mix(in srgb,var(--tone) 16%,transparent),0 12px 28px rgba(0,0,0,.24)}.k-strip{transition:filter .25s ease}.k-stage.spinning .k-strip{filter:saturate(1.15)}.k-stage.slowing .k-strip{filter:saturate(1.35) brightness(1.08)}
-.k-it{background:linear-gradient(180deg,color-mix(in srgb,var(--text) 9%,transparent),color-mix(in srgb,var(--tone) 12%,var(--card2)));border-color:color-mix(in srgb,var(--tone) 46%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 12%,transparent)}.k-it.win{animation:kWinnerPulse 1s ease-in-out infinite alternate}@keyframes kWinnerPulse{from{box-shadow:0 0 0 2px var(--rc),0 0 18px var(--rc)}to{box-shadow:0 0 0 3px var(--rc),0 0 42px var(--rc)}}
-.vip-grant-card{margin-top:12px;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--yellow) 8%,var(--card2));border:1px solid color-mix(in srgb,var(--yellow) 24%,var(--line))}.vip-grant-card b{display:block;font-size:13px;margin-bottom:4px}.vip-grant-card small{display:block;color:var(--muted);line-height:1.4;margin-bottom:9px}
 /* Final theme override for the market layer. */
 #marketPage .search,#marketPage .hunt-btn,#marketPage .filters,#marketPage .filter,#marketPage .cat,#marketPage select,#marketPage .price-filter,#marketPage .sort-select{background:linear-gradient(145deg,color-mix(in srgb,var(--text) 9%,transparent),color-mix(in srgb,var(--accent) 12%,transparent),color-mix(in srgb,var(--bg) 84%,transparent)) !important;border-color:color-mix(in srgb,var(--accent) 24%,var(--line)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text) 16%,transparent),0 8px 22px color-mix(in srgb,var(--bg) 55%,#000 45%);}
 #marketPage .cat{color:color-mix(in srgb,var(--muted) 88%,var(--text));}
@@ -891,6 +882,7 @@ button:focus:not(:focus-visible){outline:none}
 #marketPage .filter.selected{color:var(--on-accent);}
 #marketPage .ad-card,#marketPage .empty,#marketPage .loading{border-color:color-mix(in srgb,var(--accent) 20%,var(--line));background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 9%,var(--card2)),color-mix(in srgb,var(--bg) 94%,transparent));}
 #marketPage .ad-art{background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 18%,transparent),color-mix(in srgb,var(--bg) 82%,transparent));}
+#marketPage .cat{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
 </style>
 <script>try{var __v=JSON.parse(localStorage.getItem('mt_theme_vars')||'null');if(__v){var __r=document.documentElement;for(var __k in __v)__r.style.setProperty(__k,__v[__k]);}}catch(e){}</script>
 </head>
@@ -958,6 +950,7 @@ button:focus:not(:focus-visible){outline:none}
           </div>
         </div>
         <div id="tenureBox" style="margin-top:12px"></div>
+        <div id="profileVipStatus"></div>
         <div id="profileBio" class="small" style="margin-top:12px;color:#ded8f1;white-space:pre-wrap;line-height:1.45"></div>
         <div class="admin-stat" style="margin-top:14px">
           <div class="stat"><b id="profileDealsTotal">0</b><span>Выложено объявлений</span></div>
@@ -1463,7 +1456,6 @@ function renderProfile() {
   }
  }
  $('profileName').textContent = meName;
- if ($('profileRank') && vipActive(myRole) && !$('profileRank').querySelector('.vip-chip')) $('profileRank').insertAdjacentHTML('beforeend', vipChip(myRole));
  $('profileBio').textContent = (myRole && myRole.bio) ? myRole.bio : 'Описания нет.';
  $('profileDealsTotal').textContent = Array.isArray(ads) ? ads.filter(a => String(a.seller_id) === String(meId)).length : 0;
  $('profileDealsSuccess').textContent = (myRole && myRole.deals_success) || 0;
@@ -1476,6 +1468,8 @@ function renderProfile() {
  $('profileId').textContent = meId;
  $('profileLevel').textContent = myRank.level + '/10';
  setRankBadge($('profileRank'), myRole && myRole.rank);
+ if ($('profileRank') && vipActive(myRole)) $('profileRank').insertAdjacentHTML('beforeend', vipChip(myRole));
+ if ($('profileVipStatus')) $('profileVipStatus').innerHTML=vipClubHTML();
  renderTenure();
  if ($('editProfileBtn')) $('editProfileBtn').onclick = openEditProfile;
  if ($('editProfileBtn') && !$('myAdsProfileBtn')) {
@@ -2783,14 +2777,7 @@ function vipActive(pr){return !!(pr&&pr.vip_until&&new Date(pr.vip_until).getTim
 function vipChip(pr){return vipActive(pr)?'<span class="vip-chip">👑 VIP</span>':'';}
 function vipDaysLeft(pr){return vipActive(pr)?Math.max(1,Math.ceil((new Date(pr.vip_until).getTime()-Date.now())/86400000)):0;}
 function vipBoostPrice(){return vipActive(myRole)?270:300;}
-function vipPerksHTML(){
- const active=vipActive(myRole),days=vipDaysLeft(myRole);
- return '<div class="vip-club"><span class="vip-crown">👑</span><h3>'+ (active?'Premium VIP активен':'Premium VIP Club') +'</h3><p>'+(active?'Осталось примерно '+days+' дн. · до '+new Date(myRole.vip_until).toLocaleDateString('ru-RU'):'Открой доступ к особому оформлению и привилегиям')+'</p><div class="vip-perks"><div class="vip-perk"><b>−10%</b>на платное поднятие</div><div class="vip-perk"><b>👑 Статус</b>в профиле и чатах</div><div class="vip-perk"><b>✨ Профиль</b>золотая подсветка</div><div class="vip-perk"><b>🎟 Бонусы</b>VIP-награды из кейсов</div></div><button type="button" class="btn secondary" id="openVipClubBtn" style="margin-top:11px">Подробнее о VIP</button></div>';
-}
-function openVipClub(){
- const active=vipActive(myRole);showModal('Premium VIP Club','');
- $('modalBody').innerHTML='<div class="econ-hero"><div class="econ-hero-kicker">RP MARKET · STATUS</div><div class="econ-hero-title">VIP, который видно</div><div class="econ-hero-sub">Преимущества работают только пока статус активен и должны подтверждаться сервером.</div></div>'+vipPerksHTML()+'<div class="econ-shop-section">Что получает VIP</div><div class="shop-item"><div class="si-ico">🔥</div><div class="si-txt"><b>Поднятие со скидкой</b><span>300 → 270 монет, если скидка включена в Supabase</span></div></div><div class="shop-item"><div class="si-ico">🎨</div><div class="si-txt"><b>Премиум-оформление</b><span>Золотой бейдж, подсветка профиля и объявления</span></div></div><div class="shop-item"><div class="si-ico">🎁</div><div class="si-txt"><b>VIP-награды</b><span>Срок VIP складывается при новом выпадении</span></div></div><div class="small muted" style="line-height:1.45;margin-top:12px">'+(active?'Статус активен. Новые дни добавляются к текущему сроку.':'VIP можно получить из кейса или выдать через админ-центр владельца.')+'</div>';
-}
+function vipClubHTML(){const active=vipActive(myRole),days=vipDaysLeft(myRole);return '<div class="vip-club" style="margin:12px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 14%,var(--card2)),color-mix(in srgb,var(--accent) 15%,var(--card)));border:1px solid color-mix(in srgb,var(--yellow) 40%,var(--line));position:relative"><b style="font-size:15px">'+(active?'👑 Premium VIP активен':'👑 Premium VIP Club')+'</b><p class="small muted" style="line-height:1.45;margin:5px 0">'+(active?'Осталось примерно '+days+' дн. · до '+new Date(myRole.vip_until).toLocaleDateString('ru-RU'):'Скидка, золотой статус, оформление профиля и VIP-награды из кейсов')+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:11px"><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">−10% на поднятие</span><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">✨ Премиум-оформление</span></div></div>';}
 async function openPublicProfile(uid){
  uid=String(uid||'');if(!uid||uid==='support'||uid==='global')return;
  showModal('Профиль','<div class="loading">Грузим профиль…</div>');
@@ -3319,7 +3306,7 @@ function pingPresence(){
 }
 function startPresence(){pingPresence();setInterval(pingPresence,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pingPresence();});}
 const FRAME_PRICES={neon:300,gold:500,emerald:300,fire:400,cyber:450};
-const BOOST_PRICE=100;
+const BOOST_PRICE=300;
 const coins=()=>Number(myRole&&myRole.coins)||0;
 const currencyOn=()=>!!(myRole&&myRole.coins!==undefined);
 function mskDay(d){return new Date(d).toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'});}
@@ -3384,10 +3371,10 @@ function isBoost(a){return !!(a&&a.boost_until&&new Date(a.boost_until).getTime(
 function openBoostModal(ad){
  const tk=Number(myRole&&myRole.boost_tickets)||0;
  showModal('Поднять в топ','');
- $('modalBody').innerHTML='<div class="small muted" style="margin-bottom:10px">Лот «'+escapeHTML(ad.title||'')+'» будет первым в ленте 24 часа'+(isBoost(ad)?'. Уже в топе — время прибавится.':'.')+'</div>'+(vipActive(myRole)?'<div class="notice" style="margin-bottom:8px">👑 VIP-скидка −10% применена в интерфейсе. Сервер должен подтвердить ту же цену.</div>':'')+'<button type="button" class="btn" id="bstCoins">За '+vipBoostPrice()+' монет</button>'+(tk>0?'<button type="button" class="btn secondary" id="bstTicket">Использовать билет (осталось '+tk+')</button>':'');
+ $('modalBody').innerHTML='<div class="small muted" style="margin-bottom:10px">Лот «'+escapeHTML(ad.title||'')+'» будет первым в ленте 24 часа'+(isBoost(ad)?'. Уже в топе — время прибавится.':'.')+'</div>'+vipClubHTML()+'<button type="button" class="btn" id="bstCoins">За '+vipBoostPrice()+' монет</button>'+(tk>0?'<button type="button" class="btn secondary" id="bstTicket">Использовать билет (осталось '+tk+')</button>':'');
  const go=t=>locked('boost',()=>goRaw(t));
  const goRaw=async t=>{
-  const r=await coinRpc('buy_boost',{p_user_id:String(meId),p_ad_id:String(ad.id),p_use_ticket:t});if(!r)return;
+  const r=await coinRpc('vip_buy_boost',{p_user_id:String(meId),p_ad_id:String(ad.id),p_use_ticket:t});if(!r)return;
   if(r.ok){myRole.coins=r.coins;myRole.boost_tickets=r.tickets;ad.boost_until=r.boost_until;renderAds();renderCoins();toast('Объявление в топе до '+new Date(r.boost_until).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));openMyAdsModal();}
   else toast(r.error==='no_money'?'Не хватает монет':r.error==='no_ticket'?'Билетов нет':'Не удалось поднять объявление');
  };
@@ -3402,7 +3389,7 @@ function openShop(){
   return '<div class="shop-item"><div class="si-ico"><div class="frame-preview-dot av-frame-'+f.id+'" style="width:27px;height:27px"></div></div><div class="si-txt"><b>Рамка «'+escapeHTML(f.name)+'»</b><span>'+(has?'Уже доступна в твоей коллекции':'Постоянный предмет профиля')+'</span></div>'+(has?'<button type="button" disabled>Есть</button>':'<button type="button" data-buyframe="'+f.id+'">'+FRAME_PRICES[f.id]+' 🪙</button>')+'</div>';
  }).join('');
  $('modalBody').innerHTML=
-  '<div class="econ-hero"><div class="econ-hero-kicker">RP MARKET · ECONOMY</div><div class="econ-hero-title">Твоя экономика</div><div class="econ-hero-sub">Монеты, задания, кейсы, коллекции и VIP собраны в одном живом центре.</div></div>'+vipPerksHTML()+
+  '<div class="econ-shop-head"><div class="esh-kicker">RP MARKET · ECONOMY</div><div class="esh-title">Твоя экономика</div><div class="esh-sub">Монеты, продвижение, задания, кейсы и VIP собраны в одном центре.</div></div>'+vipClubHTML()+
   '<div class="econ-shop-balance"><span>Твой баланс</span><b>🪙 '+formatSpacedDigits(coins())+'</b></div>'+
   '<div class="econ-shop-section">Продвижение и торговля</div>'+
   '<div class="shop-item"><div class="si-ico">🔥</div><div class="si-txt"><b>Поднять объявление</b><span>В топ на 24 часа · '+vipBoostPrice()+' монет'+(vipActive(myRole)?' с VIP-скидкой':'')+' или билет</span></div><button type="button" id="shopBoost">Выбрать</button></div>'+
@@ -3417,7 +3404,6 @@ function openShop(){
   '<div class="shop-item"><div class="si-ico">📒</div><div class="si-txt"><b>История операций</b><span>Все начисления и расходы монет</span></div><button type="button" id="shopLedger">Открыть</button></div>'+
   '<div class="small muted" style="line-height:1.45;margin-top:12px">Награды выдаются сервером. Для новых функций сначала примените SQL-миграцию Economy 2.0 в Supabase.</div>';
  $('shopBoost').onclick=openMyAdsModal;
- if($('openVipClubBtn'))$('openVipClubBtn').onclick=openVipClub;
  $('shopMissions').onclick=()=>openEconomyHub("missions");
  $('shopProgress').onclick=()=>openEconomyHub("progress");
  $('shopLedger').onclick=()=>openEconomyHub("ledger");
@@ -3547,8 +3533,8 @@ async function openCase(id){
  const filler=c.loot.reduce((a,it)=>a.concat(Array(Math.max(1,it.w)).fill(it)),[]),WIN=44,N=60,items=[];
  for(let i=0;i<N;i++){const it=filler[Math.floor(Math.random()*filler.length)],v=lootView(it);items.push({ico:v.ico,short:v.short,rar:it.r});}
  items[WIN]={ico:pv.ico,short:pv.title.replace(/^\+/,'').slice(0,18),rar:pv.rar};
- $('modalBody').innerHTML='<div class="k-stage spinning" style="--tone:var(--accent)"><div class="k-head"><div class="k-ico-big">'+c.ico+'</div><div><div class="k-name">'+c.name+'</div><div class="k-sub">Баланс: <b>🪙 '+formatSpacedDigits(coins())+'</b> · возможные призы видны в барабане</div></div></div>'
-  +'<div class="k-reel" aria-label="Возможные награды кейса"><div class="k-mark"></div><div class="k-strip" id="kStrip">'+items.map((x,i)=>'<div class="k-it" data-i="'+i+'" style="--rc:'+RARITY[x.rar].c+'"><span class="k-it-ico">'+x.ico+'</span><span class="k-it-tx">'+escapeHTML(x.short)+'</span></div>').join('')+'</div></div>'
+ $('modalBody').innerHTML='<div class="k-stage spinning" style="--tone:var(--accent)"><div class="k-head"><div class="k-ico-big">'+c.ico+'</div><div><div class="k-name">'+c.name+'</div><div class="k-sub">Баланс: <b>🪙 '+formatSpacedDigits(coins())+'</b> · возможные призы видны</div></div></div>'
+  +'<div class="k-reel" aria-label="Возможные награды"><div class="k-mark"></div><div class="k-strip" id="kStrip">'+items.map((x,i)=>'<div class="k-it" data-i="'+i+'" style="--rc:'+RARITY[x.rar].c+'"><span class="k-it-ico">'+x.ico+'</span><span class="k-it-tx">'+escapeHTML(x.short)+'</span></div>').join('')+'</div></div>'
   +'<div id="kRes"></div><div id="kFx" class="k-fx"></div></div>';
  const strip=$('kStrip'),view=strip.parentElement,hit=strip.querySelector('[data-i="'+WIN+'"]');
  const offset=Math.max(0,hit.offsetLeft+hit.offsetWidth/2-view.clientWidth/2+(Math.random()*30-15));
@@ -3560,7 +3546,6 @@ async function openCase(id){
   if(run!==caseRun||landed||!$('kStrip')){if(run===caseRun)caseBusy=false;return;}
   if(!t0)t0=ts;
   const k=Math.min(1,(ts-t0)/DUR),x=offset*ease(k);
-  const stage=$('kStrip')&&$('kStrip').closest('.k-stage');if(stage)stage.classList.toggle('slowing',k>.68);
   strip.style.transform='translate3d('+(-x)+'px,0,0)';
   const idx=Math.floor((x+view.clientWidth/2)/(hit.offsetWidth+10));
   if(idx!==lastIdx){lastIdx=idx;if(k<.97)haptic('tick');}
@@ -3568,7 +3553,6 @@ async function openCase(id){
  };
  const land=()=>{
   if(landed||run!==caseRun)return;landed=true;caseRaf=0;caseBusy=false;
-  const stage=$('kStrip')&&$('kStrip').closest('.k-stage');if(stage){stage.classList.remove('spinning','slowing');stage.classList.add('revealing');}
   if(!$('kRes'))return;
   hit.classList.add('win');
   $('kFx').style.setProperty('--fx',pv.R.c);
@@ -3765,7 +3749,7 @@ async function openAdminCenter() {
     '<label class="ac-f"><span>Причина</span><input class="ac-in" id="acNote" maxlength="80" placeholder="Необязательно" disabled></label>'+
    '</div>'+
    '<button type="button" class="ac-btn" id="acCoins" disabled>Применить монеты</button>'+
-   (myRank.level===10?'<div class="vip-grant-card"><b>👑 Выдать Premium VIP</b><small>Доступно только рангу «Владелец». Серверный RPC обязан повторно проверить право.</small><div class="ac-row"><input class="ac-in" id="acVipDays" type="number" min="1" max="365" value="7" placeholder="Дней"><button type="button" class="ac-btn" id="acVipGrant" disabled>Выдать VIP</button></div></div>':'')+
+   (myRank.level===10?'<div style="margin-top:12px;padding:12px;border-radius:15px;background:color-mix(in srgb,var(--yellow) 8%,var(--card2));border:1px solid color-mix(in srgb,var(--yellow) 25%,var(--line))"><b style="display:block;font-size:13px">👑 Выдать Premium VIP</b><small class="muted" style="display:block;line-height:1.4;margin:4px 0 8px">Только ранг «Владелец». Supabase повторно проверяет это право.</small><div class="ac-row"><input class="ac-in" id="acVipDays" type="number" min="1" max="365" value="7" placeholder="Дней"><button type="button" class="ac-btn" id="acVipGrant" disabled>Выдать VIP</button></div></div>':'')+
    '<div class="ac-sep"></div>'+
    '<label class="ac-f"><span>Бан · пункт правил</span><select class="ac-in" id="acRule" disabled>'+ruleOpts+'</select></label>'+
    '<label class="ac-f"><span>Причина блокировки</span><input class="ac-in" id="acBanReason" maxlength="200" placeholder="Что нарушил" disabled></label>'+
@@ -3899,17 +3883,17 @@ async function openAdminCenter() {
    toast(E[r.error]||'Не вышло');
   }
  });
- if($('acVipGrant'))$('acVipGrant').onclick=busy($('acVipGrant'),'Выдаём…',async()=>{
+ if($('acVipGrant'))$('acVipGrant').onclick=async()=>{
   if(myRank.level!==10||!sel){toast('Выдавать VIP может только Владелец');return;}
-  const days=Math.max(1,Math.min(365,Number($('acVipDays').value)||0));if(!days){toast('Укажи срок VIP');return;}
-  const r=await coinRpc('admin_grant_vip',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_days:days,p_note:'Выдано владельцем'});
-  if(!r)return;
-  if(r.ok){
-   sel.vip_until=r.vip_until||new Date(Date.now()+days*86400000).toISOString();cacheUpdate(sel);
-   if(String(sel.user_id)===String(meId))myRole.vip_until=sel.vip_until;
-   renderProfile();renderLists();toast('VIP выдан на '+days+' дн.');
-  }else toast(r.error==='forbidden'?'Недостаточно прав':r.error==='no_user'?'Игрок не найден':'Не удалось выдать VIP');
- });
+  const b=$('acVipGrant');if(b.disabled)return;b.disabled=true;b.textContent='Выдаём…';
+  try{
+   const days=Math.max(1,Math.min(365,Number($('acVipDays').value)||0));if(!days){toast('Укажи срок VIP');return;}
+   const r=await secureRpc('admin_grant_vip',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_days:days,p_note:'Выдано владельцем'});
+   if(r&&r.ok){sel.vip_until=r.vip_until||new Date(Date.now()+days*86400000).toISOString();cacheUpdate(sel);if(String(sel.user_id)===String(meId))myRole.vip_until=sel.vip_until;renderProfile();renderLists();toast('VIP выдан на '+days+' дн.');}
+   else toast(r&&r.error==='forbidden'?'Недостаточно прав':r&&r.error==='no_user'?'Игрок не найден':'Не удалось выдать VIP');
+  }catch(e){const msg=String(e&&e.message||e||'Неизвестная ошибка');toast(/function|does not exist|schema cache|PGRST202/i.test(msg)?'VIP RPC не найден. Выполни vip_economy_migration_v2.sql и обнови rp-secure.':'VIP: '+msg.slice(0,180));}
+  finally{b.disabled=false;b.textContent='Выдать VIP';fill();}
+ };
  $('acBan').onclick=busy($('acBan'),'Секунду…',async()=>{
   if(!sel)return;
   if(String(sel.user_id)===String(meId)){toast('Себя банить нельзя');return;}
