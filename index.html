@@ -3807,8 +3807,10 @@ async function openAdminCenter() {
   $('acRule').value='';
   $('acBan').textContent=has&&sel.is_banned?'Разбанить':'Забанить';
   $('acBan').classList.toggle('danger',!(has&&sel.is_banned));
-  setEn(['acRank','acSaveRank'],mg);
-  setEn(['acDropRank'],mg&&rankLevel(sel.rank)>1);
+  // Ранг можно менять только у другого пользователя. Это сохраняет правило:
+  // владелец может понизить другого владельца, но не может случайно снять себя.
+  setEn(['acRank','acSaveRank'],mg&&!self);
+  setEn(['acDropRank'],mg&&!self&&rankLevel(sel.rank)>1);
   setEn(['acTenure','acSaveTenure'],mg&&!self);
     setEn(['acDelta','acNote','acCoins'],has);
   if($('acVipGrant'))setEn(['acVipDays','acVipGrant'],has&&myRank.level===10);
@@ -3852,18 +3854,22 @@ async function openAdminCenter() {
  const busy=(btn,txt,fn)=>async()=>{if(btn.disabled)return;const old=btn.textContent;btn.disabled=true;btn.textContent=txt;try{await fn();}catch(err){toast('Ошибка: '+err.message);}finally{btn.textContent=old;fill();}};
  $('acSaveRank').onclick=busy($('acSaveRank'),'Сохраняем…',async()=>{
   if(!sel||!canManage(sel)){toast('Недостаточно прав');return;}
+  if(String(sel.user_id)===String(meId)){toast('Свой ранг менять нельзя');return;}
   const level=Number($('acRank').value);
   if(!(level<myRank.level||myRank.level===10)){toast('Нельзя выдать ранг не ниже своего');return;}
-  await upsertRole(sel.user_id,{rank:RANKS[level-1].name,is_banned:!!sel.is_banned,ban_reason:sel.is_banned?(sel.ban_reason||null):null});
+  // Для рангов используем отдельный защищённый RPC. admin_manage_role
+  // намеренно не позволяет владельцу менять владельцев.
+  await secureRpc('admin_set_rank',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_new_rank:level});
   sel.rank=RANKS[level-1].name;sel._new=false;cacheUpdate(sel);renderLists();toast('Ранг обновлён');
  });
  let dropArmed=false;
  $('acDropRank').onclick=async()=>{
   if(!sel||!canManage(sel))return;
+  if(String(sel.user_id)===String(meId)){toast('Свой ранг снимать нельзя');return;}
   const b=$('acDropRank');
   if(!dropArmed){dropArmed=true;b.textContent='Точно?';setTimeout(()=>{dropArmed=false;if(b)b.textContent='Снять';},3000);return;}
   dropArmed=false;b.disabled=true;
-  try{await upsertRole(sel.user_id,{rank:RANKS[0].name,is_banned:!!sel.is_banned,ban_reason:sel.is_banned?(sel.ban_reason||null):null});sel.rank=RANKS[0].name;cacheUpdate(sel);renderLists();toast('Должность снята');}
+  try{await secureRpc('admin_set_rank',{p_admin_id:String(meId),p_target_id:String(sel.user_id),p_new_rank:1});sel.rank=RANKS[0].name;cacheUpdate(sel);renderLists();toast('Должность снята');}
   catch(err){toast('Ошибка: '+err.message);}
   b.textContent='Снять';fill();
  };
