@@ -2777,12 +2777,7 @@ function vipActive(pr){return !!(pr&&pr.vip_until&&new Date(pr.vip_until).getTim
 function vipChip(pr){return vipActive(pr)?'<span class="vip-chip">👑 VIP</span>':'';}
 function vipDaysLeft(pr){return vipActive(pr)?Math.max(1,Math.ceil((new Date(pr.vip_until).getTime()-Date.now())/86400000)):0;}
 function vipBoostPrice(){return vipActive(myRole)?270:300;}
-function vipClubHTML(){const active=vipActive(myRole),days=vipDaysLeft(myRole);return '<div class="vip-club" style="margin:12px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 14%,var(--card2)),color-mix(in srgb,var(--accent) 15%,var(--card)));border:1px solid color-mix(in srgb,var(--yellow) 40%,var(--line));position:relative"><b style="font-size:15px">'+(active?'👑 Premium VIP активен':'👑 Premium VIP Club')+'</b><p class="small muted" style="line-height:1.45;margin:5px 0">'+(active?'Осталось примерно '+days+' дн. · до '+new Date(myRole.vip_until).toLocaleDateString('ru-RU'):'Особый статус, скидки, оформление профиля и VIP-награды из кейсов')+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:11px"><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">−10% на поднятие</span><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">🎁 VIP-награды</span><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">✨ Премиум-оформление</span><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">👑 VIP-значок</span></div></div>';}
-const BLOCKED_USERS_KEY='mt_blocked_users_v1';
-function blockedUsers(){try{const v=JSON.parse(localStorage.getItem(BLOCKED_USERS_KEY)||'[]');return new Set(Array.isArray(v)?v.map(String):[]);}catch(_){return new Set();}}
-function saveBlockedUsers(s){try{localStorage.setItem(BLOCKED_USERS_KEY,JSON.stringify(Array.from(s).slice(-200)));}catch(_){} }
-function isBlockedUser(uid){return blockedUsers().has(String(uid||''));}
-function toggleBlockedUser(uid){const s=blockedUsers(),k=String(uid||'');if(!k)return false;if(s.has(k))s.delete(k);else s.add(k);saveBlockedUsers(s);return s.has(k);}
+function vipClubHTML(){const active=vipActive(myRole),days=vipDaysLeft(myRole);return '<div class="vip-club" style="margin:12px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--yellow) 14%,var(--card2)),color-mix(in srgb,var(--accent) 15%,var(--card)));border:1px solid color-mix(in srgb,var(--yellow) 40%,var(--line));position:relative"><b style="font-size:15px">'+(active?'👑 Premium VIP активен':'👑 Premium VIP Club')+'</b><p class="small muted" style="line-height:1.45;margin:5px 0">'+(active?'Осталось примерно '+days+' дн. · до '+new Date(myRole.vip_until).toLocaleDateString('ru-RU'):'Скидка, золотой статус, оформление профиля и VIP-награды из кейсов')+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:11px"><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">−10% на поднятие</span><span style="padding:8px;border-radius:10px;background:color-mix(in srgb,var(--bg) 25%,transparent)">✨ Премиум-оформление</span></div></div>';}
 async function openPublicProfile(uid){
  uid=String(uid||'');if(!uid||uid==='support'||uid==='global')return;
  showModal('Профиль','<div class="loading">Грузим профиль…</div>');
@@ -2797,9 +2792,8 @@ async function openPublicProfile(uid){
   +(p.bio?'<div class="detail-desc" style="margin-top:12px;text-align:center">'+escapeHTML(p.bio)+'</div>':'')
   +'<div class="admin-stat" style="margin-top:14px"><div class="stat"><b>'+mineAds.length+'</b><span>Объявлений</span></div><div class="stat"><b style="color:var(--green)">'+(p.deals_success||0)+'</b><span>Успешных сделок</span></div></div>'
   +'<div class="admin-stat" style="margin-top:10px"><div class="stat"><b style="color:#ff657a">'+likes+'</b><span>❤️ Лайки</span></div><div class="stat"><b style="font-size:15px">'+escapeHTML(p.game_phone||'Не указан')+'</b><span>📱 Игровой номер</span></div></div>'
-  +'<div id="ppReviews"></div>'+(uid!==String(meId)?'<button class="btn" id="ppWrite">💬 Написать</button><button class="btn secondary" id="ppBlock">'+(isBlockedUser(uid)?'Разблокировать пользователя':'Заблокировать пользователя')+'</button>':'');
- if($('ppWrite'))$('ppWrite').onclick=()=>{if(isBlockedUser(uid)){toast('Пользователь заблокирован');return;}startPrivateChat(uid,name);};
- if($('ppBlock'))$('ppBlock').onclick=()=>{const blocked=toggleBlockedUser(uid);$('ppBlock').textContent=blocked?'Разблокировать пользователя':'Заблокировать пользователя';if(blocked)toast('Пользователь скрыт из личных чатов');else toast('Пользователь разблокирован');};
+  +'<div id="ppReviews"></div>'+(uid!==String(meId)?'<button class="btn" id="ppWrite">💬 Написать</button>':'');
+ if($('ppWrite'))$('ppWrite').onclick=()=>startPrivateChat(uid,name);
  loadReviews(uid);
 }
 
@@ -2827,7 +2821,7 @@ function chatPinned(){
 function renderChatList(items,note){
  const el=$('chatList');if(!el)return;
  const q=String($('chatSearchInput')?.value||'').trim().toLocaleLowerCase('ru');
- let visible=items.filter(c=>(!c.admin||(myRank&&myRank.level>=7))&&(!c.receiver_id||!isBlockedUser(c.receiver_id)));
+   let visible=items.filter(c=>!c.admin||(myRank&&myRank.level>=7));
 if(chatTab==='support')visible=visible.filter(c=>c.support&&c.staffView);
  else if(chatTab==='selling')visible=visible.filter(c=>!c.global&&!c.support&&c.myAd);
  else if(chatTab==='buying')visible=visible.filter(c=>!c.global&&!c.support&&c.isBuying);
@@ -3051,7 +3045,6 @@ function openDialogReport(chat){
  };
 }
 function openChat(chat){
- if(chat&&chat.receiver_id&&isBlockedUser(chat.receiver_id)){toast('Пользователь заблокирован');return;}
  chat.key=chat.key||(chat.global?'global':(chat.support?chat.room_id:'dm_user_'+chat.receiver_id));
  if(!chat.rooms||!chat.rooms.length)chat.rooms=[chat.room_id];
  if(!chat.global&&!chat.support&&chat.receiver_id&&!chat.rooms.includes(chat.room_id))chat.rooms.push(chat.room_id);
@@ -3151,17 +3144,11 @@ return true;
   return false;
  }
 }
-const msgRate={times:[],last:0};
 async function sendMessage(e){
  e.preventDefault();
  if(!activeChat)return;
- if(activeChat.receiver_id&&isBlockedUser(activeChat.receiver_id)){toast('Пользователь заблокирован');return;}
- const now=Date.now();msgRate.times=msgRate.times.filter(t=>now-t<15000);
- if(now-msgRate.last<900||msgRate.times.length>=6){toast('Слишком часто. Подожди немного');return;}
  const input=e.currentTarget.elements.text,text=(input.value||'').trim();
  if(!text)return;
- if(text.length>600){toast('Сообщение слишком длинное');return;}
- msgRate.last=now;msgRate.times.push(now);
  input.value='';
  const p={id:'p'+Date.now()+Math.random().toString(36).slice(2,5),key:activeChat.key,text:text,chat:activeChat,state:'send'};
  pending.push(p);renderMsgs(true);
