@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="v" content="1795729063">
+<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="v" content="1795929063">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#130e24">
@@ -555,7 +555,7 @@ body{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
 #marketPage .cat.selected .cat-icon{
  background:linear-gradient(145deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 80%,#000) 65%,var(--accent2) 100%);
  border:1px solid rgba(255,255,255,.55);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 18px rgba(126,65,255,.3),0 0 0 3px rgba(153,101,255,.10);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 18px color-mix(in srgb,var(--accent) 32%,transparent),0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent);
 }
 #marketPage .cat:active .cat-icon{transform:scale(.95)}
 #marketPage .filters{
@@ -853,6 +853,13 @@ button:focus:not(:focus-visible){outline:none}
 .ac-seg button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent,#fff)}
 .ac-seg button[data-op=take].on{background:linear-gradient(135deg,#e5484d,#f97316);color:#fff}
 .ac-seg button:disabled{opacity:.45}
+
+/* RP MARKET · CASE REEL REFRESH */
+.k-reel{background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 18%,transparent),rgba(0,0,0,.32) 72%);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:inset 0 0 28px rgba(0,0,0,.22),0 12px 30px rgba(0,0,0,.18)}
+.k-reel:before{content:"";position:absolute;z-index:3;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--accent),var(--accent2),transparent);box-shadow:0 0 14px var(--accent);pointer-events:none}
+.k-it{background:linear-gradient(155deg,color-mix(in srgb,var(--rc) 13%,var(--card2)),color-mix(in srgb,var(--bg) 85%,#000));backdrop-filter:blur(8px)}
+.k-it.win{animation:kWinPulse 1.15s ease-in-out infinite alternate}
+@keyframes kWinPulse{from{filter:brightness(1);box-shadow:0 0 0 2px var(--rc),0 0 18px color-mix(in srgb,var(--rc) 45%,transparent)}to{filter:brightness(1.25);box-shadow:0 0 0 2px var(--rc),0 0 36px var(--rc)}}
 </style>
 <script>try{var __v=JSON.parse(localStorage.getItem('mt_theme_vars')||'null');if(__v){var __r=document.documentElement;for(var __k in __v)__r.style.setProperty(__k,__v[__k]);}}catch(e){}</script>
 </head>
@@ -2778,10 +2785,12 @@ function chatAvatar(pr,uid,name,kind){
 }
 function chatPinned(){
  const me=String(meId);
- return [
-  {key:'global',room_id:'global',rooms:['global'],global:true,support:false,display_name:'Общий чат',ad_title:'Общение игроков',last_text:'Общий чат игроков',last_id:0,unread:false,pinned:true},
-  {key:'support_'+me,room_id:'support_'+me,rooms:['support_'+me],global:false,support:true,staffView:false,receiver_id:'support',display_name:'Техподдержка',ad_title:'Написать в поддержку',last_text:'Написать в поддержку',last_id:0,unread:false,pinned:true}
- ].concat(myRank&&myRank.level>=7?[{key:'admin',room_id:'admin',rooms:['admin'],global:false,support:false,admin:true,receiver_id:'',display_name:'Админ-чат',ad_title:'Только для администрации',last_text:'Закрытый чат команды',last_id:0,unread:false,pinned:true}]:[]);
+ const pinned=[
+  {key:'global',room_id:'global',rooms:['global'],global:true,support:false,display_name:'Общий чат',ad_title:'Общение игроков',last_text:'Общий чат игроков',last_id:0,unread:false,pinned:true}
+ ];
+ if(myRank&&myRank.level>=7)pinned.push({key:'admin',room_id:'admin',rooms:['admin'],global:false,support:false,admin:true,receiver_id:'',display_name:'Админ-чат',ad_title:'Только для администрации',last_text:'Закрытый чат команды',last_id:0,unread:false,pinned:true});
+ pinned.push({key:'support_'+me,room_id:'support_'+me,rooms:['support_'+me],global:false,support:true,staffView:false,receiver_id:'support',display_name:'Техподдержка',ad_title:'Написать в поддержку',last_text:'Написать в поддержку',last_id:0,unread:false,pinned:true});
+ return pinned;
 }
 function renderChatList(items,note){
  const el=$('chatList');if(!el)return;
@@ -2829,7 +2838,9 @@ async function loadChats(){
  if(!$('chatList'))return;
  initChatListControls();
  const seq=++chatsSeq,me=String(meId),isStaff=!!(myRank&&myRank.level>=7),seen=JSON.parse(localStorage.getItem('mt_seen_chats')||'{}');
- const [pg,ps]=chatPinned();
+ chatTab='all';
+ const tabBar=$('chatTabs');if(tabBar)tabBar.querySelectorAll('.chat-tab').forEach(b=>b.classList.toggle('active',b.dataset.chatTab==='all'));
+ const pinnedChats=chatPinned();
  if(!chatsCache){try{const c=JSON.parse(localStorage.getItem('mt_chats_v2_'+me)||'null');if(Array.isArray(c)&&c.length)chatsCache=c;}catch(_){}}
  renderChatList(chatsCache||chatPinned());
  const sel='?select=id,room_id,sender_id,receiver_id,sender_name,ad_title,text,created_at&order=id.desc';
@@ -2839,7 +2850,7 @@ async function loadChats(){
    api('messages',{query:sel+'&room_id=neq.global&or=(sender_id.eq.'+encodeURIComponent(me)+',receiver_id.eq.'+encodeURIComponent(me)+')&limit=300'}),
    isStaff?api('messages',{query:sel+'&room_id=like.support_*&limit=300'}).catch(()=>[]):Promise.resolve([])
   ]);
-  const [globalChat,supportChat,adminChat]=chatPinned(),dms=new Map(),tickets=new Map();
+  const pinned=chatPinned(),globalChat=pinned.find(c=>c.global),supportChat=pinned.find(c=>c.support&&!c.staffView),adminChat=pinned.find(c=>c.admin),dms=new Map(),tickets=new Map();
   const gm=g&&g[0];
 if(adminChat){try{const am=await secureRpc('admin_chat_list',{p_user_id:me,p_limit:1});const a0=Array.isArray(am)&&am[am.length-1];if(a0){adminChat.last_id=Number(a0.id)||0;adminChat.last_text=prevText(a0.text);adminChat.last_at=a0.created_at;adminChat.unread=(Number(seen.admin)||0)<adminChat.last_id&&String(a0.sender_id)!==me;}}catch(_){}}
 if(gm){globalChat.last_id=Number(gm.id)||0;globalChat.last_text=prevText(gm.text);globalChat.last_at=gm.created_at;globalChat.unread=(Number(seen.global)||0)<globalChat.last_id&&String(gm.sender_id)!==me;}
@@ -2871,7 +2882,7 @@ if(gm){globalChat.last_id=Number(gm.id)||0;globalChat.last_text=prevText(gm.text
    const matching=(ads||[]).filter(a=>String(a.title||'')===String(c.ad_title||''));
    c.myAd=matching.some(a=>String(a.seller_id)===me);c.isBuying=!c.myAd&&c.first_sender===me;
   }
-  const list=[globalChat,supportChat,...(adminChat?[adminChat]:[]),...Array.from(tickets.values()).sort((a,b)=>b.last_id-a.last_id),...Array.from(dms.values()).sort((a,b)=>b.last_id-a.last_id)];
+  const list=[globalChat,...(adminChat?[adminChat]:[]),supportChat,...Array.from(tickets.values()).sort((a,b)=>b.last_id-a.last_id),...Array.from(dms.values()).sort((a,b)=>b.last_id-a.last_id)];
   if(seq!==chatsSeq)return;
    chatsCache=list;renderChatList(list);saveChatsCache(me,list);
    await fetchProfiles(list.filter(c=>c.receiver_id&&chatIsRealUserId(c.receiver_id)).map(c=>c.receiver_id));
@@ -3271,7 +3282,7 @@ function pingPresence(){
 }
 function startPresence(){pingPresence();setInterval(pingPresence,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pingPresence();});}
 const FRAME_PRICES={neon:300,gold:500,emerald:300,fire:400,cyber:450};
-const BOOST_PRICE=100;
+const BOOST_PRICE=300;
 const coins=()=>Number(myRole&&myRole.coins)||0;
 const currencyOn=()=>!!(myRole&&myRole.coins!==undefined);
 function mskDay(d){return new Date(d).toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'});}
@@ -3381,11 +3392,12 @@ function openShop(){
 // RP MARKET · ECONOMY 2.0 — серверные задания, прогресс и журнал.
 const ECONOMY_MISSIONS = [
  {id:'daily_visit',title:'Заглянуть на рынок',desc:'Открой рынок сегодня',goal:1,reward:15,period:'daily',event:'visit'},
- {id:'daily_favorite',title:'Сохранить интересное',desc:'Добавь объявление в избранное',goal:1,reward:20,period:'daily',event:'favorite'},
- {id:'daily_chat',title:'На связи',desc:'Отправь сообщение в чате',goal:3,reward:25,period:'daily',event:'chat_message'},
- {id:'weekly_views',title:'Изучить рынок',desc:'Просмотри 10 объявлений',goal:10,reward:80,period:'weekly',event:'ad_view'},
- {id:'weekly_favorite',title:'Собиратель',desc:'Добавь 5 объявлений в избранное',goal:5,reward:100,period:'weekly',event:'favorite'},
- {id:'weekly_chat',title:'Договориться',desc:'Отправь 15 сообщений в чатах',goal:15,reward:120,period:'weekly',event:'chat_message'}
+ {id:'daily_favorite',title:'В избранное',desc:'Сохрани 2 интересных объявления',goal:2,reward:20,period:'daily',event:'favorite'},
+ {id:'daily_views',title:'Осмотреться',desc:'Просмотри 5 объявлений',goal:5,reward:25,period:'daily',event:'ad_view'},
+ {id:'daily_chat',title:'На связи',desc:'Отправь 3 сообщения в чатах',goal:3,reward:25,period:'daily',event:'chat_message'},
+ {id:'weekly_views',title:'Исследователь рынка',desc:'Просмотри 25 объявлений за неделю',goal:25,reward:100,period:'weekly',event:'ad_view'},
+ {id:'weekly_favorite',title:'Коллекционер',desc:'Добавь 10 объявлений в избранное',goal:10,reward:100,period:'weekly',event:'favorite'},
+ {id:'weekly_chat',title:'Общительный',desc:'Отправь 20 сообщений в чатах',goal:20,reward:120,period:'weekly',event:'chat_message'}
 ];
 async function economyRpc(name, body={}) {
   try { return await secureRpc(name,{p_user_id:String(meId),...body}); }
@@ -3500,10 +3512,10 @@ async function openCase(id){
   +'<div id="kRes"></div><div id="kFx" class="k-fx"></div></div>';
  const strip=$('kStrip'),view=strip.parentElement,hit=strip.querySelector('[data-i="'+WIN+'"]');
  const offset=Math.max(0,hit.offsetLeft+hit.offsetWidth/2-view.clientWidth/2+(Math.random()*30-15));
- const DUR=4600;
+ const DUR=5200;
  strip.style.transform='translate3d(0,0,0)';
  let lastIdx=-1,raf=0,t0=0;
- const ease=t=>1-Math.pow(1-t,4);
+ const ease=t=>t<.82?1-Math.pow(1-t/.82,5)*.82: .82+.18*(1-Math.pow(1-(t-.82)/.18,3));
  const step=ts=>{
   if(!$('kStrip'))return;
   if(!t0)t0=ts;
@@ -3511,7 +3523,7 @@ async function openCase(id){
   strip.style.transform='translate3d('+(-x)+'px,0,0)';
   const idx=Math.floor((x+view.clientWidth/2)/(hit.offsetWidth+10));
   if(idx!==lastIdx){lastIdx=idx;if(k<.97)haptic('tick');}
-  if(k<1)raf=requestAnimationFrame(step);else land();
+  if(k<1)raf=requestAnimationFrame(step);else {strip.style.transform='translate3d('+(-offset)+'px,0,0)';land();}
  };
  const land=()=>{
   caseBusy=false;
