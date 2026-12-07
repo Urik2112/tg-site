@@ -780,6 +780,18 @@ select.ac-in{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .econ-ledger-row .positive{color:#69d7a4}.econ-ledger-row .negative{color:#ff8585}
 .econ-empty{padding:25px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
 
+
+/* FIX: make navigation icon animation visible and remove duplicate icon layers */
+#bottomNav{isolation:isolate}
+#bottomNav .nav-liquid-pill{z-index:0!important;pointer-events:none!important;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.045) 55%,rgba(160,190,255,.10))!important}
+#bottomNav .nav-liquid-pill::before,#bottomNav .nav-liquid-pill::after{content:none!important;display:none!important}
+#bottomNav .nav-item{position:relative!important;z-index:2!important;overflow:visible!important}
+#bottomNav .nav-item .nav-icon{position:relative;z-index:2;isolation:isolate}
+#bottomNav .nav-item .nav-icon::before,#bottomNav .nav-item .nav-icon::after{content:none!important;display:none!important}
+#bottomNav .nav-item.nav-switch-animate .nav-icon{animation:navIconSwitch .62s cubic-bezier(.2,1.55,.35,1) both!important}
+@keyframes navIconSwitch{0%{transform:translateY(5px) scale(.55) rotate(-14deg);opacity:.35}58%{transform:translateY(-4px) scale(1.28) rotate(5deg);opacity:1}78%{transform:translateY(1px) scale(.94) rotate(-2deg)}100%{transform:translateY(0) scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#bottomNav .nav-item.nav-switch-animate .nav-icon{animation:none!important}}
+
 </style>
 <style id="rp-ui-patch">.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .ic.on{fill:currentColor}.ic-heart.on{color:var(--danger)}.ic-star.on{color:var(--yellow)}
@@ -875,6 +887,42 @@ body.xm-on .app{padding-left:28px;padding-right:28px}
 body.xm-on .topbar{padding-top:calc(34px + env(safe-area-inset-top,0px))}
 </style>
 <script>try{var __v=JSON.parse(localStorage.getItem('mt_theme_vars')||'null');if(__v){var __r=document.documentElement;for(var __k in __v)__r.style.setProperty(__k,__v[__k]);}}catch(e){}</script>
+
+<style id="ny-theme">
+/* ===== Новогодняя тема (минимализм) ===== */
+:root{--ny-snow:#fff;--ny-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M7 46C9 18 30 8 46 12c6 2 9 7 8 13 3 6 4 13 4 21z' fill='%23e03a3e'/%3E%3Cpath d='M30 12c-14 4-21 15-23 34h14C21 30 24 19 30 12z' fill='%23ff5a5f' opacity='.55'/%3E%3Crect x='3' y='40' width='58' height='14' rx='7' fill='%23fff'/%3E%3Ccircle cx='53' cy='13' r='7.5' fill='%23fff'/%3E%3C/svg%3E")}
+body{background-image:radial-gradient(120% 55% at 50% -12%,rgba(120,170,255,.11),transparent 62%)!important;background-repeat:no-repeat;background-attachment:fixed}
+#nySnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* шапка Деда Мороза на краю рамки аватара */
+#topAvatar,#profileAvatar{position:relative;overflow:visible!important}
+#topAvatar img,#profileAvatar img{border-radius:inherit}
+#topAvatar::after,#profileAvatar::after{content:"";position:absolute;pointer-events:none;z-index:3;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+#topAvatar::after{width:26px;height:26px;top:-14px;right:-9px;transform:rotate(22deg)}
+#profileAvatar::after{width:38px;height:38px;top:-21px;right:-13px;transform:rotate(22deg)}
+
+/* снежная «шапочка» на главных кнопках */
+.btn{position:relative}
+.btn:not(.secondary):not(:disabled)::before{content:"";position:absolute;top:-3px;left:18px;width:38px;height:6px;pointer-events:none;
+  background:radial-gradient(circle at 6px 6px,#fff 3px,transparent 3.5px),radial-gradient(circle at 17px 5px,#fff 4px,transparent 4.5px),
+  radial-gradient(circle at 29px 6px,#fff 3px,transparent 3.5px),linear-gradient(#fff,#fff) 3px 3px/32px 3px no-repeat;
+  border-radius:0 0 6px 6px;opacity:.92}
+/* выбранная категория — снежинка в углу */
+#marketPage .cat.selected .cat-icon{position:relative}
+#marketPage .cat.selected .cat-icon::after{content:"";position:absolute;top:-6px;right:-6px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4.5l3 3 3-3M9 19.5l3-3 3 3'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 3px rgba(140,190,255,.85));pointer-events:none}
+
+/* снегопад внутри кнопок */
+@keyframes nyFall{from{background-position:0 0,0 0}to{background-position:7px 56px,-9px 80px}}
+.btn:not(.secondary):not(:disabled)::after,
+#bottomNav .nav-item.sell::after,
+#marketPage .cat.selected .cat-icon::before,
+#marketPage .filter.active::before,#marketPage .filter.selected::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='11' r='1.1' opacity='.9'/%3E%3Ccircle cx='31' cy='29' r='.9' opacity='.7'/%3E%3Ccircle cx='46' cy='47' r='1.3' opacity='.95'/%3E%3Ccircle cx='19' cy='49' r='.8' opacity='.6'/%3E%3Ccircle cx='48' cy='15' r='.9' opacity='.75'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='15' cy='22' r='.8' opacity='.65'/%3E%3Ccircle cx='41' cy='8' r='1' opacity='.85'/%3E%3Ccircle cx='64' cy='41' r='1.2' opacity='.9'/%3E%3Ccircle cx='30' cy='66' r='.9' opacity='.7'/%3E%3Ccircle cx='70' cy='70' r='.8' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px,80px 80px;background-repeat:repeat;
+  animation:nyFall 11s linear infinite}
+#marketPage .filter{position:relative}
+@media (prefers-reduced-motion:reduce){#nySnow{display:none}.btn::after,.filter::before,.cat-icon::before,#bottomNav .nav-item.sell::after{animation:none!important}}
+</style>
 </head>
 <body>
 <div id="app" class="app">
@@ -3934,6 +3982,16 @@ function showPage(pageId) {
  document.querySelectorAll('.page').forEach(el => el.classList.toggle('active', el.id === pageId));
  document.querySelectorAll('#bottomNav .nav-item[data-page]').forEach(btn => {
   btn.classList.toggle('active', btn.dataset.page === pageId);
+  btn.classList.remove('nav-switch-animate');
+  if (btn.dataset.page === pageId) {
+   const icon = btn.querySelector('.nav-icon');
+   if (icon) {
+    void icon.offsetWidth;
+    btn.classList.add('nav-switch-animate');
+    clearTimeout(btn._navAnimTimer);
+    btn._navAnimTimer = setTimeout(() => btn.classList.remove('nav-switch-animate'), 700);
+   }
+  }
  });
  if (pageId === 'chatsPage' && typeof loadChats === 'function') loadChats();
  if (pageId === 'pricesPage' && typeof loadPriceHistory === 'function') loadPriceHistory(false);
@@ -4296,5 +4354,84 @@ const ms=document.getElementById('marketStatus');if(ms){new MutationObserver(()=
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 </script>
+
+<script id="ny-snow">
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.createElement('canvas');c.id='nySnow';document.body.appendChild(c);
+  var x=c.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),flakes=[],run=true;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  function mk(top){return{x:Math.random()*W,y:top?-4:Math.random()*H,r:.7+Math.random()*1.5,
+    v:.18+Math.random()*.4,s:Math.random()*6.28,w:.15+Math.random()*.35,a:.35+Math.random()*.5};}
+  size();for(var i=0;i<(W<500?40:70);i++)flakes.push(mk(false));
+  addEventListener('resize',size);
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)tick();});
+  function tick(){
+    if(!run)return;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];
+      f.y+=f.v;f.s+=.012;f.x+=Math.sin(f.s)*f.w;
+      if(f.y>H+4){flakes[i]=f=mk(true);}
+      if(f.x<-4)f.x=W+4;else if(f.x>W+4)f.x=-4;
+      x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='#fff';x.fill();}
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+<script id="mt-hidden-owner-panel">
+(() => {
+ 'use strict';
+ const OWNER_ID = '7319791603';
+ const OWNER_CODE = 'Owner-T4DlnGJs6CYYZoSRJU';
+ const tg = window.Telegram && window.Telegram.WebApp;
+ const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+ const isOwner = !!user && String(user.id) === OWNER_ID;
+ let tapCount = 0, tapTimer = 0;
+
+ function showOwnerPanel() {
+   if (!isOwner) return;
+   const entered = prompt('Код владельца:');
+   if (entered !== OWNER_CODE) {
+     if (entered !== null) alert('Неверный код.');
+     return;
+   }
+   const wrap = document.getElementById('modalWrap');
+   const body = document.getElementById('modalBody');
+   if (typeof window.showModal === 'function' && body) {
+     window.showModal('Панель владельца', '');
+     body.innerHTML =
+       '<div style="padding:8px 0">' +
+       '<div style="font-weight:800;font-size:16px;margin-bottom:8px">Доступ владельца</div>' +
+       '<div class="small muted" style="line-height:1.5;margin-bottom:14px">Вход подтверждён для Telegram ID '+OWNER_ID+'. Эта панель не отображается в профиле или списках администраторов.</div>' +
+       '<button type="button" class="btn" id="mtOwnerOpenAdmin" style="width:100%;margin-bottom:8px">Открыть существующий админ-центр</button>' +
+       '<div class="small muted">Действия существующего админ-центра по-прежнему используют его штатные проверки прав.</div>' +
+       '</div>';
+     const btn=document.getElementById('mtOwnerOpenAdmin');
+     if(btn) btn.addEventListener('click',()=>{
+       if(typeof window.openAdminCenter==='function') window.openAdminCenter();
+       else alert('Обычный админ-центр недоступен в этой версии.');
+     });
+   } else {
+     alert('Владелец подтверждён. Админ-центр не найден.');
+   }
+ }
+ function bind() {
+   if(!isOwner) return;
+   const brand=document.querySelector('.brand');
+   if(!brand) return;
+   brand.addEventListener('click',()=>{
+     tapCount++;
+     clearTimeout(tapTimer);
+     tapTimer=setTimeout(()=>tapCount=0,1600);
+     if(tapCount>=6){tapCount=0;showOwnerPanel();}
+   });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind,{once:true});
+ else bind();
+})();
+</script>
+
 </body>
 </html>
