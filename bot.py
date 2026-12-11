@@ -1037,69 +1037,135 @@ async def x_blur(m, owner, raw, name):
 
 # --- ИИ и статистика ---
 
-LLM_TIMEOUT = 90
+LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "90"))
 
 
 def llm_base():
     return os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
 
 
+def _llm_can_fallback(error):
+    """Ошибки, при которых имеет смысл переключиться на другого провайдера."""
+    return bool(re.search(
+        r"ответ ИИ-сервиса (?:429|5\d\d)|ИИ-сервис не ответил|ИИ-сервис недоступен",
+        str(error), re.IGNORECASE
+    ))
+
+
 async def llm(system, user, max_tokens=600):
     key, model = os.getenv("LLM_API_KEY"), os.getenv("LLM_MODEL")
     if not key or not model:
         raise RuntimeError("ИИ не настроен: задай LLM_API_KEY, LLM_MODEL и LLM_BASE_URL в Render → Environment")
-    fallback = os.getenv("LLM_FALLBACK_MODEL", "").strip()  # запасная модель на случай перегрузки основной
+
     try:
-        return await _llm_call(model, key, system, user, max_tokens)
-    except RuntimeError as e:
-        if fallback and fallback != model and re.match(r"ответ ИИ-сервиса (429|5\d\d)|ИИ-сервис не ответил|ИИ-сервис недоступен", str(e)):
-            logging.warning("LLM %s недоступна (%s), пробую %s", model, str(e)[:80], fallback)
-            return await _llm_call(fallback, key, system, user, max_tokens)
+        return await _llm_call(
+            model, key, system, user, max_tokens,
+            base_url=llm_base(), reasoning_effort=os.getenv("LLM_REASONING", "low"),
+            provider="Gemini/основной ИИ"
+        )
+    except RuntimeError as primary_error:
+        if not _llm_can_fallback(primary_error):
+            raise
+
+        # Независимый резерв: отдельный ключ и отдельный API Groq, не Google.
+        groq_key = os.getenv("GROQ_API_KEY", "").strip()
+        groq_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+        groq_base = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+        if groq_key:
+            logging.warning(
+                "Основной ИИ недоступен (%s). Переключаюсь на Groq: %s",
+                str(primary_error)[:180], groq_model
+            )
+            try:
+                result = await _llm_call(
+                    groq_model, groq_key, system, user, max_tokens,
+                    base_url=groq_base,
+                    reasoning_effort=os.getenv("GROQ_REASONING", "low"),
+                    provider="Groq"
+                )
+                logging.info("Резервный ответ успешно получен через Groq (%s)", groq_model)
+                return result
+            except RuntimeError as groq_error:
+                logging.exception("Не сработал резервный ИИ Groq")
+                raise RuntimeError(
+                    f"Основной ИИ недоступен: {primary_error}. "
+                    f"Резервный Groq тоже не ответил: {groq_error}"
+                ) from groq_error
+
+        # Совместимость со старой настройкой резервной модели Google.
+        legacy_fallback = os.getenv("LLM_FALLBACK_MODEL", "").strip()
+        if legacy_fallback and legacy_fallback != model:
+            logging.warning("Groq не настроен; пробую старую резервную модель %s", legacy_fallback)
+            return await _llm_call(
+                legacy_fallback, key, system, user, max_tokens,
+                base_url=llm_base(), reasoning_effort=os.getenv("LLM_REASONING", "low"),
+                provider="резервная модель Google"
+            )
         raise
 
 
-async def _llm_call(model, key, system, user, max_tokens):
-    effort = os.getenv("LLM_REASONING", "low").strip()  # пусто — не отправлять; для моделей с «рассуждением»
-    body = {"model": model, "max_tokens": max_tokens + 2000, "temperature": 0.7,  # запас на токены рассуждения
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+async def _llm_call(model, key, system, user, max_tokens, *, base_url, reasoning_effort="", provider="ИИ"):
+    effort = (reasoning_effort or "").strip()
+    body = {
+        "model": model,
+        "max_tokens": max_tokens + 2000,
+        "temperature": 0.7,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user}
+        ]
+    }
     if effort:
         body["reasoning_effort"] = effort
+
     delay = 2
     for attempt in range(1, 4):
         try:
-            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=LLM_TIMEOUT)) as s:
-                async with s.post(f"{llm_base()}/chat/completions", json=body,
-                                  headers={"Authorization": f"Bearer {key}"}) as r:
+            timeout = aiohttp.ClientTimeout(total=LLM_TIMEOUT)
+            async with aiohttp.ClientSession(timeout=timeout) as session:
+                async with session.post(
+                    f"{base_url}/chat/completions",
+                    json=body,
+                    headers={"Authorization": f"Bearer {key}"}
+                ) as response:
                     try:
-                        data = await r.json(content_type=None)
+                        data = await response.json(content_type=None)
                     except Exception:
-                        data = {"raw": (await r.text())[:200]}
-                    status = r.status
+                        raw = await response.text()
+                        data = {"raw": raw[:200]}
+                    status = response.status
         except asyncio.TimeoutError:
-            raise RuntimeError(f"ИИ-сервис не ответил за {LLM_TIMEOUT} секунд (модель {model})")
-        except aiohttp.ClientError as e:
-            raise RuntimeError(f"ИИ-сервис недоступен: {type(e).__name__} {e}")
+            raise RuntimeError(f"ИИ-сервис не ответил за {LLM_TIMEOUT} секунд (провайдер {provider}, модель {model})")
+        except aiohttp.ClientError as error:
+            raise RuntimeError(f"ИИ-сервис недоступен ({provider}): {type(error).__name__} {error}")
+
         if status == 200:
             break
-        if status == 400 and "reasoning_effort" in body:  # провайдер не принимает параметр
+        # Убираем неподдерживаемый reasoning_effort и повторяем запрос без него.
+        if status == 400 and "reasoning_effort" in body:
             body.pop("reasoning_effort")
             continue
-        if status in (429, 500, 502, 503, 504) and attempt < 3:  # перегрузка сервиса: повтор
+        if status in (408, 429, 500, 502, 503, 504) and attempt < 3:
             await asyncio.sleep(delay)
             delay *= 2
             continue
-        raise RuntimeError(f"ответ ИИ-сервиса {status}: {str(data)[:200]}")
+        raise RuntimeError(f"ответ ИИ-сервиса {status} ({provider}, {model}): {str(data)[:250]}")
     else:
-        raise RuntimeError(f"ответ ИИ-сервиса {status}: {str(data)[:200]}")
+        raise RuntimeError(f"ответ ИИ-сервиса {status} ({provider}, {model}): {str(data)[:250]}")
+
     try:
         choice = data["choices"][0]
     except (KeyError, IndexError, TypeError):
-        raise RuntimeError(f"неожиданный ответ ИИ-сервиса: {str(data)[:200]}")
-    text = ((choice.get("message") or {}).get("content") or "").strip()
-    if not text:
-        raise RuntimeError(f"ИИ вернул пустой ответ (finish_reason={choice.get('finish_reason')}). "
-                           "Попробуй ещё раз или смени LLM_MODEL")
-    return text
+        raise RuntimeError(f"неожиданный ответ ИИ-сервиса ({provider}): {str(data)[:250]}")
+    message = choice.get("message") or {}
+    response_text = (message.get("content") or "").strip()
+    if not response_text:
+        # Некоторые reasoning-модели могут вернуть пустой content с пояснением finish_reason.
+        raise RuntimeError(
+            f"ИИ вернул пустой ответ ({provider}, finish_reason={choice.get('finish_reason')}). "
+            "Попробуй ещё раз."
+        )
+    return response_text
 
 
 async def history(bc, chat, owner, limit):
