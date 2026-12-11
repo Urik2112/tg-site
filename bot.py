@@ -630,8 +630,8 @@ def parse_dur(s):
 async def note(uid, text):
     try:
         await bot.send_message(uid, text)
-    except Exception:
-        pass
+    except Exception as e:
+        logging.warning("note to %s failed: %s", uid, e)
 
 
 async def rm(bc, *mids):
@@ -688,6 +688,7 @@ async def own_cmd(m: Message, owner: int):
         return
     cmd, _, raw = t[1:].partition(" ")
     cmd, raw = cmd.lower(), raw.strip()
+    logging.info("owner command .%s", cmd)
     arg, bc, chat = raw.lower(), m.business_connection_id, m.chat.id
     if cmd == "s":
         r = await q("SELECT text FROM snips WHERE scope=? AND name=?", (owner, arg), one=True)
@@ -782,9 +783,13 @@ async def send(m, text, **kw):
 async def extra_cmd(m, owner, cmd, raw):
     h = EXTRA.get(cmd)
     if not h:
+        logging.info("command .%s: нет такой команды", cmd)
         return
+    t0 = time.time()
+    logging.info("command .%s start", cmd)
     try:
         await h(m, owner, raw, cmd)
+        logging.info("command .%s done in %.1f s", cmd, time.time() - t0)
     except Exception as e:
         logging.exception("command .%s failed", cmd)
         await note(owner, f".{cmd}: ошибка — {str(e) or type(e).__name__}")
