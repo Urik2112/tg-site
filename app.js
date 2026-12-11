@@ -15,7 +15,7 @@ let currentCategory = 'all';
 let currentType = 'all';
 let searchQuery = '';
 
-// В списке чатов осталась только Техподдержка
+
 let chats = [
     { id: 'support', name: 'Техподдержка', icon: '🎧', color: '#2481cc', messages: [{ from: 'them', text: 'Напишите сюда, если возникнут вопросы по сделкам.' }] }
 ];
