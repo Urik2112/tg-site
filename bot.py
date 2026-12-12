@@ -1010,18 +1010,17 @@ async def x_anim(m, owner, raw, name):
 
 HEART_MASK = [".XX...XX.", "XXXX.XXXX", "XXXXXXXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."]
 HEART_SET = ["❤️", "🧡", "💛", "💚", "💙", "💜", "🤎", "💖", "💗", "💓", "💕", "💞", "💝", "💘", "💟", "❤️"]
-HEART_BLANK = "\u2003\u2002"   # em + en пробел ≈ ширина эмодзи; если съезжает — заменить на "🤍"
+HEART_BLANK = "🤍"   # фон из эмодзи: ширина ячейки одинакова на iOS/Android/macOS/Windows/Web (пробелы съезжают)
 
 
 @xcmd("heart")
 async def x_heart(m, owner, raw, name):
     for e in HEART_SET:
-        text = "\u200b" + "\n".join("".join(e if ch == "X" else HEART_BLANK for ch in line).rstrip()
-                                       for line in HEART_MASK)
+        text = "\n".join("".join(e if ch == "X" else HEART_BLANK for ch in line) for line in HEART_MASK)
         try:
             await edit_own(m, text)
-        except TelegramBadRequest as e:
-            if "MESSAGE_ID_INVALID" in str(e) or "message to edit not found" in str(e):
+        except TelegramBadRequest as err:
+            if "MESSAGE_ID_INVALID" in str(err) or "message to edit not found" in str(err):
                 return          # сообщение удалено (например, .panic) — анимация останавливается
             raise
         await asyncio.sleep(0.7)
