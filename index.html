@@ -3,7 +3,7 @@
 <head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="v" content="1795729063">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#130e24">
+<meta name="theme-color" content="#0b0a12">
 <title>RP Маркет 08 · Economy 2.0</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -780,18 +780,6 @@ select.ac-in{appearance:none;-webkit-appearance:none;background-image:linear-gra
 .econ-ledger-row .positive{color:#69d7a4}.econ-ledger-row .negative{color:#ff8585}
 .econ-empty{padding:25px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.55}
 
-
-/* FIX: make navigation icon animation visible and remove duplicate icon layers */
-#bottomNav{isolation:isolate}
-#bottomNav .nav-liquid-pill{z-index:0!important;pointer-events:none!important;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.045) 55%,rgba(160,190,255,.10))!important}
-#bottomNav .nav-liquid-pill::before,#bottomNav .nav-liquid-pill::after{content:none!important;display:none!important}
-#bottomNav .nav-item{position:relative!important;z-index:2!important;overflow:visible!important}
-#bottomNav .nav-item .nav-icon{position:relative;z-index:2;isolation:isolate}
-#bottomNav .nav-item .nav-icon::before,#bottomNav .nav-item .nav-icon::after{content:none!important;display:none!important}
-#bottomNav .nav-item.nav-switch-animate .nav-icon{animation:navIconSwitch .62s cubic-bezier(.2,1.55,.35,1) both!important}
-@keyframes navIconSwitch{0%{transform:translateY(5px) scale(.55) rotate(-14deg);opacity:.35}58%{transform:translateY(-4px) scale(1.28) rotate(5deg);opacity:1}78%{transform:translateY(1px) scale(.94) rotate(-2deg)}100%{transform:translateY(0) scale(1) rotate(0);opacity:1}}
-@media(prefers-reduced-motion:reduce){#bottomNav .nav-item.nav-switch-animate .nav-icon{animation:none!important}}
-
 </style>
 <style id="rp-ui-patch">.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .ic.on{fill:currentColor}.ic-heart.on{color:var(--danger)}.ic-star.on{color:var(--yellow)}
@@ -867,61 +855,72 @@ button:focus:not(:focus-visible){outline:none}
 .ac-seg button:disabled{opacity:.45}
 
 /* ===== Новогодний дизайн v2 ===== */
-.xm-title{display:flex;align-items:center;justify-content:flex-start;gap:12px}
-.xm-mini{width:34px;height:34px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:17px;line-height:1;background:var(--card2);border:1px solid var(--line);opacity:.7;transition:opacity .2s,box-shadow .2s,border-color .2s,transform .15s}
-.xm-mini:active{transform:scale(.9)}
-.xm-mini.on{opacity:1;border-color:#2fbf71;box-shadow:0 0 0 3px rgba(47,191,113,.18)}
-#xmasSnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;opacity:0;transition:opacity .6s}
-#xmasSnow.on{opacity:1}
-#xmasGarland{position:fixed;inset:0;pointer-events:none;z-index:56;opacity:0;transform:translateY(-14px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,1.1,.3,1)}
-#xmasGarland.on{opacity:1;transform:none}
-#xmasGarland canvas{position:absolute;inset:0;width:100%;height:100%}
-.xm-deco{position:absolute;inset:0}
-.xm-ball{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9),rgba(255,255,255,0) 34%),radial-gradient(circle at 50% 58%,var(--c),color-mix(in srgb,var(--c) 50%,#000));box-shadow:0 3px 5px rgba(0,0,0,.45),inset 0 -2px 3px rgba(0,0,0,.25)}
-.xm-ball::before{content:"";position:absolute;left:50%;top:-5px;width:6px;height:5px;margin-left:-3px;border-radius:2px 2px 0 0;background:linear-gradient(#f3d77a,#b88a1e)}
-.xm-light{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--c);box-shadow:0 0 6px 2px var(--c);animation:xmTw 1.8s ease-in-out infinite}
 @keyframes xmTw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){.xm-light{animation:none}}
 .app{transition:padding .4s ease}
-body.xm-on .app{padding-left:28px;padding-right:28px}
-body.xm-on .topbar{padding-top:calc(34px + env(safe-area-inset-top,0px))}
 </style>
 <script>try{var __v=JSON.parse(localStorage.getItem('mt_theme_vars')||'null');if(__v){var __r=document.documentElement;for(var __k in __v)__r.style.setProperty(__k,__v[__k]);}}catch(e){}</script>
-
-<style id="ny-theme">
-/* ===== Новогодняя тема (минимализм) ===== */
-:root{--ny-snow:#fff;--ny-hat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M7 46C9 18 30 8 46 12c6 2 9 7 8 13 3 6 4 13 4 21z' fill='%23e03a3e'/%3E%3Cpath d='M30 12c-14 4-21 15-23 34h14C21 30 24 19 30 12z' fill='%23ff5a5f' opacity='.55'/%3E%3Crect x='3' y='40' width='58' height='14' rx='7' fill='%23fff'/%3E%3Ccircle cx='53' cy='13' r='7.5' fill='%23fff'/%3E%3C/svg%3E")}
-body{background-image:radial-gradient(120% 55% at 50% -12%,rgba(120,170,255,.11),transparent 62%)!important;background-repeat:no-repeat;background-attachment:fixed}
-#nySnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-
-/* шапка Деда Мороза на краю рамки аватара */
-#topAvatar,#profileAvatar{position:relative;overflow:visible!important}
-#topAvatar img,#profileAvatar img{border-radius:inherit}
-#topAvatar::after,#profileAvatar::after{content:"";position:absolute;pointer-events:none;z-index:3;
-  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-#topAvatar::after{width:26px;height:26px;top:-14px;right:-9px;transform:rotate(22deg)}
-#profileAvatar::after{width:38px;height:38px;top:-21px;right:-13px;transform:rotate(22deg)}
-
-/* снежная «шапочка» на главных кнопках */
-.btn{position:relative}
-.btn:not(.secondary):not(:disabled)::before{content:"";position:absolute;top:-3px;left:18px;width:38px;height:6px;pointer-events:none;
-  background:radial-gradient(circle at 6px 6px,#fff 3px,transparent 3.5px),radial-gradient(circle at 17px 5px,#fff 4px,transparent 4.5px),
-  radial-gradient(circle at 29px 6px,#fff 3px,transparent 3.5px),linear-gradient(#fff,#fff) 3px 3px/32px 3px no-repeat;
-  border-radius:0 0 6px 6px;opacity:.92}
-/* выбранная категория — снежинка в углу */
-#marketPage .cat.selected .cat-icon{position:relative}
-#marketPage .cat.selected .cat-icon::after{content:"";position:absolute;top:-6px;right:-6px;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4.5l3 3 3-3M9 19.5l3-3 3 3'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 3px rgba(140,190,255,.85));pointer-events:none}
-
-/* снегопад внутри кнопок */
-@keyframes nyFall{from{background-position:0 0,0 0}to{background-position:7px 56px,-9px 80px}}
-.btn:not(.secondary):not(:disabled)::after,
-#bottomNav .nav-item.sell::after,
-#marketPage .cat.selected .cat-icon::before,
-#marketPage .filter.active::before,#marketPage .filter.selected::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='11' r='1.1' opacity='.9'/%3E%3Ccircle cx='31' cy='29' r='.9' opacity='.7'/%3E%3Ccircle cx='46' cy='47' r='1.3' opacity='.95'/%3E%3Ccircle cx='19' cy='49' r='.8' opacity='.6'/%3E%3Ccircle cx='48' cy='15' r='.9' opacity='.75'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='15' cy='22' r='.8' opacity='.65'/%3E%3Ccircle cx='41' cy='8' r='1' opacity='.85'/%3E%3Ccircle cx='64' cy='41' r='1.2' opacity='.9'/%3E%3Ccircle cx='30' cy='66' r='.9' opacity='.7'/%3E%3Ccircle cx='70' cy='70' r='.8' opacity='.6'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px,80px 80px;background-repeat:repeat;
-  animation:nyFall 11s linear infinite}
-#marketPage .filter{position:relative}
-@media (prefers-reduced-motion:reduce){#nySnow{display:none}.btn::after,.filter::before,.cat-icon::before,#bottomNav .nav-item.sell::after{animation:none!important}}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style id="mt-design-2">
+:root{--bg:#0b0a12;--card:#14121f;--card2:#1c1930;--accent:#8f6bff;--accent2:#ff6b9a;--yellow:#ffc54a;--text:#f4f2ff;--muted:#8d89a8;--line:#272339;--danger:#ff5d73;--green:#4fe0a8;--r:20px}
+html,body{background:var(--bg);font-family:Manrope,Inter,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 85% -120px,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),radial-gradient(700px 360px at -10% 0,color-mix(in srgb,var(--accent2) 10%,transparent),transparent 70%),var(--bg) fixed}
+.topbar{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(11,10,18,.72);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-.03em}
+.coin-pill{background:linear-gradient(135deg,#ffd978,#ffb21e);color:#2a1c00;font-weight:800;border:0;border-radius:999px;box-shadow:0 6px 20px rgba(255,181,40,.35)}
+input,textarea,select,.search{background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:600;transition:.2s}
+.chip.active{background:var(--text);color:#15101f;border-color:var(--text)}
+.ad-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .18s,border-color .2s;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.ad-card:active{transform:scale(.975)}
+.ad-card:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.panel,.stat,.admin-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.section-title{font-weight:800;font-size:22px;letter-spacing:-.03em}
+.btn{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#000));border:0;border-radius:14px;color:#fff;font-weight:700;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 40%,transparent);transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97);filter:brightness(1.1)}
+.btn.secondary,.secondary{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+.coin-card,.economy-wallet{background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 38%,var(--bg)) 0%,var(--card) 58%,color-mix(in srgb,var(--accent2) 22%,var(--bg)) 100%);border:1px solid color-mix(in srgb,var(--yellow) 30%,transparent);border-radius:26px;box-shadow:0 18px 50px color-mix(in srgb,var(--accent) 24%,transparent)}
+.coin-bal{font-weight:800;font-size:40px;letter-spacing:-.04em;color:var(--yellow)}
+.profile-avatar,.avatar{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
+.chat-tab{border-radius:999px;font-weight:700}
+.chat-tab.active{background:var(--text);color:#15101f}
+.bottom-nav{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:26px;background:rgba(22,19,36,.78);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.nav-item{color:var(--muted);font-weight:700;font-size:11px}
+.nav-item.active{color:var(--text)}
+.nav-item.sell .nav-icon{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:16px;box-shadow:0 8px 22px color-mix(in srgb,var(--accent2) 40%,transparent)}
+.nav-liquid-pill{background:color-mix(in srgb,var(--accent) 24%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:18px}
+.ep-upload{display:block;margin:4px 0 12px;padding:14px;border:1px dashed var(--accent);border-radius:14px;text-align:center;cursor:pointer;font-size:13px;color:var(--text)}
+.ep-preview{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--card2) center/cover}
+.ep-label{display:block;margin:10px 0 6px;font-size:12px;color:var(--muted);font-weight:600}
+#editProfileForm input,#editProfileForm textarea{width:100%;padding:12px 14px;font:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html body #marketPage #dealFilters{display:flex;gap:4px;padding:4px;margin:6px 0 14px;border-radius:18px;background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important;overflow-x:auto}
+html body #marketPage #dealFilters .filter{flex:1 0 auto;padding:10px 16px;border:0!important;border-radius:14px;background:transparent!important;background-image:none!important;color:var(--muted);font:700 14px/1 inherit;box-shadow:none!important;transition:background .2s,color .2s,transform .15s;animation:none!important}
+html body #marketPage #dealFilters .filter:active{transform:scale(.95)}
+html body #marketPage #dealFilters .filter.selected{background:var(--text)!important;color:#15101f;box-shadow:0 6px 18px rgba(0,0,0,.35)!important}
+html body #marketPage .cat{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;outline:0}
+html body #marketPage .search,html body #marketPage .hunt-btn{background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;box-shadow:none!important}
+html body #marketPage .cat.active,html body #marketPage .cat.selected{background:transparent!important}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px;line-height:1;cursor:pointer;margin-right:8px;flex:0 0 auto;transition:transform .2s,background .3s}
+.theme-btn:active{transform:scale(.88)}
+#xsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.case-card{border-radius:24px!important;border:1px solid var(--line);background:radial-gradient(120% 90% at 0% 0%,rgba(143,107,255,.28),transparent 60%),var(--card)!important;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.cs-ico{border-radius:26px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 10px 28px rgba(0,0,0,.4);animation:csFloat 3.2s ease-in-out infinite}
+@keyframes csFloat{50%{transform:translateY(-4px) rotate(-3deg)}}
+.cs-name{letter-spacing:-.03em}
+.cs-open{background:linear-gradient(135deg,#ffd978,#ffa81e)!important;color:#2a1c00!important;border:0;box-shadow:0 12px 30px rgba(255,168,30,.38);transition:transform .15s,filter .2s}
+.cs-open:active{filter:brightness(1.08)}
+.cs-price{background:rgba(42,28,0,.18)!important}
+.cs-chip{border-radius:16px;backdrop-filter:blur(6px)}
+.cs-chip.gold{box-shadow:0 0 22px rgba(255,197,74,.22)}
+.cs-chip.purple{box-shadow:0 0 18px color-mix(in srgb,var(--accent) 22%,transparent)}
+.cs-bal{border-radius:18px;border:1px solid var(--line)}
+html.xmas .theme-btn{background:var(--card2);border-color:var(--yellow);box-shadow:0 0 16px color-mix(in srgb,var(--yellow) 45%,transparent)}
+html.xmas body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(620px 240px at 50% -70px,rgba(255,255,255,.11),transparent 70%)}
+html.xmas .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(135deg,var(--accent) 0 10px,#fff 10px 20px);opacity:.85}
+html.xmas .brand{text-shadow:0 0 18px color-mix(in srgb,var(--yellow) 55%,transparent)}
+html.xmas .ad-card{border-color:color-mix(in srgb,var(--yellow) 24%,var(--line))}
+html.xmas .coin-card,html.xmas .economy-wallet{border-color:color-mix(in srgb,var(--yellow) 50%,transparent)}
+html.xmas .nav-item.active{color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -977,7 +976,7 @@ body{background-image:radial-gradient(120% 55% at 50% -12%,rgba(120,170,255,.11)
     </section>
 
     <section id="profilePage" class="page">
-      <div class="section-title xm-title"><span>Профиль</span><button type="button" class="xm-mini" id="xmasBtn" aria-pressed="false" aria-label="Новогодний дизайн" title="Новогодний дизайн">🎄</button></div>
+      <div class="section-title"><span>Профиль</span></div>
       <div class="panel" id="profileMainPanel">
         <div class="profile-banner-bg" id="profileBannerBg" style="display:none"></div>
         <div class="profile-head">
@@ -1137,6 +1136,7 @@ function closeModal() { stopChat(); $('modalWrap').classList.remove('open','chat
 $('modalClose').addEventListener('click',closeModal);
 $('modalWrap').addEventListener('click',e=>{if(e.target===$('modalWrap'))closeModal();});
 function headers(extra={}) { return {'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',...extra}; }
+function fetchT(url,opts,ms){let t;return Promise.race([fetch(url,opts),new Promise((_,rej)=>{t=setTimeout(()=>{const e=new Error('timeout');e.name='AbortError';rej(e);},ms);})]).finally(()=>clearTimeout(t));}
 async function api(table, options={}) {
  const method=String(options.method||'GET').toUpperCase();
  const url=SUPABASE_URL+'/'+table+(options.query||'');
@@ -1146,7 +1146,7 @@ async function api(table, options={}) {
   const ctrl=new AbortController();
   const timer=setTimeout(()=>ctrl.abort(),tmo);
   try{
-   response=await fetch(url,{method,headers:headers(options.headers||{}),body:options.body?JSON.stringify(options.body):undefined,signal:ctrl.signal});
+   response=await fetchT(url,{method,headers:headers(options.headers||{}),body:options.body?JSON.stringify(options.body):undefined},tmo);
    text=await response.text();
    clearTimeout(timer);
    break;
@@ -1169,7 +1169,7 @@ function renderDealFilters() {
  $('dealFilters').querySelectorAll('[data-deal]').forEach(b=>b.addEventListener('click',()=>{selectedDeal=b.dataset.deal;renderDealFilters();renderAds();}));
 }
 function formatSpacedDigits(val) {
- const raw = String(val || '');
+ const raw = String(val == null ? '' : val);
  let digits = '';
  for (let i = 0; i < raw.length; i++) {
   const c = raw.charAt(i);
@@ -1530,8 +1530,8 @@ function renderProfile() {
   if ($('shopBtn')) $('shopBtn').onclick = openShop;
   if ($('casesBtn')) $('casesBtn').onclick = openCases;
   if ($('coinPill')) $('coinPill').onclick = openShop;
-  if ($('coinCard')) $('coinCard').style.display = currencyOn() ? '' : 'none';
-  if ($('coinPill')) $('coinPill').style.display = currencyOn() ? '' : 'none';
+  if ($('coinCard')) $('coinCard').style.display = '';
+  if ($('coinPill')) $('coinPill').style.display = '';
 }
 function openEditProfile() {
  if (myRole && myRole.is_banned) return;
@@ -2729,7 +2729,7 @@ function openBroadcastModal(){
   try{
    const ctrl=new AbortController(),tm=setTimeout(()=>ctrl.abort(),150000);
    let res;
-   try{res=await fetch(BROADCAST_URL,{method:'POST',headers:fnHeaders(),body:JSON.stringify({admin_id:String(meId),text:text,app_url:window.location.origin+window.location.pathname}),signal:ctrl.signal});}
+   try{res=await fetchT(BROADCAST_URL,{method:'POST',headers:fnHeaders(),body:JSON.stringify({admin_id:String(meId),text:text,app_url:window.location.origin+window.location.pathname})},150000);}
    finally{clearTimeout(tm);}
    const raw=await res.text();let data=null;try{data=JSON.parse(raw);}catch(_){}
    if(data&&data.ok){toast('✅ Рассылка завершена: доставлено '+data.sent+' из '+data.total);ok=true;}
@@ -3362,7 +3362,7 @@ async function secureRpc(name,body){
   let res;
   try{
    const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),15000);
-   res=await fetch(SECURE_RPC_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({rpc:name,args:body||{},initData:initData}),signal:ctrl.signal});
+   res=await fetchT(SECURE_RPC_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({rpc:name,args:body||{},initData:initData})},15000);
    clearTimeout(t);
   }catch(_){gatewayState=false;res=null;}
   if(res&&res.status===404)gatewayState=false;
@@ -3982,16 +3982,6 @@ function showPage(pageId) {
  document.querySelectorAll('.page').forEach(el => el.classList.toggle('active', el.id === pageId));
  document.querySelectorAll('#bottomNav .nav-item[data-page]').forEach(btn => {
   btn.classList.toggle('active', btn.dataset.page === pageId);
-  btn.classList.remove('nav-switch-animate');
-  if (btn.dataset.page === pageId) {
-   const icon = btn.querySelector('.nav-icon');
-   if (icon) {
-    void icon.offsetWidth;
-    btn.classList.add('nav-switch-animate');
-    clearTimeout(btn._navAnimTimer);
-    btn._navAnimTimer = setTimeout(() => btn.classList.remove('nav-switch-animate'), 700);
-   }
-  }
  });
  if (pageId === 'chatsPage' && typeof loadChats === 'function') loadChats();
  if (pageId === 'pricesPage' && typeof loadPriceHistory === 'function') loadPriceHistory(false);
@@ -4098,123 +4088,7 @@ const SWIPE_PAGES=['marketPage','pricesPage','chatsPage','profilePage'];
 })();
 
 /* ===== Новогодний дизайн: снег + мишура ===== */
-(function(){
- const KEY='rp_xmas_on',btn=$('xmasBtn');
- let on=false,cv=null,cx=null,flakes=[],raf=0,gar=null,tin=null,deco=null,W=0,H=0,dpr=1,last=0,rt=0,seed=7;
- const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- const sr=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
- const rr=(a,b)=>a+sr()*(b-a);
- const quad=(P,t)=>{const u=1-t;return {x:u*u*P.a.x+2*u*t*P.c.x+t*t*P.b.x,y:u*u*P.a.y+2*u*t*P.c.y+t*t*P.b.y};};
- const tang=(P,t)=>{const x=2*(1-t)*(P.c.x-P.a.x)+2*t*(P.b.x-P.c.x),y=2*(1-t)*(P.c.y-P.a.y)+2*t*(P.b.y-P.c.y),l=Math.hypot(x,y)||1;return {x:x/l,y:y/l};};
- function paths(){
-  const out=[],sag=26;
-  out.push({a:{x:-8,y:-6},c:{x:W/2,y:8+sag*2},b:{x:W+8,y:18},top:true});
-  out.push({a:{x:-8,y:18},c:{x:W/2,y:8+sag*2},b:{x:W+8,y:-6},top:true});
-  const span=H-24,n=Math.max(2,Math.round(span/190)),seg=span/n,inw=24;
-  for(let i=0;i<n;i++){
-   const y0=24+i*seg,y1=y0+seg;
-   out.push({a:{x:-3,y:y0},c:{x:inw*2-3,y:(y0+y1)/2},b:{x:-3,y:y1}});
-   out.push({a:{x:W+3,y:y0},c:{x:W-inw*2+3,y:(y0+y1)/2},b:{x:W+3,y:y1}});
-  }
-  return out;
- }
- function plen(P){let l=0,q=quad(P,0);for(let i=1;i<=24;i++){const r=quad(P,i/24);l+=Math.hypot(r.x-q.x,r.y-q.y);q=r;}return l;}
- const GREENS=['#06301a','#0a3d22','#0b4a28','#0f5a31','#136b3a','#1a7d46'];
- function drawTinsel(list){
-  cx2.clearRect(0,0,W,H);
-  cx2.lineCap='round';
-  // сердцевина с тенью
-  cx2.save();cx2.shadowColor='rgba(0,0,0,.5)';cx2.shadowBlur=7;cx2.shadowOffsetY=3;
-  list.forEach(P=>{cx2.beginPath();cx2.moveTo(P.a.x,P.a.y);cx2.quadraticCurveTo(P.c.x,P.c.y,P.b.x,P.b.y);cx2.strokeStyle='#082b19';cx2.lineWidth=8;cx2.stroke();});
-  cx2.restore();
-  // ворс
-  list.forEach(P=>{
-   const n=Math.round(plen(P)/1.5);
-   for(let i=0;i<=n;i++){
-    const t=i/n,pt=quad(P,t),tg=tang(P,t),nx=-tg.y,ny=tg.x;
-    for(let k=0;k<3;k++){
-     const side=sr()<.5?-1:1,ang=rr(.15,1.1)*side,ca=Math.cos(ang),sa=Math.sin(ang);
-     const dx=nx*ca-ny*sa,dy=ny*ca+nx*sa,len=rr(8,13)*(sr()<.5?1:-1);
-     cx2.beginPath();cx2.moveTo(pt.x,pt.y);cx2.lineTo(pt.x+dx*len,pt.y+dy*len);
-     cx2.strokeStyle=GREENS[Math.floor(sr()*GREENS.length)];cx2.lineWidth=rr(1.3,2.3);cx2.stroke();
-    }
-    if(i%7===0){cx2.beginPath();cx2.arc(pt.x+nx*rr(-8,8),pt.y+ny*rr(-8,8),rr(.8,1.5),0,6.283);cx2.fillStyle='rgba(190,245,205,'+rr(.5,.95).toFixed(2)+')';cx2.fill();}
-   }
-  });
- }
- let cx2=null;
- const BALLS=['#d62839','#e9b730','#c9ced6','#d62839','#e9b730'];
- const LIGHTS=['#ffd98a','#ffb347','#fff3c4','#ff8a65'];
- function drawDeco(list){
-  let h='';
-  list.forEach((P,pi)=>{
-   const L=plen(P);
-   const balls=P.top?[pi===0?.05:.95]:[.5];
-   balls.forEach((t,i)=>{const pt=quad(P,t),s=Math.round(rr(14,19)),c=BALLS[(pi+i)%BALLS.length];
-    h+='<span class="xm-ball" style="left:'+(pt.x-s/2).toFixed(1)+'px;top:'+(pt.y+7).toFixed(1)+'px;width:'+s+'px;height:'+s+'px;--c:'+c+'"></span>';});
-   const nl=Math.max(3,Math.round(L/40));
-   for(let i=0;i<nl;i++){
-    const t=(i+.5)/nl;if(balls.some(b=>Math.abs(b-t)<.06))continue;
-    const pt=quad(P,t),c=LIGHTS[(i+pi)%LIGHTS.length];
-    h+='<span class="xm-light" style="left:'+pt.x.toFixed(1)+'px;top:'+(pt.y+1).toFixed(1)+'px;--c:'+c+';animation-delay:'+(((i*0.37)+pi*.21)%1.8).toFixed(2)+'s"></span>';
-   }
-  });
-  deco.innerHTML=h;
- }
- function build(){
-  if(!cv)return;
-  dpr=Math.min(2,window.devicePixelRatio||1);W=window.innerWidth;H=window.innerHeight;
-  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-  tin.width=W*dpr;tin.height=H*dpr;cx2.setTransform(dpr,0,0,dpr,0,0);
-  seed=7;const list=paths();drawTinsel(list);drawDeco(list);
- }
- function spawn(top){return {x:Math.random()*W,y:top?-10-Math.random()*40:Math.random()*H,r:1+Math.random()*2.6,vy:28+Math.random()*48,ph:Math.random()*6.28,sw:.4+Math.random()*1.1,a:.55+Math.random()*.45};}
- function loop(ts){
-  if(!on||document.hidden){raf=0;return;}
-  const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;
-  cx.clearRect(0,0,W,H);
-  for(let i=0;i<flakes.length;i++){
-   const f=flakes[i];
-   f.y+=f.vy*dt*(f.r/2.2+.4);f.ph+=f.sw*dt;f.x+=Math.sin(f.ph)*14*dt;
-   if(f.y>H+8||f.x<-12||f.x>W+12){flakes[i]=spawn(true);continue;}
-   cx.globalAlpha=f.a;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle='#fff';cx.fill();
-   if(f.r>2.4){cx.globalAlpha=f.a*.25;cx.beginPath();cx.arc(f.x,f.y,f.r*2,0,6.283);cx.fill();}
-  }
-  cx.globalAlpha=1;raf=requestAnimationFrame(loop);
- }
- function start(){
-  if(!cv){
-   cv=document.createElement('canvas');cv.id='xmasSnow';cx=cv.getContext('2d');document.body.appendChild(cv);
-   gar=document.createElement('div');gar.id='xmasGarland';
-   tin=document.createElement('canvas');cx2=tin.getContext('2d');
-   deco=document.createElement('div');deco.className='xm-deco';
-   gar.appendChild(tin);gar.appendChild(deco);document.body.appendChild(gar);
-   window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{build();},150);});
-  }
-  build();
-  const cnt=reduce?24:Math.min(110,Math.round(W/4));
-  flakes=Array.from({length:cnt},()=>spawn(false));last=0;
-  requestAnimationFrame(()=>{cv.classList.add('on');gar.classList.add('on');});
-  if(!raf)raf=requestAnimationFrame(loop);
- }
- function stop(){
-  if(!cv)return;
-  cv.classList.remove('on');gar.classList.remove('on');
-  setTimeout(()=>{if(!on&&raf){cancelAnimationFrame(raf);raf=0;}},700);
- }
- function set(v,silent){
-  on=!!v;
-  try{localStorage.setItem(KEY,on?'1':'0');}catch(_){}
-  document.body.classList.toggle('xm-on',on);
-  if(btn){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');}
-  if(on)start();else stop();
-  if(!silent&&tg&&tg.HapticFeedback)try{tg.HapticFeedback.notificationOccurred('success');}catch(_){}
- }
- document.addEventListener('visibilitychange',()=>{if(on&&!document.hidden&&!raf){last=0;raf=requestAnimationFrame(loop);}});
- if(btn)btn.addEventListener('click',()=>set(!on));
- let saved='0';try{saved=localStorage.getItem(KEY)||'0';}catch(_){}
- if(saved==='1')set(true,true);
-})();
+
 
 if ($('sellNav')) {
  $('sellNav').addEventListener('click', e => {
@@ -4312,6 +4186,7 @@ function openMyAdsModal() {
 }
 
 async function init() {
+ try { renderCoins(); } catch (_) {}
  renderCategories();renderDealFilters();
  if(!restoreAdsCache())$('adsGrid').innerHTML=skeletonCards(6);
  loadAds();
@@ -4354,84 +4229,24 @@ const ms=document.getElementById('marketStatus');if(ms){new MutationObserver(()=
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })();
 </script>
-
-<script id="ny-snow">
+<script id="mt-xmas">
 (function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var c=document.createElement('canvas');c.id='nySnow';document.body.appendChild(c);
-  var x=c.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),flakes=[],run=true;
-  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-  function mk(top){return{x:Math.random()*W,y:top?-4:Math.random()*H,r:.7+Math.random()*1.5,
-    v:.18+Math.random()*.4,s:Math.random()*6.28,w:.15+Math.random()*.35,a:.35+Math.random()*.5};}
-  size();for(var i=0;i<(W<500?40:70);i++)flakes.push(mk(false));
-  addEventListener('resize',size);
-  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)tick();});
-  function tick(){
-    if(!run)return;
-    x.clearRect(0,0,W,H);
-    for(var i=0;i<flakes.length;i++){var f=flakes[i];
-      f.y+=f.v;f.s+=.012;f.x+=Math.sin(f.s)*f.w;
-      if(f.y>H+4){flakes[i]=f=mk(true);}
-      if(f.x<-4)f.x=W+4;else if(f.x>W+4)f.x=-4;
-      x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='#fff';x.fill();}
-    requestAnimationFrame(tick);
-  }
-  tick();
+ var K='mt_xmas',root=document.documentElement,cv,cx,fl=[],raf=0,W=0,H=0;
+ var btn=document.createElement('button');btn.type='button';btn.className='theme-btn';btn.setAttribute('aria-label','Новогодняя тема');btn.textContent='🎄';
+ var pill=document.getElementById('coinPill');
+ if(pill&&pill.parentNode)pill.parentNode.insertBefore(btn,pill);else document.body.appendChild(btn);
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+ function mk(){return{x:Math.random()*W,y:Math.random()*-H,r:Math.random()*2.2+.8,v:Math.random()*.7+.35,d:Math.random()*6.28,o:Math.random()*.5+.35};}
+ function tick(){cx.clearRect(0,0,W,H);for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.v;f.d+=.012;f.x+=Math.sin(f.d)*.45;if(f.y>H+6){fl[i]=mk();fl[i].y=-6;}cx.globalAlpha=f.o;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle='#fff';cx.fill();}raf=requestAnimationFrame(tick);}
+ function snow(on){
+  if(on&&!cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){cv=document.createElement('canvas');cv.id='xsnow';document.body.appendChild(cv);cx=cv.getContext('2d');size();addEventListener('resize',size);for(var i=0;i<46;i++)fl.push(mk());tick();}
+  if(!on&&cv){cancelAnimationFrame(raf);cv.remove();cv=null;fl=[];}
+ }
+ function set(on){root.classList.toggle('xmas',on);btn.setAttribute('aria-pressed',on);try{localStorage.setItem(K,on?'1':'0');}catch(_){}snow(on);}
+ btn.onclick=function(){set(!root.classList.contains('xmas'));};
+ var s='0';try{s=localStorage.getItem(K);}catch(_){}
+ if(s==='1')set(true);
 })();
 </script>
-
-<script id="mt-hidden-owner-panel">
-(() => {
- 'use strict';
- const OWNER_ID = '7319791603';
- const OWNER_CODE = 'Owner-T4DlnGJs6CYYZoSRJU';
- const tg = window.Telegram && window.Telegram.WebApp;
- const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
- const isOwner = !!user && String(user.id) === OWNER_ID;
- let tapCount = 0, tapTimer = 0;
-
- function showOwnerPanel() {
-   if (!isOwner) return;
-   const entered = prompt('Код владельца:');
-   if (entered !== OWNER_CODE) {
-     if (entered !== null) alert('Неверный код.');
-     return;
-   }
-   const wrap = document.getElementById('modalWrap');
-   const body = document.getElementById('modalBody');
-   if (typeof window.showModal === 'function' && body) {
-     window.showModal('Панель владельца', '');
-     body.innerHTML =
-       '<div style="padding:8px 0">' +
-       '<div style="font-weight:800;font-size:16px;margin-bottom:8px">Доступ владельца</div>' +
-       '<div class="small muted" style="line-height:1.5;margin-bottom:14px">Вход подтверждён для Telegram ID '+OWNER_ID+'. Эта панель не отображается в профиле или списках администраторов.</div>' +
-       '<button type="button" class="btn" id="mtOwnerOpenAdmin" style="width:100%;margin-bottom:8px">Открыть существующий админ-центр</button>' +
-       '<div class="small muted">Действия существующего админ-центра по-прежнему используют его штатные проверки прав.</div>' +
-       '</div>';
-     const btn=document.getElementById('mtOwnerOpenAdmin');
-     if(btn) btn.addEventListener('click',()=>{
-       if(typeof window.openAdminCenter==='function') window.openAdminCenter();
-       else alert('Обычный админ-центр недоступен в этой версии.');
-     });
-   } else {
-     alert('Владелец подтверждён. Админ-центр не найден.');
-   }
- }
- function bind() {
-   if(!isOwner) return;
-   const brand=document.querySelector('.brand');
-   if(!brand) return;
-   brand.addEventListener('click',()=>{
-     tapCount++;
-     clearTimeout(tapTimer);
-     tapTimer=setTimeout(()=>tapCount=0,1600);
-     if(tapCount>=6){tapCount=0;showOwnerPanel();}
-   });
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind,{once:true});
- else bind();
-})();
-</script>
-
 </body>
 </html>
